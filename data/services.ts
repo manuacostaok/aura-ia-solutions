@@ -19,7 +19,7 @@ export const primaryServices: PrimaryService[] = [
     result: "Una web que trabaja para vos, no un folleto digital.",
     icon: "web",
     rubros: ["Inmobiliarias", "Fotografía", "Gimnasios", "Artistas"],
-    exampleId: "de-paola",
+    exampleId: "arqcam",
   },
   {
     id: "catalogos",
@@ -29,7 +29,7 @@ export const primaryServices: PrimaryService[] = [
     result: "Vendés ordenado, con un link que compartís en un toque.",
     icon: "catalog",
     rubros: ["Tiendas", "Marcas", "Distribuidores"],
-    exampleId: "guapeton",
+    exampleId: "barby-jeans",
   },
   {
     id: "paneles",

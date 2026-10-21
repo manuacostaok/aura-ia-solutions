@@ -9,7 +9,7 @@ import SitesOrbit from "./SitesOrbit";
 const step = (index: number) => ({ "--i": index }) as CSSProperties;
 
 const ORBIT_IDS = [
-  "de-paola",
+  "barby-jeans",
   "guapeton",
   "her-off",
   "arqcam",

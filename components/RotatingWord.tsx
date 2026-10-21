@@ -3,7 +3,7 @@
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { useEffect, useState } from "react";
 
-const WORDS = ["inmobiliarias", "fotógrafos", "gimnasios", "tiendas online", "artistas", "tu negocio"];
+const WORDS = ["emprendimientos", "inmobiliarias", "fotógrafos", "gimnasios", "tiendas online", "artistas", "tu negocio"];
 
 /**
  * Rubro que rota dentro del titular. Cada palabra corresponde a un rubro para el que ya hay

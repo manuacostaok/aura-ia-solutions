@@ -34,7 +34,7 @@ resultados) son solo los reales que ya existen en `data/projects.ts`.
    - Catálogo digital (producto propio destacado) — se mantiene
    - Proceso — cómo se trabaja, línea de tiempo animada
    - Por qué Aura — diferenciales reales (trato directo, productos propios funcionando, sin letra chica)
-   - Casos de desarrollo (De Paola) + CTA final
+   - Desarrollos reales (Barby Jeans como caso destacado) + CTA final
 4. **Sin métricas inventadas**: donde no hay dato real (ej. "+50% consultas" de siwol) se usa
    copy cualitativo, no un número falso.
 
