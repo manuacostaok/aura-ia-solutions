@@ -21,17 +21,17 @@ export default function Nav() {
         </Link>
 
         <div className="hidden items-center gap-8 rounded-full border border-border bg-background-elevated/60 px-6 py-2.5 backdrop-blur-md sm:flex">
+          <a href="#proceso" className="text-sm text-muted transition-colors hover:text-foreground">
+            Cómo trabajamos
+          </a>
           <a href="#servicios" className="text-sm text-muted transition-colors hover:text-foreground">
-            Servicios
+            Tipos de web
           </a>
           <a href="#desarrollos" className="text-sm text-muted transition-colors hover:text-foreground">
-            Desarrollos
+            Trabajos
           </a>
           <a href="#productos" className="text-sm text-muted transition-colors hover:text-foreground">
-            Plataformas
-          </a>
-          <a href="#contacto" className="text-sm text-muted transition-colors hover:text-foreground">
-            Contacto
+            Más servicios
           </a>
         </div>
 
@@ -44,10 +44,10 @@ export default function Nav() {
         </a>
 
         <a
-          href={whatsappUrl}
+          href="#presupuesto"
           className="hidden items-center gap-2 rounded-full bg-foreground px-5 py-2.5 text-sm font-semibold text-background transition-transform hover:scale-[1.03] sm:flex"
         >
-          Contactar
+          Pedir presupuesto
         </a>
       </nav>
     </header>

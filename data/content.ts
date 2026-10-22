@@ -1,15 +1,4 @@
-export type PainPoint = {
-  id: string;
-  text: string;
-};
-
-export const painPoints: PainPoint[] = [
-  { id: "competencia", text: "Tu competencia ya muestra sus trabajos y recibe consultas online mientras vos dormís." },
-  { id: "busqueda", text: "Te buscan en Google o Instagram y no encuentran fotos, precios ni cómo contactarte." },
-  { id: "plantilla", text: "Tu web de plantilla se ve igual que la de todos, y por eso nadie la recuerda." },
-  { id: "agencias", text: "Las agencias grandes te tratan como un ticket más, no como un negocio real." },
-  { id: "manual", text: "Perdés horas respondiendo siempre las mismas consultas a mano." },
-];
+import { DELIVERY_DAYS } from "./site-config";
 
 export type ProcessStep = {
   id: string;
@@ -20,34 +9,34 @@ export type ProcessStep = {
 
 export const processSteps: ProcessStep[] = [
   {
-    id: "diagnostico",
+    id: "elegimos",
     number: "01",
-    title: "Diagnóstico",
-    description: "Entendemos tu negocio, tu rubro y qué necesita tu web para traerte clientes.",
+    title: "Elegimos juntos",
+    description: "Charlamos por WhatsApp y definimos qué tipo de web necesita tu negocio para vender.",
   },
   {
-    id: "propuesta",
+    id: "contenido",
     number: "02",
-    title: "Propuesta",
-    description: "Te mostramos exactamente qué vamos a construir, con alcance y tiempos claros.",
+    title: "Nos pasás tu contenido",
+    description: "Logo, fotos y textos. Te guiamos para que sepas qué enviar y cómo.",
   },
   {
-    id: "desarrollo",
+    id: "diseno",
     number: "03",
-    title: "Desarrollo",
-    description: "Diseñamos y construimos, con avances que podés ver y probar en el camino.",
+    title: "Diseñamos tu web",
+    description: "La armamos con tu identidad de marca y te mostramos los avances por WhatsApp.",
   },
   {
-    id: "entrega",
+    id: "cambios",
     number: "04",
-    title: "Entrega",
-    description: "Lanzamos, te mostramos cómo usarlo y ajustamos lo que haga falta.",
+    title: "Rondas de cambios",
+    description: "Ajustamos lo que haga falta hasta que quede como la imaginaste.",
   },
   {
-    id: "acompanamiento",
+    id: "online",
     number: "05",
-    title: "Acompañamiento",
-    description: "Seguimos disponibles para soporte, mejoras y lo que el negocio necesite después.",
+    title: "Sale online",
+    description: `Publicamos tu web, lista para recibir clientes. Todo, en ${DELIVERY_DAYS} días.`,
   },
 ];
 

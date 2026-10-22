@@ -3,6 +3,7 @@
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
 import { processSteps } from "@/data/content";
+import { DELIVERY_DAYS } from "@/data/site-config";
 import RevealOnScroll from "./RevealOnScroll";
 
 export default function ProcessSection() {
@@ -20,8 +21,11 @@ export default function ProcessSection() {
       <RevealOnScroll className="mx-auto max-w-2xl text-center">
         <span className="text-xs font-semibold uppercase tracking-[0.2em] text-cyan">Cómo trabajamos</span>
         <h2 className="mt-4 text-2xl font-bold tracking-tight text-foreground sm:text-4xl">
-          Sin vueltas, de la idea a la web funcionando.
+          Tu web en {DELIVERY_DAYS} días y sin estrés.
         </h2>
+        <p className="mt-3 text-base text-muted sm:text-lg">
+          Nos ocupamos del diseño y de la puesta online. Vos contanos de tu negocio y mandanos tus fotos.
+        </p>
       </RevealOnScroll>
 
       <div ref={containerRef} className="relative mt-14 sm:mt-20">

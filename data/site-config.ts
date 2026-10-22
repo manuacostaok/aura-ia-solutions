@@ -15,22 +15,24 @@ export const GROWTRACK_PRO_URL = "https://growtrackpro.vercel.app/";
 export const siteConfig = {
   brand: "Aura Soft Solutions",
   tagline: "Soluciones digitales",
-  headline: "Páginas web a medida para tu negocio.",
-  promise: "Hacemos que tu negocio se note.",
+  headline: "Tu web a medida en 10 días.",
+  promise: "Nos ocupamos de todo, vos seguí con tu negocio.",
   subheadline:
-    "Sitios, catálogos y paneles con la identidad de tu marca, pensados para conseguirte clientes.",
-  title: "Aura Soft Solutions — Páginas web a medida, catálogos y tiendas online",
+    "Webs, catálogos y tiendas con la identidad de tu marca. Rondas de cambios incluidas, hasta que quede como la imaginaste.",
+  title: "Aura Soft Solutions — Tu web a medida en 10 días",
   description:
-    "Hacemos páginas web a medida, catálogos y tiendas online, y paneles de gestión para inmobiliarias, fotógrafos, gimnasios, marcas y negocios. También automatizaciones de consultas y WhatsApp Bots.",
+    "Diseñamos tu página web, catálogo o tienda online a medida y la publicamos en 10 días, con rondas de cambios incluidas. También software a medida, automatizaciones y WhatsApp Bots para negocios.",
   url: "https://aura-soft-solutions.vercel.app",
   whatsapp: WHATSAPP_NUMBER,
   instagram: INSTAGRAM_URL,
 };
 
+/** Plazo prometido en el titular y en el proceso. Un solo lugar para cambiarlo. */
+export const DELIVERY_DAYS = 10;
+
 export const WHATSAPP_MESSAGES = {
   general: "Hola Aura Soft Solutions, quiero consultar por una solución digital.",
   web: "Hola Aura Soft Solutions, quiero consultar por una página web para mi negocio.",
-  catalogo: "Hola Aura Soft Solutions, quiero consultar por un catálogo digital.",
   desarrollo: "Hola Aura Soft Solutions, tengo una idea y quiero consultar por un desarrollo a medida.",
 } as const;
 
@@ -44,4 +46,26 @@ export function getWhatsAppUrl(message: string = WHATSAPP_MESSAGES.general): str
   if (!sanitizedNumber) return "#";
   const encodedMessage = encodeURIComponent(message);
   return `https://wa.me/${sanitizedNumber}?text=${encodedMessage}`;
+}
+
+export const QUOTE_WEB_TYPES = [
+  "Landing o sitio web",
+  "Web con carrito a WhatsApp",
+  "Tienda completa con pago online",
+  "No sé, aconsejame",
+] as const;
+
+export type QuoteWebType = (typeof QUOTE_WEB_TYPES)[number];
+
+/** Arma el mensaje de WhatsApp del formulario de presupuesto. */
+export function buildQuoteMessage(data: { name: string; business: string; webType: QuoteWebType; notes: string }): string {
+  const lines = [
+    "Hola Aura Soft Solutions, quiero pedir un presupuesto para una web.",
+    "",
+    `Nombre: ${data.name.trim()}`,
+    `Negocio o rubro: ${data.business.trim()}`,
+    `Tipo de web: ${data.webType}`,
+  ];
+  if (data.notes.trim()) lines.push(`Quiero contarles: ${data.notes.trim()}`);
+  return lines.join("\n");
 }

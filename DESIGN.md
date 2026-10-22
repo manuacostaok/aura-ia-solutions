@@ -55,3 +55,17 @@ resultados) son solo los reales que ya existen en `data/projects.ts`.
 
 Mobile-first real (se abre desde bio de Instagram, tráfico mayormente mobile): timeline y franja
 de prueba colapsan a columna/scroll horizontal en mobile, nunca solo "achicar desktop".
+
+## Reenfoque (oct 2026): una promesa, un camino
+
+Referencia: tuyotienda.com. La página vendía siete cosas a la vez; ahora vende una.
+
+- **Promesa única:** "Tu web a medida en 10 días" (`DELIVERY_DAYS` en `data/site-config.ts`).
+  Solo se afirma lo que se ofrece de verdad: rondas de cambios incluidas, todo por WhatsApp.
+- **Orden:** Hero → franja de promesa → Cómo trabajamos (5 pasos) → Tipos de web (landing, web con
+  carrito a WhatsApp, tienda completa con panel) → Trabajos → Más que webs (software a medida,
+  automatizaciones, bots y plataformas propias) → Por qué Aura → Presupuesto.
+- **Un solo CTA:** "Pedir presupuesto" lleva al formulario de 4 preguntas, que arma el mensaje de WhatsApp.
+- **Se sacó:** diagnóstico de dolores, banda de capturas (duplicaba el hero y la biblioteca) y la
+  sección de Aura Catálogos (la cubre "Web con carrito a WhatsApp").
+- **Sin inventar prueba social:** no hay reseñas ni "+N sitios" hasta tener datos reales.

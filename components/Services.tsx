@@ -3,7 +3,7 @@
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import Image from "next/image";
 import { useState } from "react";
-import { primaryServices, secondaryServices } from "@/data/services";
+import { primaryServices } from "@/data/services";
 import { findShowcase } from "@/data/projects";
 import { ArrowRightIcon, iconByKey } from "./Icons";
 import RevealOnScroll from "./RevealOnScroll";
@@ -37,10 +37,10 @@ export default function Services() {
       <RevealOnScroll className="max-w-2xl">
         <span className="text-xs font-semibold uppercase tracking-[0.2em] text-cyan">Qué hacemos</span>
         <h2 className="mt-4 text-2xl font-bold tracking-tight text-foreground sm:text-4xl">
-          Webs, catálogos y paneles hechos a medida de tu negocio.
+          Elegí la web que tu negocio necesita.
         </h2>
         <p className="mt-3 text-base text-muted sm:text-lg">
-          Cada proyecto empieza por entender cómo vende tu rubro. Tocá un servicio para ver un trabajo real.
+          Tres formatos, según cómo vendés. Tocá uno para ver un trabajo real.
         </p>
       </RevealOnScroll>
 
@@ -182,31 +182,6 @@ export default function Services() {
           </div>
         )}
       </div>
-
-      {/* Servicios secundarios: menos peso visual a propósito. */}
-      <RevealOnScroll className="mt-14 sm:mt-20">
-        <div className="rounded-2xl border border-border bg-background-elevated/20 p-6 sm:p-8">
-          <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
-            <h3 className="text-base font-bold text-foreground sm:text-lg">Y cuando hace falta, automatizamos.</h3>
-            <p className="text-sm text-muted">Un complemento para que la web también atienda por vos.</p>
-          </div>
-
-          <ul className="mt-6 grid grid-cols-1 gap-x-8 gap-y-5 sm:grid-cols-2 lg:grid-cols-4">
-            {secondaryServices.map((service) => {
-              const Icon = iconByKey[service.icon];
-              return (
-                <li key={service.id} className="flex items-start gap-3">
-                  <Icon className="mt-0.5 h-5 w-5 shrink-0 text-cyan" />
-                  <div>
-                    <p className="text-sm font-semibold text-foreground">{service.title}</p>
-                    <p className="mt-1 text-xs leading-relaxed text-muted">{service.description}</p>
-                  </div>
-                </li>
-              );
-            })}
-          </ul>
-        </div>
-      </RevealOnScroll>
     </section>
   );
 }
