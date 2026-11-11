@@ -12,8 +12,9 @@ type Filter = RubroId | "all";
 
 /**
  * Bento de 4 columnas: un ciclo de 7 teselas cubre 12 celdas (4 × 3) sin huecos.
- * 0 = destacada 2×2, 3 y 5 = anchas, el resto 1×1. Con 13 sitios + la tarjeta de contacto
- * son exactamente dos ciclos. En pantallas chicas solo la destacada ocupa 2 columnas.
+ * 0 = destacada 2×2, 3 y 5 = anchas, el resto 1×1. Si la cantidad de sitios es múltiplo de 7
+ * la grilla cierra justa y la tarjeta de contacto va en una fila propia de ancho completo; si no,
+ * ocupa la siguiente tesela del ciclo. En pantallas chicas solo la destacada ocupa 2 columnas.
  */
 const BENTO = [
   "sm:col-span-2 lg:col-span-2 lg:row-span-2",
@@ -144,12 +145,18 @@ export default function Works() {
 
   const chips = [
     { id: "all" as const, label: "Todos", count: works.length },
-    ...rubros.map((rubro) => ({ ...rubro, count: counts.get(rubro.id) ?? 0 })),
+    // Un rubro sin trabajos no se ofrece como filtro: llevaría a una grilla vacía.
+    ...rubros.map((rubro) => ({ ...rubro, count: counts.get(rubro.id) ?? 0 })).filter((chip) => chip.count > 0),
   ];
 
   const ctaIndex = visible.length;
-  const ctaClass = isBento ? BENTO[ctaIndex % BENTO.length] : ctaUniformClass;
-  const ctaWide = !isBento && visible.length % 3 === 0;
+  const bentoClosesEven = isBento && ctaIndex % BENTO.length === 0;
+  const ctaClass = bentoClosesEven
+    ? "sm:col-span-2 lg:col-span-4"
+    : isBento
+      ? BENTO[ctaIndex % BENTO.length]
+      : ctaUniformClass;
+  const ctaWide = bentoClosesEven || (!isBento && visible.length % 3 === 0);
 
   return (
     <section id="desarrollos" className="relative mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-24">

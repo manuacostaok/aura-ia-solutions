@@ -84,13 +84,34 @@ export const projects: Project[] = [
     featured: true,
     enabled: true,
   },
+  {
+    id: "momento",
+    name: "Momento",
+    category: "Digital Events",
+    badge: "EVENTOS DIGITALES",
+    description: "Recuerdos digitales para fiestas de 15, casamientos y cumpleaños: un QR en la mesa que lleva a una web con fotos y mensajes de los invitados.",
+    features: ["QR por mesa o evento", "Web de recuerdos personalizada", "Sin registro, listo en minutos"],
+    url: "https://momento-fiestas.vercel.app",
+    image: "/screenshots/momento.webp",
+    ctaLabel: "Ver proyecto →",
+    featured: true,
+    enabled: false,
+  },
 ];
 
 /* -------------------------------------------------------------------------- */
 /* Desarrollos reales: sitios web, catálogos y plataformas por rubro          */
 /* -------------------------------------------------------------------------- */
 
-export type RubroId = "inmobiliarias" | "fotografia" | "tiendas" | "fitness" | "musica" | "marketing";
+export type RubroId =
+  | "inmobiliarias"
+  | "fotografia"
+  | "tiendas"
+  | "fitness"
+  | "musica"
+  | "marketing"
+  | "cultivo"
+  | "automotor";
 
 export const rubros: { id: RubroId; label: string }[] = [
   { id: "inmobiliarias", label: "Inmobiliarias y arquitectura" },
@@ -99,6 +120,8 @@ export const rubros: { id: RubroId; label: string }[] = [
   { id: "fotografia", label: "Fotografía" },
   { id: "fitness", label: "Gimnasios y clubes" },
   { id: "musica", label: "Música y eventos" },
+  { id: "cultivo", label: "Growshops y cultivo" },
+  { id: "automotor", label: "Autos y talleres" },
 ];
 
 export type Work = {
@@ -118,14 +141,6 @@ export const works: Work[] = [
     description: "Catálogo de más de 470 modelos con filtro por talle, guía de talles y pedido armado directo a WhatsApp, con envíos a todo el país.",
     url: "https://www.barbyjeans.com.ar/",
     image: "/screenshots/barby-jeans.webp",
-  },
-  {
-    id: "arqcam",
-    name: "ARQ.CAM",
-    rubro: "inmobiliarias",
-    description: "Sitio para un estudio de arquitectura: obras filtrables, slider del plano a la casa y pedido de presupuesto.",
-    url: "https://arqcam-demo-aura.vercel.app/",
-    image: "/screenshots/arqcam.webp",
   },
   {
     id: "reld",
@@ -176,14 +191,6 @@ export const works: Work[] = [
     image: "/screenshots/guapeton.webp",
   },
   {
-    id: "christian-sebastian",
-    name: "Christian Sebastián",
-    rubro: "fotografia",
-    description: "Portfolio, disponibilidad y presupuesto online para un fotógrafo profesional.",
-    url: "https://cristian-sebastian-fotografo.vercel.app/",
-    image: "/screenshots/christian-sebastian.webp",
-  },
-  {
     id: "reciclaprop",
     name: "ReciclaProp",
     rubro: "inmobiliarias",
@@ -214,6 +221,30 @@ export const works: Work[] = [
     description: "Landing de venta para una agencia de mentoría, distribución y marketing para artistas.",
     url: "https://guacamayomusica.vercel.app/",
     image: "/screenshots/guacamaya.webp",
+  },
+  {
+    id: "castelar-growshop",
+    name: "Castelar Growshop",
+    rubro: "cultivo",
+    description: "Catálogo de más de 20 marcas de cultivo con formulario de consultas a WhatsApp y panel de gestión con precios editables.",
+    url: "https://www.castelargrowshop.ar/",
+    image: "/screenshots/castelar-growshop.webp",
+  },
+  {
+    id: "la-viuda-grow",
+    name: "La Viuda Grow",
+    rubro: "cultivo",
+    description: "Web catálogo de estilo psicodélico para un banco de semillas de colección, con cotizador que arma el pedido directo a WhatsApp.",
+    url: "https://laviudagrow.com.ar/",
+    image: "/screenshots/la-viuda-grow.webp",
+  },
+  {
+    id: "truno-racing",
+    name: "Truno Racing",
+    rubro: "automotor",
+    description: "Sitio para un lubricentro y taller mecánico: servicios, ploteos y accesorios, con pedido y consultas directo a WhatsApp.",
+    url: "https://trunoracing.com.ar/",
+    image: "/screenshots/truno-racing.webp",
   },
 ];
 

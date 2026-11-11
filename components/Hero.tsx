@@ -12,13 +12,13 @@ const ORBIT_IDS = [
   "barby-jeans",
   "guapeton",
   "her-off",
-  "arqcam",
+  "castelar-growshop",
   "boutique-flower-baskets",
   "dj-panda",
   "condes",
   "reld",
   "reciclaprop",
-  "christian-sebastian",
+  "truno-racing",
 ];
 
 const orbitSites = ORBIT_IDS.flatMap((id) => {
