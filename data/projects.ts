@@ -199,14 +199,6 @@ export const works: Work[] = [
     image: "/screenshots/reciclaprop.webp",
   },
   {
-    id: "arena-pro-gaming-club",
-    name: "Arena Pro Gaming Club",
-    rubro: "fitness",
-    description: "Sitio para un gaming club en Buenos Aires: torneos, eventos, zonas del local y reservas.",
-    url: "https://arenaprogaming-club.vercel.app/",
-    image: "/screenshots/arena-pro-gaming-club.webp",
-  },
-  {
     id: "creart-publicidad",
     name: "CreArt Publicidad",
     rubro: "marketing",
