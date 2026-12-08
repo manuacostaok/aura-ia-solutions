@@ -11,14 +11,9 @@ function Row({ hidden }: { hidden?: boolean }) {
   return (
     <ul className="flex shrink-0 items-center" aria-hidden={hidden || undefined}>
       {MESSAGES.map((message) => (
-        <li
-          key={message}
-          className="flex items-center gap-6 whitespace-nowrap pr-6 text-xs font-semibold uppercase tracking-[0.18em] text-foreground/80 sm:gap-8 sm:pr-8 sm:text-sm"
-        >
+        <li key={message} className="label flex items-center gap-8 whitespace-nowrap pr-8 text-snow">
           {message}
-          <span aria-hidden="true" className="text-violet">
-            ✹
-          </span>
+          <span aria-hidden="true" className="h-[1.5px] w-10 bg-aqua" />
         </li>
       ))}
     </ul>
@@ -27,12 +22,10 @@ function Row({ hidden }: { hidden?: boolean }) {
 
 export default function PromiseStrip() {
   return (
-    <section aria-label="Lo que prometemos" className="relative border-y border-border/60 py-4">
-      <div className="marquee-fade overflow-hidden">
-        <div className="marquee-track" style={{ animationDuration: "28s" }}>
-          <Row />
-          <Row hidden />
-        </div>
+    <section aria-label="Lo que prometemos" className="overflow-hidden border-y-[1.5px] border-line bg-surface py-5">
+      <div className="marquee-track">
+        <Row />
+        <Row hidden />
       </div>
     </section>
   );

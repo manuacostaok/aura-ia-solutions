@@ -9,17 +9,13 @@ import { ArrowRightIcon } from "./Icons";
  */
 export default function ProductsCarousel({ label, children }: { label: string; children: ReactNode }) {
   const trackRef = useRef<HTMLUListElement>(null);
-  const [state, setState] = useState({ canPrev: false, canNext: true, progress: 0 });
+  const [state, setState] = useState({ canPrev: false, canNext: true });
 
   const update = useCallback(() => {
     const track = trackRef.current;
     if (!track) return;
     const max = track.scrollWidth - track.clientWidth;
-    setState({
-      canPrev: track.scrollLeft > 4,
-      canNext: track.scrollLeft < max - 4,
-      progress: max > 0 ? track.scrollLeft / max : 1,
-    });
+    setState({ canPrev: track.scrollLeft > 4, canNext: track.scrollLeft < max - 4 });
   }, []);
 
   useEffect(() => {
@@ -42,7 +38,17 @@ export default function ProductsCarousel({ label, children }: { label: string; c
 
   return (
     <div>
-      <div className="mb-4 flex items-center justify-end gap-2">
+      <ul
+        ref={trackRef}
+        onScroll={update}
+        tabIndex={0}
+        aria-label={label}
+        className="-mx-6 flex snap-x snap-mandatory scroll-px-6 gap-5 overflow-x-auto overscroll-x-contain px-6 py-1 [scrollbar-width:none] sm:-mx-10 sm:scroll-px-10 sm:px-10 [&::-webkit-scrollbar]:hidden"
+      >
+        {children}
+      </ul>
+
+      <div className="mt-5 flex justify-end gap-2">
         {(["prev", "next"] as const).map((dir) => {
           const isPrev = dir === "prev";
           const disabled = isPrev ? !state.canPrev : !state.canNext;
@@ -53,30 +59,12 @@ export default function ProductsCarousel({ label, children }: { label: string; c
               disabled={disabled}
               onClick={() => scrollByCard(isPrev ? -1 : 1)}
               aria-label={isPrev ? `${label}: anterior` : `${label}: siguiente`}
-              className="flex h-10 w-10 items-center justify-center rounded-full border border-border bg-background-elevated/50 text-foreground transition-colors hover:border-violet/50 disabled:cursor-not-allowed disabled:opacity-30 disabled:hover:border-border"
+              className="flex h-11 w-11 items-center justify-center rounded-full border-[1.5px] border-ink disabled:border-paper-line disabled:text-paper-line"
             >
               <ArrowRightIcon className={`h-4 w-4 ${isPrev ? "rotate-180" : ""}`} />
             </button>
           );
         })}
-      </div>
-
-      {/* El padding vertical evita que el overflow del scroll recorte el hover (sombra y elevación). */}
-      <ul
-        ref={trackRef}
-        onScroll={update}
-        tabIndex={0}
-        aria-label={label}
-        className="-mx-5 -my-4 flex snap-x snap-mandatory scroll-px-5 gap-5 overflow-x-auto overscroll-x-contain px-5 py-4 [scrollbar-width:none] focus-visible:outline-2 focus-visible:outline-violet sm:-mx-8 sm:scroll-px-8 sm:px-8 [&::-webkit-scrollbar]:hidden"
-      >
-        {children}
-      </ul>
-
-      <div aria-hidden="true" className="mx-auto mt-6 h-px w-32 overflow-hidden rounded-full bg-border">
-        <div
-          className="h-full origin-left rounded-full bg-gradient-to-r from-violet to-cyan transition-transform duration-200"
-          style={{ transform: `scaleX(${Math.max(0.2, state.progress)})` }}
-        />
       </div>
     </div>
   );

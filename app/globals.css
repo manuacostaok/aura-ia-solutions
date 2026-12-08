@@ -1,27 +1,23 @@
 @import "tailwindcss";
 
-:root {
-  --color-bg: #050507;
-  --color-bg-elevated: #0b0b10;
-  --color-foreground: #f5f5f7;
-  --color-muted: #9a9aa5;
-  --color-border: rgba(255, 255, 255, 0.09);
-  --color-border-strong: rgba(255, 255, 255, 0.16);
-  --color-violet: #8b6bff;
-  --color-blue: #4f7dff;
-  --color-cyan: #4fd1ff;
-}
-
+/* Estilo 2027 · Aqua Splash. Sin degradés, brillos ni manchas. */
 @theme inline {
-  --color-background: var(--color-bg);
-  --color-background-elevated: var(--color-bg-elevated);
-  --color-foreground: var(--color-foreground);
-  --color-muted: var(--color-muted);
-  --color-border: var(--color-border);
-  --color-violet: var(--color-violet);
-  --color-blue: var(--color-blue);
-  --color-cyan: var(--color-cyan);
-  --font-sans: var(--font-jakarta);
+  --color-night: #0b1318;
+  --color-surface: #132028;
+  --color-bubble: #1e2f38;
+  --color-line: #2a3b44;
+  --color-aqua: #87ced2;
+  --color-snow: #edf4f5;
+  --color-dim: #b9c8cb;
+  --color-paper: #f2f5f6;
+  --color-card: #ffffff;
+  --color-paper-line: #c9d3d6;
+  --color-ink: #0b1318;
+  --color-ink-2: #34444a;
+  --color-ink-3: #4a5a60;
+  --font-sans: var(--font-inter);
+  --font-display: var(--font-space);
+  --font-mono: var(--font-jetbrains);
 }
 
 * {
@@ -29,117 +25,178 @@
 }
 
 html {
-  background: var(--color-bg);
+  background: var(--color-night);
   color-scheme: dark;
   scroll-behavior: smooth;
 }
 
 body {
-  background: var(--color-bg);
-  background-image: radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px);
-  background-size: 28px 28px;
-  color: var(--color-foreground);
-  font-family: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
-  overflow-x: hidden;
+  background: var(--color-night);
+  color: var(--color-snow);
+  font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  overflow-x: clip;
 }
 
 ::selection {
-  background: rgba(139, 107, 255, 0.35);
-  color: #fff;
+  background: var(--color-aqua);
+  color: var(--color-ink);
 }
 
-/* ---------- Brand aura ---------- */
-
-.brand-aura {
-  animation: brand-aura-pulse 4.5s ease-in-out infinite;
+h1,
+h2,
+h3 {
+  font-family: var(--font-space), ui-sans-serif, system-ui, sans-serif;
+  font-weight: 700;
+  text-wrap: balance;
 }
 
-@keyframes brand-aura-pulse {
-  0%, 100% {
-    text-shadow: 0 0 8px rgba(139, 107, 255, 0.3), 0 0 18px rgba(79, 125, 255, 0.12);
+@layer components {
+  .shell {
+    margin-inline: auto;
+    max-width: 72rem;
+    padding-inline: 1.5rem;
   }
-  50% {
-    text-shadow: 0 0 13px rgba(139, 107, 255, 0.48), 0 0 26px rgba(79, 125, 255, 0.22);
+
+  @media (min-width: 640px) {
+    .shell {
+      padding-inline: 2.5rem;
+    }
+  }
+
+  .section {
+    padding-block: 5rem;
+  }
+
+  @media (min-width: 640px) {
+    .section {
+      padding-block: 7rem;
+    }
+  }
+
+  .title {
+    font-size: clamp(2rem, 5.2vw, 3.25rem);
+    line-height: 1.04;
+    letter-spacing: -0.03em;
+  }
+
+  .label {
+    font-family: var(--font-jetbrains), ui-monospace, monospace;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  /* Resaltado sobre fondo claro: el aqua va detrás, nunca como color de letra. */
+  .mark {
+    background: var(--color-aqua);
+    color: var(--color-ink);
+    padding-inline: 0.12em;
+    border-radius: 6px;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
+
+  .btn {
+    display: inline-flex;
+    min-height: 48px;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 999px;
+    border: 1.5px solid transparent;
+    padding-inline: 1.75rem;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+  }
+
+  .btn-primary {
+    background: var(--color-aqua);
+    border-color: var(--color-aqua);
+    color: var(--color-ink);
+  }
+
+  .btn-primary:hover {
+    background: var(--color-snow);
+    border-color: var(--color-snow);
+  }
+
+  .btn-secondary {
+    border-color: currentColor;
+  }
+
+  .btn-secondary:hover {
+    background: var(--color-surface);
+    color: var(--color-aqua);
+  }
+
+  /* ---------- Marcos de dispositivo ---------- */
+
+  .laptop-screen {
+    overflow: hidden;
+    border: 1.5px solid var(--color-line);
+    border-radius: 16px 16px 0 0;
+    background: var(--color-surface);
+    padding: 10px 10px 0;
+  }
+
+  .laptop-base {
+    height: 14px;
+    margin-inline: -4%;
+    border: 1.5px solid var(--color-line);
+    border-radius: 0 0 14px 14px;
+    background: var(--color-bubble);
+  }
+
+  .phone {
+    overflow: hidden;
+    border: 1.5px solid var(--color-line);
+    border-radius: 34px;
+    background: var(--color-surface);
+    padding: 8px;
   }
 }
 
-/* ---------- Aurora background ---------- */
+/* ---------- Presentación: los anillos aparecen uno por uno ---------- */
 
-.aurora-blob {
-  position: absolute;
-  border-radius: 9999px;
-  filter: blur(110px);
-  opacity: 0.55;
-  will-change: transform, opacity;
-}
-
-@keyframes aurora-drift-left {
-  0%, 100% { transform: translate(0, 0); opacity: 0.5; }
-  50% { transform: translate(18px, -40px); opacity: 0.72; }
-}
-
-@keyframes aurora-drift-right {
-  0%, 100% { transform: translate(0, 0); opacity: 0.4; }
-  50% { transform: translate(-16px, 36px); opacity: 0.6; }
-}
-
-.animate-aurora-drift-left {
-  animation: aurora-drift-left 24s ease-in-out infinite;
-}
-
-.animate-aurora-drift-right {
-  animation: aurora-drift-right 28s ease-in-out infinite;
-}
-
-/* ---------- Glass / cards ---------- */
-
-.glass {
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.015));
-  border: 1px solid var(--color-border);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-}
-
-.glow-border {
-  position: relative;
-}
-
-.glow-border::before {
-  content: "";
-  position: absolute;
-  inset: -1px;
-  border-radius: inherit;
-  padding: 1px;
-  background: linear-gradient(135deg, rgba(139, 107, 255, 0.5), rgba(79, 125, 255, 0.15), transparent 60%);
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
+.intro-ring {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
   opacity: 0;
-  transition: opacity 0.3s ease;
-  pointer-events: none;
+  animation: ring-draw 0.9s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+  animation-delay: var(--delay, 0s);
 }
 
-.glow-border:hover::before {
-  opacity: 1;
+@keyframes ring-draw {
+  0% { stroke-dashoffset: 1; opacity: 0; }
+  8% { opacity: 1; }
+  100% { stroke-dashoffset: 0; opacity: 1; }
 }
 
-/* ---------- Gradient text ---------- */
-
-.text-gradient {
-  background: linear-gradient(90deg, #fff 20%, #cdd3ff 50%, #9db4ff 80%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+.intro-in {
+  animation: intro-in 0.7s cubic-bezier(0.21, 0.47, 0.32, 0.98) both;
+  animation-delay: var(--delay, 0s);
 }
 
-.text-gradient-brand {
-  background: linear-gradient(90deg, var(--color-violet), var(--color-blue));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+@keyframes intro-in {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
-/* ---------- Marquee ---------- */
+/* ---------- Aparición al bajar ---------- */
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal {
+      animation: intro-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 30%;
+    }
+  }
+}
+
+/* ---------- Franja de promesas ---------- */
 
 .marquee-track {
   display: flex;
@@ -147,48 +204,30 @@ body {
   animation: marquee-scroll 32s linear infinite;
 }
 
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
 @keyframes marquee-scroll {
   from { transform: translateX(0); }
   to { transform: translateX(-50%); }
 }
 
-.marquee-fade {
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
-  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
-}
-
-/* Work wall: slower, and it stops while someone is looking at / focusing a site. */
-.marquee-track-slow {
-  animation-duration: 70s;
-}
-
-.marquee-track-slow:hover,
-.marquee-track-slow:focus-within {
-  animation-play-state: paused;
-}
-
-/* ---------- Hero entrance (CSS-only: content is never hidden if JS is slow or off) ---------- */
-
-.hero-in {
-  animation: hero-in 0.7s cubic-bezier(0.21, 0.47, 0.32, 0.98) both;
-  animation-delay: calc(var(--i, 0) * 90ms + 60ms);
-}
-
-@keyframes hero-in {
-  from { opacity: 0; transform: translateY(18px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-/* ---------- Focus states ---------- */
+/* ---------- Focus ---------- */
 
 a:focus-visible,
-button:focus-visible {
-  outline: 2px solid var(--color-violet);
+button:focus-visible,
+label:focus-within {
+  outline: 2px solid var(--color-aqua);
   outline-offset: 3px;
-  border-radius: 4px;
 }
 
-/* ---------- Reduced motion ---------- */
+.on-paper a:focus-visible,
+.on-paper button:focus-visible {
+  outline-color: var(--color-ink);
+}
+
+/* ---------- Movimiento reducido ---------- */
 
 @media (prefers-reduced-motion: reduce) {
   html {
@@ -198,6 +237,7 @@ button:focus-visible {
   *::before,
   *::after {
     animation-duration: 0.001ms !important;
+    animation-delay: 0s !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
     scroll-behavior: auto !important;

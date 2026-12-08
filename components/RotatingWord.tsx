@@ -23,7 +23,7 @@ export default function RotatingWord() {
   return (
     <>
       <span className="sr-only">{WORDS.join(", ")}</span>
-      <span aria-hidden="true" className="inline-grid overflow-hidden pb-[0.12em] text-left align-bottom">
+      <span aria-hidden="true" className="inline-grid overflow-hidden pb-[0.14em] text-left align-bottom">
         {WORDS.map((word) => (
           <span key={word} className="invisible col-start-1 row-start-1">
             {word}.
@@ -32,7 +32,7 @@ export default function RotatingWord() {
         <AnimatePresence mode="wait" initial={false}>
           <motion.span
             key={WORDS[index]}
-            className="text-gradient-brand col-start-1 row-start-1"
+            className="col-start-1 row-start-1 text-aqua"
             initial={shouldReduceMotion ? false : { y: "70%", opacity: 0 }}
             animate={{ y: "0%", opacity: 1 }}
             exit={shouldReduceMotion ? undefined : { y: "-70%", opacity: 0 }}

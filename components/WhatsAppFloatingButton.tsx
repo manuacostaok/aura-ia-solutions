@@ -6,26 +6,25 @@ import { WhatsAppIcon } from "./Icons";
 
 export default function WhatsAppFloatingButton() {
   const [visible, setVisible] = useState(false);
-  const whatsappUrl = getWhatsAppUrl();
 
   useEffect(() => {
-    const hero = document.getElementById("top");
-    if (!hero) return;
+    const intro = document.getElementById("top");
+    if (!intro) return;
 
     const observer = new IntersectionObserver(([entry]) => setVisible(!entry.isIntersecting), {
       rootMargin: "-10% 0px 0px 0px",
     });
-    observer.observe(hero);
+    observer.observe(intro);
 
     return () => observer.disconnect();
   }, []);
 
   return (
     <a
-      href={whatsappUrl}
+      href={getWhatsAppUrl()}
       aria-label="Escribinos por WhatsApp"
-      className={`glass fixed bottom-5 right-5 z-40 flex h-14 w-14 items-center justify-center rounded-full text-[#25D366] shadow-[0_10px_30px_-8px_rgba(37,211,102,0.5)] transition-all duration-300 hover:scale-105 sm:bottom-7 sm:right-7 ${
-        visible ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-3 opacity-0"
+      className={`fixed bottom-5 right-5 z-40 flex h-14 w-14 items-center justify-center rounded-full border-[1.5px] border-ink bg-aqua text-ink shadow-[0_4px_12px_rgba(0,0,0,0.35)] transition-[transform,opacity,visibility] duration-300 sm:bottom-7 sm:right-7 ${
+        visible ? "visible translate-y-0 opacity-100" : "invisible translate-y-3 opacity-0"
       }`}
     >
       <WhatsAppIcon className="h-7 w-7" />

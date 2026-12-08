@@ -5,7 +5,7 @@ import { buildQuoteMessage, getWhatsAppUrl, QUOTE_WEB_TYPES, type QuoteWebType }
 import { WhatsAppIcon } from "./Icons";
 
 const fieldClass =
-  "w-full rounded-xl border border-border bg-background/60 px-4 py-3 text-sm text-foreground placeholder:text-muted/50 transition-colors focus:border-violet/60 focus:outline-none";
+  "w-full min-h-12 rounded-xl border-[1.5px] border-line bg-night px-4 py-3 text-base text-snow placeholder:text-dim/70 focus:border-aqua focus:outline-none";
 
 export default function QuoteForm() {
   const [webType, setWebType] = useState<QuoteWebType>("No sé, aconsejame");
@@ -23,30 +23,28 @@ export default function QuoteForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-5 text-left">
+    <form onSubmit={handleSubmit} className="space-y-6 text-left">
       <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
         <label className="block">
-          <span className="mb-1.5 block text-xs font-semibold text-foreground/90">1. Tu nombre</span>
+          <span className="mb-2 block text-sm font-medium">1. Tu nombre</span>
           <input name="name" type="text" required maxLength={80} autoComplete="name" placeholder="Cómo te llamás" className={fieldClass} />
         </label>
         <label className="block">
-          <span className="mb-1.5 block text-xs font-semibold text-foreground/90">2. Tu negocio o rubro</span>
+          <span className="mb-2 block text-sm font-medium">2. Tu negocio o rubro</span>
           <input name="business" type="text" required maxLength={120} placeholder="Ej: indumentaria, inmobiliaria" className={fieldClass} />
         </label>
       </div>
 
       <fieldset>
-        <legend className="mb-2 text-xs font-semibold text-foreground/90">3. ¿Qué tipo de web necesitás?</legend>
+        <legend className="mb-3 text-sm font-medium">3. ¿Qué tipo de web necesitás?</legend>
         <div className="flex flex-wrap gap-2">
           {QUOTE_WEB_TYPES.map((type) => {
             const isActive = webType === type;
             return (
               <label
                 key={type}
-                className={`cursor-pointer rounded-full border px-4 py-2 text-sm font-medium transition-colors focus-within:outline focus-within:outline-2 focus-within:outline-violet ${
-                  isActive
-                    ? "border-transparent bg-foreground text-background"
-                    : "border-border bg-background/40 text-muted hover:border-border-strong hover:text-foreground"
+                className={`flex min-h-11 cursor-pointer items-center rounded-xl border-[1.5px] px-4 text-sm font-medium ${
+                  isActive ? "border-aqua bg-aqua text-ink" : "border-line text-dim hover:border-aqua hover:text-snow"
                 }`}
               >
                 <input
@@ -65,8 +63,8 @@ export default function QuoteForm() {
       </fieldset>
 
       <label className="block">
-        <span className="mb-1.5 block text-xs font-semibold text-foreground/90">
-          4. ¿Algo más que quieras contarnos? <span className="font-normal text-muted/70">(opcional)</span>
+        <span className="mb-2 block text-sm font-medium">
+          4. ¿Algo más que quieras contarnos? <span className="font-normal text-dim">(opcional)</span>
         </span>
         <textarea
           name="notes"
@@ -77,14 +75,11 @@ export default function QuoteForm() {
         />
       </label>
 
-      <button
-        type="submit"
-        className="flex w-full items-center justify-center gap-2 rounded-full bg-foreground px-8 py-4 text-sm font-semibold text-background shadow-[0_0_50px_-10px_rgba(139,107,255,0.7)] transition-transform hover:scale-[1.02] sm:w-auto"
-      >
+      <button type="submit" className="btn btn-primary w-full !px-3 !text-sm sm:w-auto sm:!px-7">
         <WhatsAppIcon className="h-4 w-4" />
         Pedir presupuesto por WhatsApp
       </button>
-      <p className="text-xs text-muted/70">Se abre WhatsApp con tu mensaje listo para enviar.</p>
+      <p className="text-sm text-dim">Se abre WhatsApp con tu mensaje listo para enviar.</p>
     </form>
   );
 }

@@ -13,19 +13,15 @@ export default function Icon() {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          background: "linear-gradient(135deg, #050507, #0b0b10)",
+          background: "#0b1318",
           borderRadius: 14,
         }}
       >
-        <div
-          style={{
-            width: 30,
-            height: 30,
-            borderRadius: "50%",
-            background: "linear-gradient(135deg, #8b6bff, #4f7dff)",
-            filter: "blur(0px)",
-          }}
-        />
+        <svg width="54" height="54" viewBox="260 140 560 560" fill="none" stroke="#87ced2" strokeWidth="38" strokeLinecap="round">
+          <path d="M 501.7 312.8 A 115 115 0 1 0 578.3 312.8" />
+          <path d="M 440.8 175.7 A 265 265 0 1 0 639.2 175.7" />
+          <circle cx="540" cy="420" r="52" fill="#87ced2" stroke="none" />
+        </svg>
       </div>
     ),
     { ...size }

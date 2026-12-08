@@ -1,31 +1,33 @@
 import { differentiators } from "@/data/content";
+import { LogoMark } from "./Logo";
 import RevealOnScroll from "./RevealOnScroll";
 
 export default function WhyUs() {
   return (
-    <section className="relative mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-24">
-      <div className="grid grid-cols-1 gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-center lg:gap-16">
+    <section className="section">
+      <div className="shell grid grid-cols-1 gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
         <RevealOnScroll>
-          <span className="text-xs font-semibold uppercase tracking-[0.2em] text-cyan">Por qué Aura</span>
-          <h2 className="mt-4 text-2xl font-bold leading-tight tracking-tight text-foreground sm:text-4xl">
-            El aura es lo que hace que te noten.
+          <LogoMark className="h-16 w-16 text-aqua" />
+          <p className="label mt-8 text-dim">Por qué Aura</p>
+          <h2 className="title mt-4">
+            El aura es lo que hace que te <span className="text-aqua">noten</span>.
           </h2>
-          <p className="mt-5 max-w-md text-base leading-relaxed text-muted">
-            Es la presencia que separa a tu negocio del resto. La construimos con webs a medida y
-            pocos clientes a la vez, para cuidar cada proyecto de principio a fin.
+          <p className="mt-5 max-w-md text-base leading-relaxed text-dim">
+            Es la presencia que separa a tu negocio del resto. La construimos con webs a medida y pocos clientes a la
+            vez, para cuidar cada proyecto de principio a fin.
           </p>
         </RevealOnScroll>
 
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-          {differentiators.map((item, index) => (
-            <RevealOnScroll key={item.id} delay={index * 0.06}>
-              <div className="h-full rounded-2xl border border-border bg-background-elevated/40 p-6">
-                <h3 className="text-base font-semibold text-foreground">{item.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted">{item.description}</p>
-              </div>
-            </RevealOnScroll>
+        <ul>
+          {differentiators.map((item) => (
+            <li key={item.id} className="border-t-[1.5px] border-line py-7 last:border-b-[1.5px]">
+              <RevealOnScroll>
+                <h3 className="text-xl tracking-[-0.02em] sm:text-2xl">{item.title}</h3>
+                <p className="mt-2 max-w-lg text-base leading-relaxed text-dim">{item.description}</p>
+              </RevealOnScroll>
+            </li>
           ))}
-        </div>
+        </ul>
       </div>
     </section>
   );

@@ -1,16 +1,19 @@
 import { getWhatsAppUrl, INSTAGRAM_URL } from "@/data/site-config";
 import { InstagramIcon, WhatsAppIcon } from "./Icons";
+import { LogoLockup } from "./Logo";
+
+const iconLink =
+  "flex h-11 w-11 items-center justify-center rounded-full border-[1.5px] border-line hover:border-aqua hover:text-aqua";
 
 export default function Footer() {
-  const whatsappUrl = getWhatsAppUrl();
   const year = new Date().getFullYear();
 
   return (
-    <footer className="relative mx-auto max-w-6xl px-5 py-10 sm:px-8">
-      <div className="flex flex-col items-center gap-6 border-t border-border pt-8 sm:flex-row sm:items-center sm:justify-between">
-        <div className="text-center sm:text-left">
-          <p className="brand-aura text-sm font-bold tracking-[0.15em] text-foreground">AURA SOFT SOLUTIONS</p>
-          <p className="mt-1 text-xs text-muted">Páginas web · Catálogos · Automatización</p>
+    <footer className="border-t-[1.5px] border-line pb-28 pt-12 sm:pb-12">
+      <div className="shell flex flex-col gap-8 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <LogoLockup />
+          <p className="label mt-4 text-dim">Páginas web · Catálogos · Automatización</p>
         </div>
 
         <div className="flex items-center gap-3">
@@ -20,21 +23,17 @@ export default function Footer() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Instagram de Aura Soft Solutions"
-              className="flex h-9 w-9 items-center justify-center rounded-full border border-border text-muted transition-colors hover:border-border-strong hover:text-foreground"
+              className={iconLink}
             >
-              <InstagramIcon className="h-4 w-4" />
+              <InstagramIcon className="h-5 w-5" />
             </a>
           )}
-          <a
-            href={whatsappUrl}
-            aria-label="WhatsApp de Aura Soft Solutions"
-            className="flex h-9 w-9 items-center justify-center rounded-full border border-border text-muted transition-colors hover:border-border-strong hover:text-foreground"
-          >
-            <WhatsAppIcon className="h-4 w-4" />
+          <a href={getWhatsAppUrl()} aria-label="WhatsApp de Aura Soft Solutions" className={iconLink}>
+            <WhatsAppIcon className="h-5 w-5" />
           </a>
         </div>
 
-        <p className="text-xs text-muted">© {year} Aura Soft Solutions</p>
+        <p className="text-sm text-dim">© {year} Aura Soft Solutions</p>
       </div>
     </footer>
   );

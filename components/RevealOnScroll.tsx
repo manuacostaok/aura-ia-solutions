@@ -1,30 +1,9 @@
-"use client";
-
-import { motion, useReducedMotion } from "framer-motion";
 import type { ReactNode } from "react";
 
-type RevealOnScrollProps = {
-  children: ReactNode;
-  delay?: number;
-  className?: string;
-};
-
-export default function RevealOnScroll({ children, delay = 0, className }: RevealOnScrollProps) {
-  const shouldReduceMotion = useReducedMotion();
-
-  if (shouldReduceMotion) {
-    return <div className={className}>{children}</div>;
-  }
-
-  return (
-    <motion.div
-      className={className}
-      initial={{ opacity: 0, y: 24 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-80px" }}
-      transition={{ duration: 0.6, delay, ease: [0.21, 0.47, 0.32, 0.98] }}
-    >
-      {children}
-    </motion.div>
-  );
+/**
+ * Aparición suave al bajar, hecha solo con CSS (ver `.reveal` en globals.css).
+ * Sin JavaScript, sin soporte del navegador o con "reducir movimiento", el contenido se ve siempre.
+ */
+export default function RevealOnScroll({ children, className = "" }: { children: ReactNode; className?: string }) {
+  return <div className={`reveal ${className}`}>{children}</div>;
 }
