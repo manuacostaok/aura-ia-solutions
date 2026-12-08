@@ -12,9 +12,8 @@ type Filter = RubroId | "all";
 
 /**
  * Bento de 4 columnas: un ciclo de 7 teselas cubre 12 celdas (4 × 3) sin huecos.
- * 0 = destacada 2×2, 3 y 5 = anchas, el resto 1×1. Si la cantidad de sitios es múltiplo de 7
- * la grilla cierra justa y la tarjeta de contacto va en una fila propia de ancho completo; si no,
- * ocupa la siguiente tesela del ciclo. En pantallas chicas solo la destacada ocupa 2 columnas.
+ * 0 = destacada 2×2, 3 y 5 = anchas, el resto 1×1. En pantallas chicas solo la destacada
+ * ocupa 2 columnas. La tarjeta de contacto toma el hueco que queda en la última fila.
  */
 const BENTO = [
   "sm:col-span-2 lg:col-span-2 lg:row-span-2",
@@ -24,6 +23,17 @@ const BENTO = [
   "",
   "lg:col-span-2",
   "",
+] as const;
+
+/** Ancho de la tarjeta de contacto en desktop según cuántos sitios sobran del último ciclo. */
+const BENTO_CTA = [
+  "lg:col-span-4",
+  "lg:col-span-2 lg:row-span-2",
+  "lg:col-span-2",
+  "lg:col-span-2",
+  "lg:col-span-4",
+  "lg:col-span-3",
+  "lg:col-span-1",
 ] as const;
 
 const hostOf = (url: string) => url.replace(/^https?:\/\//, "").replace(/\/$/, "");
@@ -150,13 +160,12 @@ export default function Works() {
   ];
 
   const ctaIndex = visible.length;
-  const bentoClosesEven = isBento && ctaIndex % BENTO.length === 0;
-  const ctaClass = bentoClosesEven
-    ? "sm:col-span-2 lg:col-span-4"
-    : isBento
-      ? BENTO[ctaIndex % BENTO.length]
-      : ctaUniformClass;
-  const ctaWide = bentoClosesEven || (!isBento && visible.length % 3 === 0);
+  const bentoRest = ctaIndex % BENTO.length;
+  const singleTiles = ctaIndex - Math.ceil(ctaIndex / BENTO.length);
+  const ctaClass = isBento
+    ? `${singleTiles % 2 === 0 ? "sm:col-span-2" : "sm:col-span-1"} ${BENTO_CTA[bentoRest]}`
+    : ctaUniformClass;
+  const ctaWide = isBento ? [0, 4, 5].includes(bentoRest) : visible.length % 3 === 0;
 
   return (
     <section id="desarrollos" className="relative mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-24">

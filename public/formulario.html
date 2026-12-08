@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Formulario para tu web | Aura Soft Solutions</title>
+<meta name="description" content="Contanos sobre tu negocio en 10 preguntas y te armamos la propuesta para tu web.">
+<meta property="og:title" content="Contanos sobre tu negocio y armamos tu web">
+<meta property="og:description" content="10 preguntas, unos 10 minutos. Aura Soft Solutions.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.aurasoftsolutions.com.ar/formulario">
+<meta property="og:image" content="https://www.aurasoftsolutions.com.ar/opengraph-image">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.aurasoftsolutions.com.ar/opengraph-image">
+<link rel="canonical" href="https://www.aurasoftsolutions.com.ar/formulario">
+<link rel="icon" href="/icon" type="image/png" sizes="64x64">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Figtree:wght@400;500;600&display=swap">
+<style>
+/* Layout: columna única de 10 tarjetas-pregunta numeradas (es una secuencia real), barra de progreso sticky, resumen final que arma el mensaje de WhatsApp */
+:root{
+  --bg:#f3f2f7; --surface:#ffffff; --fg:#1b1a24; --muted:#615f72; --line:#dddbe6;
+  --accent:#5b3fd6; --accent-soft:#ebe6ff; --ok:#1f9d63;
+  --display:"Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --body:"Figtree", "Segoe UI", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#121119; --surface:#1c1a26; --fg:#ecebf3; --muted:#a3a0b8; --line:#2f2c3d;
+  --accent:#9c87ff; --accent-soft:#2a2442; --ok:#43c88a; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#121119; --surface:#1c1a26; --fg:#ecebf3; --muted:#a3a0b8; --line:#2f2c3d;
+  --accent:#9c87ff; --accent-soft:#2a2442; --ok:#43c88a; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.55;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 48px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.wrap{max-width:720px;margin:0 auto;display:grid;gap:20px}
+header{padding-top:40px;display:grid;gap:10px}
+.brand{font:600 12px/1 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+h1{font:700 clamp(30px,6vw,44px)/1.05 var(--display);margin:0;text-wrap:balance}
+header p{margin:0;color:var(--muted);max-width:60ch}
+.progress{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding:12px 0;display:flex;align-items:center;gap:12px}
+.bar{flex:1;height:6px;border-radius:99px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .3s}
+.progress span{font:600 13px var(--body);color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+fieldset{border:1px solid var(--line);background:var(--surface);border-radius:14px;padding:22px;margin:0;display:grid;gap:14px;min-width:0}
+legend{display:contents}
+.qhead{display:flex;gap:14px;align-items:baseline}
+.num{font:700 15px var(--display);color:var(--accent);background:var(--accent-soft);border-radius:8px;padding:3px 9px;flex:none;font-variant-numeric:tabular-nums}
+fieldset.done .num{background:var(--ok);color:#fff}
+.qtitle{font:700 20px/1.25 var(--display);text-wrap:balance}
+.hint{margin:-6px 0 0;color:var(--muted);font-size:14px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+label.f{display:grid;gap:5px;font-size:14px;font-weight:600;min-width:0}
+input[type=text],input[type=tel],input[type=email],input[type=date],textarea,select{
+  width:100%;font:400 15px var(--body);color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:10px 12px}
+textarea{min-height:76px;resize:vertical}
+input:focus-visible,textarea:focus-visible,select:focus-visible,button:focus-visible,.chip:has(input:focus-visible){outline:2px solid var(--accent);outline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);border-radius:99px;padding:7px 13px;font-size:14px;cursor:pointer;background:var(--bg);user-select:none}
+.chip input{accent-color:var(--accent);margin:0}
+.chip:has(input:checked){border-color:var(--accent);background:var(--accent-soft);font-weight:600}
+.sub{font-size:13px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.final{border:2px solid var(--accent);background:var(--surface);border-radius:14px;padding:22px;display:grid;gap:14px}
+.final h2{font:700 22px var(--display);margin:0}
+.final p{margin:0;color:var(--muted)}
+pre{margin:0;white-space:pre-wrap;word-break:break-word;background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:14px;font:13px/1.5 ui-monospace,Menlo,monospace;max-height:320px;overflow:auto}
+.actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.btn{font:600 15px var(--body);border-radius:10px;padding:12px 18px;border:1px solid var(--accent);cursor:pointer;text-decoration:none;display:inline-block}
+.btn.primary{background:var(--accent);color:#fff}
+.btn.ghost{background:transparent;color:var(--accent)}
+.toast{font-size:14px;color:var(--ok);font-weight:600}
+.num-wa{font-size:14px;color:var(--muted)}
+.final p.faltan{color:var(--fg);background:var(--accent-soft);border-radius:9px;padding:10px 14px;font-weight:600;font-size:14px}
+footer{text-align:center;color:var(--muted);font-size:13px;padding-top:12px}
+@media (prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="brand">Aura Soft Solutions</div>
+  <h1>Contanos sobre tu negocio y armamos tu web</h1>
+  <p>Son 10 preguntas, te lleva unos 10 minutos. Casi todo se responde marcando opciones. Si algo no aplica a tu negocio, dejalo en blanco. Al final ves si te faltó alguna y se arma un mensaje para mandarnos por WhatsApp.</p>
+</header>
+
+<div class="progress" aria-live="polite"><div class="bar"><i id="barFill"></i></div><span id="progTxt">0 de 10</span></div>
+
+<form id="brief" novalidate>
+
+<fieldset data-q="1"><legend><div class="qhead"><span class="num">01</span><span class="qtitle">¿Cómo se llama tu negocio y a qué se dedica?</span></div></legend>
+  <div class="grid2">
+    <label class="f">Nombre del negocio<input type="text" id="q1_nombre" placeholder="Ej: Makani Burgers"></label>
+    <label class="f">Rubro<input type="text" id="q1_rubro" placeholder="Ej: hamburguesería, indumentaria, psicóloga"></label>
+    <label class="f">Instagram<input type="text" id="q1_ig" placeholder="@tunegocio"></label>
+    <label class="f">Ciudad y país<input type="text" id="q1_ciudad" placeholder="Ej: San Miguel, Argentina"></label>
+  </div>
+  <label class="f">Contanos en 2 o 3 líneas qué hacés y qué te diferencia<textarea id="q1_desc"></textarea></label>
+</fieldset>
+
+<fieldset data-q="2"><legend><div class="qhead"><span class="num">02</span><span class="qtitle">¿Cómo te contactan tus clientes?</span></div></legend>
+  <p class="hint">Estos datos van a aparecer en la web.</p>
+  <div class="grid2">
+    <label class="f">Tu nombre<input type="text" id="q2_contacto"></label>
+    <label class="f">WhatsApp del negocio<input type="tel" id="q2_wa" placeholder="Con código de área, ej: 351 612 3456"></label>
+    <label class="f">Email<input type="email" id="q2_mail"></label>
+    <label class="f">Días y horarios de atención<input type="text" id="q2_horario" placeholder="Ej: Mar a Dom 19 a 00 h"></label>
+  </div>
+  <div class="grid2">
+    <label class="f">Dirección del local o lugar de retiro<input type="text" id="q2_dir" placeholder="Ej: Av. San Martín 450 (si no tenés local, dejalo vacío)"></label>
+    <label class="f">¿Vendés en otros lugares?<input type="text" id="q2_puntos" placeholder="Ej: feria de la plaza los sábados"></label>
+  </div>
+  <div class="sub">También estoy en</div>
+  <div class="chips">
+    <label class="chip"><input type="checkbox" name="q2_otras" value="Facebook">Facebook</label>
+    <label class="chip"><input type="checkbox" name="q2_otras" value="TikTok">TikTok</label>
+    <label class="chip"><input type="checkbox" name="q2_otras" value="YouTube">YouTube</label>
+    <label class="chip"><input type="checkbox" name="q2_otras" value="Google Maps">Ficha en Google Maps</label>
+  </div>
+</fieldset>
+
+<fieldset data-q="3"><legend><div class="qhead"><span class="num">03</span><span class="qtitle">¿Qué querés lograr con la web?</span></div></legend>
+  <p class="hint">Marcá todas las que apliquen.</p>
+  <div class="chips">
+    <label class="chip"><input type="checkbox" name="q3" value="Más consultas por WhatsApp">Más consultas por WhatsApp</label>
+    <label class="chip"><input type="checkbox" name="q3" value="Aparecer en Google">Aparecer en Google</label>
+    <label class="chip"><input type="checkbox" name="q3" value="Vender online">Vender online</label>
+    <label class="chip"><input type="checkbox" name="q3" value="Mostrar catálogo/trabajos">Mostrar catálogo o trabajos</label>
+    <label class="chip"><input type="checkbox" name="q3" value="Recibir turnos/reservas">Recibir turnos o reservas</label>
+    <label class="chip"><input type="checkbox" name="q3" value="Verse más profesional">Verme más profesional</label>
+    <label class="chip"><input type="checkbox" name="q3" value="Dejar de depender de Tienda Nube/otra plataforma">Dejar Tienda Nube u otra plataforma</label>
+  </div>
+  <label class="f">¿Qué es lo que más te preguntan por WhatsApp o Instagram?<textarea id="q3_dolor" placeholder="Ej: si hacen envíos, cuánto sale, cómo se cuida, si tienen stock"></textarea></label>
+</fieldset>
+
+<fieldset data-q="4"><legend><div class="qhead"><span class="num">04</span><span class="qtitle">¿Qué tipo de web te imaginás?</span></div></legend>
+  <p class="hint">Si no estás seguro, marcá la última y te recomendamos según lo que respondas.</p>
+  <div class="chips">
+    <label class="chip"><input type="radio" name="q4" value="Tarjeta web (una pantalla con todo lo básico)">Tarjeta web de una pantalla</label>
+    <label class="chip"><input type="radio" name="q4" value="Web institucional (servicios, quiénes somos, contacto)">Web institucional / de servicios</label>
+    <label class="chip"><input type="radio" name="q4" value="Catálogo con pedido por WhatsApp">Catálogo con pedido por WhatsApp</label>
+    <label class="chip"><input type="radio" name="q4" value="Tienda con pago online (Mercado Pago)">Tienda con pago online</label>
+    <label class="chip"><input type="radio" name="q4" value="Menú digital con QR">Menú digital con QR</label>
+    <label class="chip"><input type="radio" name="q4" value="Turnos/reservas o torneos">Turnos, reservas o torneos</label>
+    <label class="chip"><input type="radio" name="q4" value="No sé, que me recomienden">No sé, recomiéndenme</label>
+  </div>
+  <label class="f">¿Ya tenés web o tienda online? Pasanos el link<input type="text" id="q4_actual" placeholder="Ej: tunegocio.mitiendanube.com (si no tenés, dejalo vacío)"></label>
+</fieldset>
+
+<fieldset data-q="5"><legend><div class="qhead"><span class="num">05</span><span class="qtitle">¿Qué vas a mostrar y cuánto es?</span></div></legend>
+  <div class="grid2">
+    <label class="f">Cantidad aprox. de productos o servicios
+      <select id="q5_cant"><option value="">Elegí</option><option>Menos de 10</option><option>10 a 50</option><option>50 a 200</option><option>Más de 200</option></select></label>
+    <label class="f">Categorías principales<input type="text" id="q5_cat" placeholder="Ej: remeras, jeans, accesorios"></label>
+  </div>
+  <div class="sub">Precios</div>
+  <div class="chips">
+    <label class="chip"><input type="radio" name="q5_precio" value="Mostrar precios">Mostrar precios</label>
+    <label class="chip"><input type="radio" name="q5_precio" value="Sin precio, 'consultar'">Sin precio, a consultar</label>
+    <label class="chip"><input type="radio" name="q5_precio" value="Precio mayorista y minorista">Mayorista y minorista</label>
+  </div>
+  <div class="sub">Cada producto tiene</div>
+  <div class="chips">
+    <label class="chip"><input type="checkbox" name="q5_var" value="Tamaños">Tamaños</label>
+    <label class="chip"><input type="checkbox" name="q5_var" value="Talles">Talles</label>
+    <label class="chip"><input type="checkbox" name="q5_var" value="Colores">Colores</label>
+    <label class="chip"><input type="checkbox" name="q5_var" value="Medidas/presentaciones">Medidas o presentaciones</label>
+    <label class="chip"><input type="checkbox" name="q5_var" value="Personalización">Se personaliza</label>
+    <label class="chip"><input type="checkbox" name="q5_var" value="Stock que cambia seguido">Stock que cambia seguido</label>
+    <label class="chip"><input type="checkbox" name="q5_var" value="Productos de temporada">Productos de temporada</label>
+  </div>
+  <div class="sub">Lista de productos</div>
+  <div class="chips">
+    <label class="chip"><input type="radio" name="q5_lista" value="Tengo lista con precios (Excel, PDF o similar)">Tengo lista con precios</label>
+    <label class="chip"><input type="radio" name="q5_lista" value="Está en fotos o en Instagram">Está en fotos o en Instagram</label>
+    <label class="chip"><input type="radio" name="q5_lista" value="No tengo, la armamos juntos">No tengo, la armamos juntos</label>
+  </div>
+  <label class="f">Tus 3 productos más vendidos<input type="text" id="q5_top" placeholder="Ej: cactus en maceta de barro, lombricompuesto 5 kg, aloe vera"></label>
+</fieldset>
+
+<fieldset data-q="6"><legend><div class="qhead"><span class="num">06</span><span class="qtitle">¿Cómo cobrás y cómo entregás?</span></div></legend>
+  <div class="sub">Formas de pago</div>
+  <div class="chips">
+    <label class="chip"><input type="checkbox" name="q6_pago" value="Mercado Pago">Mercado Pago</label>
+    <label class="chip"><input type="checkbox" name="q6_pago" value="Transferencia">Transferencia</label>
+    <label class="chip"><input type="checkbox" name="q6_pago" value="Efectivo">Efectivo</label>
+    <label class="chip"><input type="checkbox" name="q6_pago" value="Tarjeta / cuotas">Tarjeta o cuotas</label>
+    <label class="chip"><input type="checkbox" name="q6_pago" value="PayPal / dólares">PayPal o dólares</label>
+  </div>
+  <div class="sub">Entregas</div>
+  <div class="chips">
+    <label class="chip"><input type="checkbox" name="q6_ent" value="Retiro en local">Retiro en local</label>
+    <label class="chip"><input type="checkbox" name="q6_ent" value="Envío/delivery propio">Delivery propio</label>
+    <label class="chip"><input type="checkbox" name="q6_ent" value="Correo / Andreani / OCA">Correo o transporte</label>
+    <label class="chip"><input type="checkbox" name="q6_ent" value="Servicio a domicilio">Voy a domicilio</label>
+    <label class="chip"><input type="checkbox" name="q6_ent" value="Online / no aplica">Online, no aplica</label>
+  </div>
+  <div class="grid2">
+    <label class="f">¿A qué zonas enviás?<input type="text" id="q6_zonas" placeholder="Ej: todo el valle, interior por correo"></label>
+    <label class="f">¿Cuánto sale el envío?<input type="text" id="q6_costo" placeholder="Ej: $3.000 en la zona, gratis desde $30.000"></label>
+  </div>
+  <label class="f">¿Pedís seña o compra mínima?<input type="text" id="q6_cond" placeholder="Ej: no / seña del 50% para encargos"></label>
+</fieldset>
+
+<fieldset data-q="7"><legend><div class="qhead"><span class="num">07</span><span class="qtitle">¿Cómo querés que se vea?</span></div></legend>
+  <div class="sub">Logo</div>
+  <div class="chips">
+    <label class="chip"><input type="radio" name="q7_logo" value="Tengo logo en buena calidad (PNG/PDF/vector)">Tengo logo en buena calidad</label>
+    <label class="chip"><input type="radio" name="q7_logo" value="Solo tengo el de Instagram">Solo el de Instagram</label>
+    <label class="chip"><input type="radio" name="q7_logo" value="No tengo logo">No tengo logo</label>
+  </div>
+  <div class="grid2">
+    <label class="f">Colores de la marca<input type="text" id="q7_colores" placeholder="Ej: negro y verde, como mi Instagram"></label>
+    <label class="f">Estilo en 3 palabras<input type="text" id="q7_estilo" placeholder="Ej: elegante, minimalista, cálido"></label>
+  </div>
+  <label class="f">Webs o cuentas que te gustan (y qué te gusta de ellas)<textarea id="q7_ref"></textarea></label>
+</fieldset>
+
+<fieldset data-q="8"><legend><div class="qhead"><span class="num">08</span><span class="qtitle">¿Qué contenido tenés listo?</span></div></legend>
+  <p class="hint">Si no tenés textos, los escribimos nosotros con lo que nos cuentes.</p>
+  <div class="chips">
+    <label class="chip"><input type="checkbox" name="q8" value="Fotos propias de productos/trabajos">Fotos propias</label>
+    <label class="chip"><input type="checkbox" name="q8" value="Fotos del local/equipo">Fotos del local o equipo</label>
+    <label class="chip"><input type="checkbox" name="q8" value="Videos">Videos</label>
+    <label class="chip"><input type="checkbox" name="q8" value="Texto 'Quiénes somos'">Texto "quiénes somos"</label>
+    <label class="chip"><input type="checkbox" name="q8" value="Reseñas/testimonios de clientes">Reseñas de clientes</label>
+    <label class="chip"><input type="checkbox" name="q8" value="Preguntas frecuentes">Preguntas frecuentes</label>
+    <label class="chip"><input type="checkbox" name="q8" value="Títulos, matrícula o certificaciones">Títulos o matrícula</label>
+    <label class="chip"><input type="checkbox" name="q8" value="Se pueden usar las fotos de Instagram">Usen las de mi Instagram</label>
+  </div>
+  <label class="f">¿Cómo nos pasás el material?<input type="text" id="q8_como" placeholder="Ej: Google Drive, WhatsApp, los bajan del Instagram"></label>
+</fieldset>
+
+<fieldset data-q="9"><legend><div class="qhead"><span class="num">09</span><span class="qtitle">¿Te interesa alguna de estas funciones?</span></div></legend>
+  <p class="hint">Son opcionales y se cotizan aparte. Marcá las que te interesen o "Por ahora ninguna".</p>
+  <div class="chips">
+    <label class="chip"><input type="checkbox" name="q9" value="Por ahora ninguna">Por ahora ninguna</label>
+    <label class="chip"><input type="checkbox" name="q9" value="Panel para cargar productos y precios yo mismo">Panel para cargar productos yo</label>
+    <label class="chip"><input type="checkbox" name="q9" value="Cotizador/carrito que manda el pedido a WhatsApp">Carrito que manda el pedido a WhatsApp</label>
+    <label class="chip"><input type="checkbox" name="q9" value="Calculador de envío">Calculador de envío</label>
+    <label class="chip"><input type="checkbox" name="q9" value="Mapa del local">Mapa del local</label>
+    <label class="chip"><input type="checkbox" name="q9" value="Código QR">Código QR</label>
+    <label class="chip"><input type="checkbox" name="q9" value="Formulario de contacto/presupuesto">Formulario de presupuesto</label>
+    <label class="chip"><input type="checkbox" name="q9" value="Galería de trabajos/portfolio">Galería de trabajos</label>
+    <label class="chip"><input type="checkbox" name="q9" value="Bot de WhatsApp con IA">Bot de WhatsApp con IA</label>
+    <label class="chip"><input type="checkbox" name="q9" value="Community manager">Community manager</label>
+    <label class="chip"><input type="checkbox" name="q9" value="Publicidad en Instagram/Facebook">Publicidad en Instagram y Facebook</label>
+  </div>
+  <label class="f">¿Alguna otra función que necesites?<input type="text" id="q9_otro" placeholder="Ej: guía de cuidados, imprimir pedidos"></label>
+</fieldset>
+
+<fieldset data-q="10"><legend><div class="qhead"><span class="num">10</span><span class="qtitle">Dominio, tiempos y presupuesto</span></div></legend>
+  <div class="sub">Dominio</div>
+  <p class="hint">Es la dirección de tu web, por ejemplo tunegocio.com.ar. Se paga aparte, una vez por año (un .com.ar sale alrededor de $8.000 a $10.000 al año).</p>
+  <div class="chips">
+    <label class="chip"><input type="radio" name="q10_dom" value="Ya tengo dominio">Ya tengo uno</label>
+    <label class="chip"><input type="radio" name="q10_dom" value="Quiero uno .com.ar">Quiero uno .com.ar</label>
+    <label class="chip"><input type="radio" name="q10_dom" value="Quiero uno .com">Quiero uno .com</label>
+    <label class="chip"><input type="radio" name="q10_dom" value="No tengo, ayúdenme a elegir">No tengo, ayúdenme a elegir</label>
+  </div>
+  <label class="f">Nombre que te gustaría<input type="text" id="q10_nombre" placeholder="Ej: tunegocio.com.ar"></label>
+  <div class="sub">¿Para cuándo la necesitás?</div>
+  <div class="chips">
+    <label class="chip"><input type="radio" name="q10_fecha" value="Lo antes posible">Lo antes posible</label>
+    <label class="chip"><input type="radio" name="q10_fecha" value="Este mes">Este mes</label>
+    <label class="chip"><input type="radio" name="q10_fecha" value="En 1 o 2 meses">En 1 o 2 meses</label>
+    <label class="chip"><input type="radio" name="q10_fecha" value="Sin apuro">Sin apuro</label>
+  </div>
+  <div class="sub">¿Cuánto pensás invertir?</div>
+  <div class="chips">
+    <label class="chip"><input type="radio" name="q10_presu" value="Hasta $150.000">Hasta $150.000</label>
+    <label class="chip"><input type="radio" name="q10_presu" value="$150.000 a $300.000">$150.000 a $300.000</label>
+    <label class="chip"><input type="radio" name="q10_presu" value="Más de $300.000">Más de $300.000</label>
+    <label class="chip"><input type="radio" name="q10_presu" value="Prefiero ver la propuesta primero">Prefiero ver la propuesta primero</label>
+  </div>
+  <label class="f">¿Quién decide y aprueba?<input type="text" id="q10_decide" placeholder="Ej: yo y mi socia"></label>
+  <label class="f">¿Algo más que quieras contarnos?<textarea id="q10_extra"></textarea></label>
+</fieldset>
+</form>
+
+<section class="final" aria-labelledby="finTitle">
+  <h2 id="finTitle">Mandanos tus respuestas</h2>
+  <p>Revisá el resumen y tocá el botón. Si no se abre WhatsApp, copiá el texto y mandalo al número de abajo.</p>
+  <p class="faltan" id="faltan" hidden></p>
+  <pre id="resumen">Completá el formulario y acá se arma el mensaje.</pre>
+  <div class="actions">
+    <a class="btn primary" id="waBtn" href="https://wa.me/5491165028141" target="_blank" rel="noopener">Enviar por WhatsApp</a>
+    <button type="button" class="btn ghost" id="copyBtn">Copiar texto</button>
+    <span class="toast" id="toast" hidden>Copiado</span>
+  </div>
+  <div class="num-wa">WhatsApp de Aura: <strong>+54 9 11 6502-8141</strong></div>
+</section>
+
+<footer>Hecho por Aura Soft Solutions · aurasoftsolutions.com.ar</footer>
+</div>
+
+<script>
+(function(){
+  const form=document.getElementById('brief');
+  const sets=[...form.querySelectorAll('fieldset')];
+  const titles=sets.map(s=>s.querySelector('.qtitle').textContent);
+  const v=id=>(document.getElementById(id)?.value||'').trim();
+  const checked=n=>[...form.querySelectorAll('input[name="'+n+'"]:checked')].map(i=>i.value).join(', ');
+  const KEY='brief-aura-v2';
+
+  function line(label,val){return val?('• '+label+': '+val+'\n'):'';}
+  function build(){
+    let t='Hola Aura! Les paso el formulario para mi web:\n\n';
+    const blocks=[
+      line('Negocio',v('q1_nombre'))+line('Rubro',v('q1_rubro'))+line('Instagram',v('q1_ig'))+line('Ubicación',v('q1_ciudad'))+line('Qué hacemos',v('q1_desc')),
+      line('Contacto',v('q2_contacto'))+line('WhatsApp',v('q2_wa'))+line('Email',v('q2_mail'))+line('Horarios',v('q2_horario'))+line('Dirección',v('q2_dir'))+line('Otros puntos de venta',v('q2_puntos'))+line('Otras redes',checked('q2_otras')),
+      line('Objetivos',checked('q3'))+line('Lo que más me preguntan',v('q3_dolor')),
+      line('Tipo de web',checked('q4'))+line('Web actual',v('q4_actual')),
+      line('Cantidad',v('q5_cant'))+line('Categorías',v('q5_cat'))+line('Precios',checked('q5_precio'))+line('Variantes',checked('q5_var'))+line('Lista de productos',checked('q5_lista'))+line('Más vendidos',v('q5_top')),
+      line('Pagos',checked('q6_pago'))+line('Entregas',checked('q6_ent'))+line('Zonas de envío',v('q6_zonas'))+line('Costo de envío',v('q6_costo'))+line('Seña/mínimo',v('q6_cond')),
+      line('Logo',checked('q7_logo'))+line('Colores',v('q7_colores'))+line('Estilo',v('q7_estilo'))+line('Referencias',v('q7_ref')),
+      line('Contenido listo',checked('q8'))+line('Envío del material',v('q8_como')),
+      line('Extras',checked('q9'))+line('Otra función',v('q9_otro')),
+      line('Dominio',checked('q10_dom'))+line('Nombre deseado',v('q10_nombre'))+line('Para cuándo',checked('q10_fecha'))+line('Presupuesto',checked('q10_presu'))+line('Decide',v('q10_decide'))+line('Comentarios',v('q10_extra'))
+    ];
+    let done=0; const miss=[];
+    blocks.forEach((b,i)=>{
+      sets[i].classList.toggle('done',!!b);
+      if(b){done++; t+=(i+1)+'. '+titles[i]+'\n'+b+'\n';} else miss.push(i+1);
+    });
+    const fal=document.getElementById('faltan');
+    fal.hidden=!(done&&miss.length);
+    fal.textContent='Te quedaron sin responder: '+miss.join(', ')+'. Si podés, completalas así te pasamos un presupuesto más preciso.';
+    document.getElementById('barFill').style.width=(done*10)+'%';
+    document.getElementById('progTxt').textContent=done+' de 10';
+    const out=done?t.trim():'Completá el formulario y acá se arma el mensaje.';
+    document.getElementById('resumen').textContent=out;
+    document.getElementById('waBtn').href='https://wa.me/5491165028141'+(done?'?text='+encodeURIComponent(out):'');
+    return out;
+  }
+  function save(){
+    try{
+      const data={};
+      form.querySelectorAll('input,textarea,select').forEach(el=>{
+        if(el.type==='checkbox'||el.type==='radio'){ if(el.checked)(data[el.name]=data[el.name]||[]).push(el.value);} else data[el.id]=el.value;
+      });
+      localStorage.setItem(KEY,JSON.stringify(data));
+    }catch(e){}
+  }
+  function load(){
+    try{
+      const data=JSON.parse(localStorage.getItem(KEY)||'null'); if(!data)return;
+      form.querySelectorAll('input,textarea,select').forEach(el=>{
+        if(el.type==='checkbox'||el.type==='radio') el.checked=(data[el.name]||[]).includes(el.value);
+        else if(data[el.id]!=null) el.value=data[el.id];
+      });
+    }catch(e){}
+  }
+  form.addEventListener('input',()=>{build();save();});
+  form.addEventListener('change',()=>{build();save();});
+  form.addEventListener('submit',e=>e.preventDefault());
+  document.getElementById('copyBtn').addEventListener('click',()=>{
+    const txt=build(); const toast=document.getElementById('toast');
+    const show=()=>{toast.hidden=false;setTimeout(()=>toast.hidden=true,1800);};
+    const fallback=()=>{const r=document.createRange();r.selectNodeContents(document.getElementById('resumen'));const s=getSelection();s.removeAllRanges();s.addRange(r);toast.textContent='Texto seleccionado, copialo';show();};
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(()=>{toast.textContent='Copiado';show();}).catch(fallback);}else fallback();
+  });
+  load(); build();
+})();
+</script>
+</body>
+</html>

@@ -1,5 +1,5 @@
 import { INSTAGRAM_URL } from "@/data/site-config";
-import { InstagramIcon } from "./Icons";
+import { ArrowRightIcon, InstagramIcon } from "./Icons";
 import QuoteForm from "./QuoteForm";
 import RevealOnScroll from "./RevealOnScroll";
 
@@ -24,12 +24,19 @@ export default function IdeaCTA() {
               <p className="mt-5 max-w-md text-base leading-relaxed text-muted sm:text-lg">
                 Respondé cuatro preguntas cortas y te escribimos por WhatsApp con info y presupuesto.
               </p>
+              <a
+                href="/formulario"
+                className="mt-8 flex w-fit items-center gap-2 rounded-full border border-border-strong bg-background/50 px-6 py-3 text-sm font-semibold text-foreground transition-colors hover:border-violet/60"
+              >
+                Pedí tu web
+                <ArrowRightIcon className="h-4 w-4" />
+              </a>
               {INSTAGRAM_URL && (
                 <a
                   href={INSTAGRAM_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-foreground transition-colors hover:text-violet"
+                  className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-foreground transition-colors hover:text-violet"
                 >
                   <InstagramIcon className="h-4 w-4" />
                   Mirá nuestro Instagram

@@ -10,15 +10,15 @@ const step = (index: number) => ({ "--i": index }) as CSSProperties;
 
 const ORBIT_IDS = [
   "barby-jeans",
-  "guapeton",
-  "her-off",
-  "castelar-growshop",
-  "boutique-flower-baskets",
-  "dj-panda",
-  "condes",
-  "reld",
   "srta-wine",
+  "castelar-growshop",
+  "la-viuda-grow",
   "truno-racing",
+  "alma-mates",
+  "kawsay-nutrientes",
+  "orlux-joyas",
+  "twister-seeds",
+  "guapeton",
 ];
 
 const orbitSites = ORBIT_IDS.flatMap((id) => {
