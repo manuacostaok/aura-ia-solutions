@@ -17,7 +17,7 @@ const ORBIT_IDS = [
   "dj-panda",
   "condes",
   "reld",
-  "reciclaprop",
+  "srta-wine",
   "truno-racing",
 ];
 

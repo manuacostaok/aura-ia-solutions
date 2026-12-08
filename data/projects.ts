@@ -143,6 +143,14 @@ export const works: Work[] = [
     image: "/screenshots/barby-jeans.webp",
   },
   {
+    id: "srta-wine",
+    name: "Srta Wine",
+    rubro: "tiendas",
+    description: "Tienda de remeras de Tan Biónica y Airbag: carrito, talles XS a XXXL, puntos de entrega en CABA, envíos a todo el país y pago con Mercado Pago.",
+    url: "https://srtawine.pages.dev/",
+    image: "/screenshots/srta-wine.webp",
+  },
+  {
     id: "reld",
     name: "Reld Refrigeración",
     rubro: "tiendas",
@@ -187,7 +195,7 @@ export const works: Work[] = [
     name: "Guapetón",
     rubro: "tiendas",
     description: "Catálogo online y checkout con Mercado Pago para una marca de camas para mascotas.",
-    url: "https://guapet-on.vercel.app/",
+    url: "https://guapeton.pages.dev/",
     image: "/screenshots/guapeton.webp",
   },
   {
