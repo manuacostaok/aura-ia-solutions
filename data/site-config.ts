@@ -22,7 +22,7 @@ export const siteConfig = {
   title: "Aura Soft Solutions — Tu web a medida en 10 días",
   description:
     "Diseñamos tu página web, catálogo o tienda online a medida y la publicamos en 10 días, con rondas de cambios incluidas. También software a medida, automatizaciones y WhatsApp Bots para negocios.",
-  url: "https://aura-soft-solutions.vercel.app",
+  url: "https://www.aurasoftsolutions.com.ar",
   whatsapp: WHATSAPP_NUMBER,
   instagram: INSTAGRAM_URL,
 };
