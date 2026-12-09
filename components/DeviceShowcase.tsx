@@ -56,7 +56,7 @@ export default function DeviceShowcase({ sites }: { sites: ShowcaseSite[] }) {
           <div className="laptop-base" />
         </div>
 
-        <div className="phone mx-auto w-[220px] sm:absolute sm:-bottom-8 sm:right-0 sm:w-[150px]">
+        <div className="parallax-y phone mx-auto w-[220px] sm:absolute sm:-bottom-8 sm:right-0 sm:w-[150px]">
           <div className="relative aspect-[390/844] w-full overflow-hidden rounded-[27px] bg-night">
             <AnimatePresence initial={false}>
               <motion.div key={site.id} className="absolute inset-0" {...fade}>

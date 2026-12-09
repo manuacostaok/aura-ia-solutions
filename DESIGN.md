@@ -1,18 +1,40 @@
 # DESIGN.md — Aura Soft Solutions
 
-Fuente de verdad del estilo: [AURA-estilo-2027.md](AURA-estilo-2027.md) (Aqua Splash).
-Reemplaza a la identidad violeta/azul anterior (auroras, galaxia, brillos).
+Fuente de verdad del estilo: [AURA-estilo-2027.md](AURA-estilo-2027.md) (Aqua Splash), más las reglas
+que Aura aplica en las webs de sus clientes (skills `diseno-web-sin-tics-ia` y `web-cliente-aura`).
 
-## Decisiones al aplicarlo
-- **Orden:** presentación animada → promesa y capturas reales → franja → cómo trabajamos (claro) →
-  tipos de web → trabajos → más que webs (claro) → por qué Aura → presupuesto → footer.
-- **Contacto al bajar:** la barra y el botón de WhatsApp no aparecen sobre la presentación.
-- **Tokens:** en `app/globals.css`. El fondo oscuro se llama `night` (no `base`: chocaría con `text-base`).
-- **Fuentes:** `next/font` las descarga en el build; el sitio no pide nada a Google en vivo.
-- **Capturas:** PC en `public/screenshots/`, celular en `public/screenshots/mobile/` (casos reales).
-- **Aparición al bajar:** solo CSS; el contenido nunca queda oculto con "reducir movimiento".
-- **Chat de ejemplo:** está rotulado como ejemplo; no es una conversación real.
+## Concepto y momento firma
+- **Concepto:** la web es una señal. Los anillos del logo se completan a medida que se baja, y lo que
+  se cuenta es cómo un mensaje se vuelve un pedido.
+- **Momento firma:** "Cómo atiende un agente": una conversación que se arma sola mientras se baja
+  (entrada → decisión → acción → control humano), con el panel fijo a la vista.
+
+## Navbar: se encoge al bajar (+ menú a pantalla completa en celular)
+Web larga con hero de marca grande. Aparece completa al salir de la presentación y se vuelve una
+píldora sólida al seguir bajando. El logo de la barra es el indicador de progreso. En celular los
+links van en un menú a pantalla completa (`aria-expanded`, Escape, foco, sin links cortados).
+
+## Técnicas de scroll
+1. Sección anclada contada con el scroll: "Cómo trabajamos" (la web se arma) y "Cómo atiende un agente".
+2. Texto que se enciende palabra por palabra (Por qué Aura).
+3. Capturas que se destapan de arriba hacia abajo (Trabajos).
+4. Contadores con datos reales (Trabajos).
+5. Paralaje del celular sobre la notebook (hero) y franja de promesas en movimiento continuo.
+6. Indicador de progreso: anillos del logo.
+Todo en CSS (`animation-timeline`) salvo los dos anclados y los contadores; sin soporte o con
+"reducir movimiento" el contenido se ve completo.
+
+## Reglas aplicadas
+- Sin degradés, brillos, vidrio ni puntos que laten. Sombras solo neutras y cortas.
+- Contraste: texto sobre oscuro ≥ 7:1 (mínimo medido 9,3:1), sobre claro ≥ 4,5:1.
+- Tipografías OFL embebidas en `app/fonts` (Space Grotesk, Inter, JetBrains Mono); nada de Google.
+- Sin filas de pasos numerados: el proceso se muestra con el producto.
+- Favicon 512, apple-touch-icon, og:image, JSON-LD, 404 propio.
+- Tokens en `app/globals.css`. El fondo oscuro se llama `night` (no `base`: chocaría con `text-base`).
+- Capturas de PC en `public/screenshots/` y de celular en `public/screenshots/mobile/` (casos reales).
+- El chat de ejemplo está rotulado como ejemplo; no es una conversación real.
 
 ## Pendiente si se aprueba
 - Pasar `public/formulario.html` al mismo estilo (sigue con el violeta).
 - Quitar las dependencias `three`, `@types/three` y `animejs`, que ya no se usan.
+- No probado en un celular real: solo simulación a 390 px.

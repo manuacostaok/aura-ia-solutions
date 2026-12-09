@@ -2,8 +2,9 @@
 
 import Image from "next/image";
 import { useState } from "react";
-import { rubroLabel, rubros, works, type RubroId } from "@/data/projects";
-import { getWhatsAppUrl, WHATSAPP_MESSAGES } from "@/data/site-config";
+import { projects, realCaseIds, rubroLabel, rubros, works, type RubroId } from "@/data/projects";
+import { DELIVERY_DAYS, getWhatsAppUrl, WHATSAPP_MESSAGES } from "@/data/site-config";
+import CountUp from "./CountUp";
 import { ArrowRightIcon, WhatsAppIcon } from "./Icons";
 import RevealOnScroll from "./RevealOnScroll";
 
@@ -13,6 +14,15 @@ type Filter = RubroId | "all";
 const PREVIEW_COUNT = 9;
 
 const hostOf = (url: string) => url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
+
+const platformCount = projects.filter((project) => project.enabled && project.featured).length;
+
+const stats = [
+  { value: works.length, label: "Sitios online" },
+  { value: realCaseIds.length, label: "Casos reales" },
+  { value: platformCount, label: "Plataformas propias" },
+  { value: DELIVERY_DAYS, label: "Días de entrega" },
+];
 
 const chips = [
   { id: "all" as const, label: "Todos", count: works.length },
@@ -47,6 +57,22 @@ export default function Works() {
           </p>
         </RevealOnScroll>
 
+        <dl className="mt-10 grid grid-cols-2 border-y-[1.5px] border-line sm:grid-cols-4">
+          {stats.map((stat, index) => (
+            <div
+              key={stat.label}
+              className={`py-5 ${index % 2 === 1 ? "border-l-[1.5px] border-line pl-5 sm:pl-6" : "sm:pl-0"} ${
+                index > 1 ? "border-t-[1.5px] border-line sm:border-t-0" : ""
+              } ${index >= 2 ? "sm:border-l-[1.5px] sm:pl-6" : ""}`}
+            >
+              <dd className="font-display text-4xl font-bold tracking-[-0.03em] text-aqua sm:text-5xl">
+                <CountUp to={stat.value} />
+              </dd>
+              <dt className="label mt-1 text-dim">{stat.label}</dt>
+            </div>
+          ))}
+        </dl>
+
         <div role="group" aria-label="Filtrar desarrollos por rubro" className="mt-8 flex flex-wrap gap-2">
           {chips.map((chip) => {
             const isActive = filter === chip.id;
@@ -74,9 +100,9 @@ export default function Works() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={`${work.name} — ${rubroLabel(work.rubro)} (se abre en una pestaña nueva)`}
-                className="group flex h-full flex-col rounded-[22px] border-[1.5px] border-line bg-surface p-3 transition-colors hover:border-aqua"
+                className="group flex h-full flex-col rounded-[22px] border-[1.5px] border-line bg-surface p-3 transition-[transform,border-color] duration-300 hover:-translate-y-1 hover:border-aqua active:-translate-y-1 active:border-aqua"
               >
-                <span className="block overflow-hidden rounded-xl border-[1.5px] border-line bg-night">
+                <span className="reveal-clip block overflow-hidden rounded-xl border-[1.5px] border-line bg-night">
                   <span aria-hidden="true" className="flex h-6 items-center gap-1.5 border-b-[1.5px] border-line px-3">
                     <span className="h-1.5 w-1.5 rounded-full bg-line" />
                     <span className="h-1.5 w-1.5 rounded-full bg-line" />
@@ -88,7 +114,7 @@ export default function Works() {
                       alt={`Captura de pantalla de ${work.name}`}
                       fill
                       sizes="(min-width: 1024px) 330px, (min-width: 640px) 45vw, 90vw"
-                      className="object-cover object-top"
+                      className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.04]"
                     />
                   </span>
                 </span>

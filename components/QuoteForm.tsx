@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { buildQuoteMessage, getWhatsAppUrl, QUOTE_WEB_TYPES, type QuoteWebType } from "@/data/site-config";
 import { WhatsAppIcon } from "./Icons";
 
@@ -9,6 +9,13 @@ const fieldClass =
 
 export default function QuoteForm() {
   const [webType, setWebType] = useState<QuoteWebType>("No sé, aconsejame");
+  const [sent, setSent] = useState(false);
+
+  useEffect(() => {
+    if (!sent) return;
+    const timer = setTimeout(() => setSent(false), 6000);
+    return () => clearTimeout(timer);
+  }, [sent]);
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -20,6 +27,7 @@ export default function QuoteForm() {
       notes: String(form.get("notes") ?? ""),
     });
     window.open(getWhatsAppUrl(message), "_blank", "noopener,noreferrer");
+    setSent(true);
   }
 
   return (
@@ -76,10 +84,20 @@ export default function QuoteForm() {
       </label>
 
       <button type="submit" className="btn btn-primary w-full !px-3 !text-sm sm:w-auto sm:!px-7">
-        <WhatsAppIcon className="h-4 w-4" />
-        Pedir presupuesto por WhatsApp
+        {sent ? (
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" className="h-5 w-5" aria-hidden="true">
+            <path d="M5 12.5l4.5 4.5L19 7.5" pathLength={1} className="draw-check" />
+          </svg>
+        ) : (
+          <WhatsAppIcon className="h-4 w-4" />
+        )}
+        {sent ? "Listo: se abrió WhatsApp" : "Pedir presupuesto por WhatsApp"}
       </button>
-      <p className="text-sm text-dim">Se abre WhatsApp con tu mensaje listo para enviar.</p>
+      <p role="status" className="text-sm text-dim">
+        {sent
+          ? "Si no se abrió, volvé a tocar el botón. Te respondemos por WhatsApp."
+          : "Se abre WhatsApp con tu mensaje listo para enviar."}
+      </p>
     </form>
   );
 }

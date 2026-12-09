@@ -1,36 +1,36 @@
 import { projects } from "@/data/projects";
 import { secondaryServices } from "@/data/services";
-import ChatLog from "./ChatLog";
+import AgentStory from "./AgentStory";
 import { iconByKey } from "./Icons";
 import ProductCard from "./ProductCard";
 import ProductsCarousel from "./ProductsCarousel";
 import RevealOnScroll from "./RevealOnScroll";
-import StepStack, { type Step } from "./StepStack";
+import type { StoryStep } from "./ScrollStory";
 
-const AGENT_FLOW: Step[] = [
+const AGENT_FLOW: StoryStep[] = [
   {
-    label: "01 · Entrada",
+    id: "entrada",
+    label: "Entrada",
     title: "Entra un mensaje",
     description: "Un cliente pregunta por WhatsApp, a cualquier hora.",
-    tone: "light",
   },
   {
-    label: "02 · Agente",
+    id: "agente",
+    label: "Agente",
     title: "El agente decide",
     description: "Entiende qué necesita y elige qué hacer.",
-    tone: "aqua",
   },
   {
-    label: "03 · Sistema",
+    id: "sistema",
+    label: "Sistema",
     title: "Se ejecuta la acción",
     description: "Envía el catálogo, toma el pedido o agenda el turno.",
-    tone: "light",
   },
   {
-    label: "04 · Resultado",
+    id: "resultado",
+    label: "Resultado",
     title: "Queda registrado",
-    description: "Lo revisás cuando quieras.",
-    tone: "dark",
+    description: "Lo revisás cuando quieras. Si algo se sale de lo normal, el agente te lo pasa a vos.",
   },
 ];
 
@@ -65,14 +65,8 @@ export default function Products() {
 
         <div className="mt-20">
           <p className="label text-ink-3">Cómo atiende un agente</p>
-          <div className="mt-6 grid grid-cols-1 gap-8 lg:grid-cols-2 lg:items-start lg:gap-14">
-            <div>
-              <StepStack steps={AGENT_FLOW} />
-              <p className="mt-6 text-base font-semibold">Si algo se sale de lo normal, el agente te lo pasa a vos.</p>
-            </div>
-            <RevealOnScroll className="lg:sticky lg:top-24">
-              <ChatLog />
-            </RevealOnScroll>
+          <div className="mt-6">
+            <AgentStory steps={AGENT_FLOW} />
           </div>
         </div>
 

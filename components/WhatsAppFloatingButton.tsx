@@ -4,20 +4,43 @@ import { useEffect, useState } from "react";
 import { getWhatsAppUrl } from "@/data/site-config";
 import { WhatsAppIcon } from "./Icons";
 
+/**
+ * Aparece al salir de la presentación y se aparta donde ya hay un contacto propio
+ * (el formulario de presupuesto y el footer), para no tapar campos ni botones.
+ */
 export default function WhatsAppFloatingButton() {
-  const [visible, setVisible] = useState(false);
+  const [pastIntro, setPastIntro] = useState(false);
+  const [covering, setCovering] = useState(false);
 
   useEffect(() => {
     const intro = document.getElementById("top");
-    if (!intro) return;
+    const form = document.getElementById("presupuesto");
+    const footer = document.querySelector("footer");
+    const observers: IntersectionObserver[] = [];
 
-    const observer = new IntersectionObserver(([entry]) => setVisible(!entry.isIntersecting), {
-      rootMargin: "-10% 0px 0px 0px",
+    if (intro) {
+      const observer = new IntersectionObserver(([entry]) => setPastIntro(!entry.isIntersecting), {
+        rootMargin: "-10% 0px 0px 0px",
+      });
+      observer.observe(intro);
+      observers.push(observer);
+    }
+
+    const overlaps = new Set<Element>();
+    const watch = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) overlaps.add(entry.target);
+        else overlaps.delete(entry.target);
+      }
+      setCovering(overlaps.size > 0);
     });
-    observer.observe(intro);
+    [form, footer].forEach((element) => element && watch.observe(element));
+    observers.push(watch);
 
-    return () => observer.disconnect();
+    return () => observers.forEach((observer) => observer.disconnect());
   }, []);
+
+  const visible = pastIntro && !covering;
 
   return (
     <a

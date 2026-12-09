@@ -1,48 +1,14 @@
-import { works } from "@/data/projects";
+import { realCaseIds, works } from "@/data/projects";
 import { DELIVERY_DAYS, siteConfig } from "@/data/site-config";
 import DeviceShowcase from "./DeviceShowcase";
 import { ArrowRightIcon } from "./Icons";
+import MiniFlow from "./MiniFlow";
 import RotatingWord from "./RotatingWord";
 
-/** Casos reales: cada uno tiene captura de PC y de celular en public/screenshots. */
-const REAL_IDS = [
-  "barby-jeans",
-  "srta-wine",
-  "castelar-growshop",
-  "la-viuda-grow",
-  "truno-racing",
-  "alma-mates",
-  "kawsay-nutrientes",
-  "orlux-joyas",
-  "twister-seeds",
-  "guapeton",
-];
-
-const sites = REAL_IDS.flatMap((id) => {
+const sites = realCaseIds.flatMap((id) => {
   const work = works.find((item) => item.id === id);
   return work ? [{ id: work.id, name: work.name, image: work.image, url: work.url }] : [];
 });
-
-const FLOW = ["Mensaje", "Agente", "Pedido"];
-
-function MiniFlow() {
-  return (
-    <ol aria-label="Mensaje, agente, pedido" className="flex max-w-sm items-center">
-      {FLOW.map((node, index) => (
-        <li key={node} className={`flex items-center ${index > 0 ? "flex-1" : ""}`}>
-          {index > 0 && <span aria-hidden="true" className="h-[1.5px] flex-1 bg-aqua" />}
-          <span
-            className={`label rounded-xl border-[1.5px] px-3 py-2.5 ${
-              node === "Agente" ? "border-aqua bg-aqua text-ink" : "border-line bg-surface text-snow"
-            }`}
-          >
-            {node}
-          </span>
-        </li>
-      ))}
-    </ol>
-  );
-}
 
 export default function Hero() {
   return (

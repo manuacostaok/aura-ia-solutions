@@ -1,12 +1,27 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
+import localFont from "next/font/local";
 import { siteConfig } from "@/data/site-config";
 import "./globals.css";
 
-// next/font descarga las fuentes en el build y las sirve desde el propio dominio.
-const space = Space_Grotesk({ variable: "--font-space", subsets: ["latin"], weight: ["700"], display: "swap" });
-const inter = Inter({ variable: "--font-inter", subsets: ["latin"], display: "swap" });
-const jetbrains = JetBrains_Mono({ variable: "--font-jetbrains", subsets: ["latin"], weight: ["500"], display: "swap" });
+// Tipografías libres (licencia OFL, ver app/fonts/OFL-*.txt) servidas desde el propio sitio.
+const space = localFont({
+  src: "./fonts/space-grotesk-latin-wght-normal.woff2",
+  variable: "--font-space",
+  weight: "300 700",
+  display: "swap",
+});
+const inter = localFont({
+  src: "./fonts/inter-latin-wght-normal.woff2",
+  variable: "--font-inter",
+  weight: "100 900",
+  display: "swap",
+});
+const jetbrains = localFont({
+  src: "./fonts/jetbrains-mono-latin-wght-normal.woff2",
+  variable: "--font-jetbrains",
+  weight: "100 800",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),

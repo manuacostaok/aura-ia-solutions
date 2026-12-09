@@ -1,6 +1,7 @@
 import { differentiators } from "@/data/content";
 import { LogoMark } from "./Logo";
 import RevealOnScroll from "./RevealOnScroll";
+import ScrollWords from "./ScrollWords";
 
 export default function WhyUs() {
   return (
@@ -12,10 +13,10 @@ export default function WhyUs() {
           <h2 className="title mt-4">
             El aura es lo que hace que te <span className="text-aqua">noten</span>.
           </h2>
-          <p className="mt-5 max-w-md text-base leading-relaxed text-dim">
-            Es la presencia que separa a tu negocio del resto. La construimos con webs a medida y pocos clientes a la
-            vez, para cuidar cada proyecto de principio a fin.
-          </p>
+          <ScrollWords
+            className="mt-5 max-w-md text-lg leading-relaxed text-snow"
+            text="Es la presencia que separa a tu negocio del resto. La construimos con webs a medida y pocos clientes a la vez, para cuidar cada proyecto de principio a fin."
+          />
         </RevealOnScroll>
 
         <ul>

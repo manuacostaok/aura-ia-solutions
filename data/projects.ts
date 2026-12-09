@@ -280,6 +280,20 @@ export const works: Work[] = [
   },
 ];
 
+/** Casos reales ya online. Cada uno tiene captura de PC (screenshots/) y de celular (screenshots/mobile/). */
+export const realCaseIds = [
+  "barby-jeans",
+  "srta-wine",
+  "castelar-growshop",
+  "la-viuda-grow",
+  "truno-racing",
+  "alma-mates",
+  "kawsay-nutrientes",
+  "orlux-joyas",
+  "twister-seeds",
+  "guapeton",
+];
+
 export const rubroLabel = (id: RubroId) => rubros.find((rubro) => rubro.id === id)?.label ?? id;
 
 /** Resuelve un proyecto (web o plataforma) a un formato común para previews. */

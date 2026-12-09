@@ -42,6 +42,24 @@ export function LogoMark({ className, animated = false }: { className?: string; 
   );
 }
 
+/**
+ * Isotipo que sirve de indicador de progreso: los tres anillos se completan a medida que se
+ * baja por la página. Sin soporte del navegador o con "reducir movimiento" se ve completo.
+ */
+export function ProgressMark({ className }: { className?: string }) {
+  return (
+    <svg viewBox="260 140 560 560" fill="none" strokeLinecap="round" strokeWidth="26" className={className} aria-hidden="true">
+      <circle cx="540" cy="420" r="42" fill="currentColor" stroke="none" />
+      {RINGS.map((path, index) => (
+        <g key={path}>
+          <path d={path} pathLength={1} className="ring-track" />
+          <path d={path} pathLength={1} stroke="currentColor" className={`ring-fill ring-fill-${index + 1}`} />
+        </g>
+      ))}
+    </svg>
+  );
+}
+
 /** Palabra AURA con las A sin travesaño. */
 export function Wordmark({ className }: { className?: string }) {
   return (
@@ -63,10 +81,11 @@ export function Wordmark({ className }: { className?: string }) {
   );
 }
 
-export function LogoLockup({ className = "" }: { className?: string }) {
+export function LogoLockup({ className = "", progress = false }: { className?: string; progress?: boolean }) {
+  const Mark = progress ? ProgressMark : LogoMark;
   return (
     <span role="img" aria-label="Aura Soft Solutions" className={`flex items-center gap-3.5 text-aqua ${className}`}>
-      <LogoMark className="h-9 w-9" />
+      <Mark className="h-9 w-9" />
       <Wordmark className="h-[19px] w-auto" />
     </span>
   );

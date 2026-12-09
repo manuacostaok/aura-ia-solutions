@@ -97,7 +97,11 @@ h3 {
     box-decoration-break: clone;
   }
 
+  /* Botones con relleno animado: una capa sólida sube desde abajo al pasar o tocar. */
   .btn {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
     display: inline-flex;
     min-height: 48px;
     align-items: center;
@@ -108,7 +112,25 @@ h3 {
     padding-inline: 1.75rem;
     font-size: 0.9375rem;
     font-weight: 600;
-    transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+    transition: color 0.25s, border-color 0.25s, transform 0.15s;
+  }
+
+  .btn::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    transform: translateY(101%);
+    transition: transform 0.3s cubic-bezier(0.65, 0, 0.35, 1);
+  }
+
+  .btn:hover::before,
+  .btn:active::before {
+    transform: translateY(0);
+  }
+
+  .btn:active {
+    transform: scale(0.98);
   }
 
   .btn-primary {
@@ -117,8 +139,11 @@ h3 {
     color: var(--color-ink);
   }
 
-  .btn-primary:hover {
+  .btn-primary::before {
     background: var(--color-snow);
+  }
+
+  .btn-primary:hover {
     border-color: var(--color-snow);
   }
 
@@ -126,9 +151,14 @@ h3 {
     border-color: currentColor;
   }
 
-  .btn-secondary:hover {
-    background: var(--color-surface);
-    color: var(--color-aqua);
+  .btn-secondary::before {
+    background: var(--color-aqua);
+  }
+
+  .btn-secondary:hover,
+  .btn-secondary:active {
+    color: var(--color-ink);
+    border-color: var(--color-aqua);
   }
 
   /* ---------- Marcos de dispositivo ---------- */
@@ -194,6 +224,81 @@ h3 {
       animation-range: entry 0% entry 30%;
     }
   }
+}
+
+/* ---------- Técnicas de scroll (solo CSS, con versión estática de respaldo) ---------- */
+
+@keyframes clip-in {
+  from { clip-path: inset(0 0 100% 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+
+@keyframes word-on {
+  from { opacity: 0.22; }
+  to { opacity: 1; }
+}
+
+@keyframes float-y {
+  from { transform: translateY(26px); }
+  to { transform: translateY(-26px); }
+}
+
+@keyframes ring-progress {
+  to { stroke-dashoffset: 0; }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    /* La captura se destapa de arriba hacia abajo al entrar. */
+    .reveal-clip {
+      animation: clip-in linear both;
+      animation-timeline: view();
+      animation-range: entry 5% entry 70%;
+    }
+
+    /* Texto que se enciende palabra por palabra mientras bajás. */
+    .scroll-word {
+      animation: word-on linear both;
+      animation-timeline: view();
+      animation-range:
+        cover calc(8% + var(--i) / var(--n) * 28%)
+        cover calc(18% + var(--i) / var(--n) * 28%);
+    }
+
+    /* Paralaje: el celular se mueve distinto que la notebook. */
+    .parallax-y {
+      animation: float-y linear both;
+      animation-timeline: view();
+    }
+  }
+}
+
+/* ---------- Indicador de progreso: los anillos del logo se completan al bajar ---------- */
+
+.ring-track {
+  stroke: var(--color-line);
+}
+
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .ring-fill {
+      stroke-dasharray: 1;
+      stroke-dashoffset: 1;
+      animation: ring-progress linear both;
+      animation-timeline: scroll(root);
+    }
+    .ring-fill-1 { animation-range: 0% 30%; }
+    .ring-fill-2 { animation-range: 30% 65%; }
+    .ring-fill-3 { animation-range: 65% 100%; }
+  }
+}
+
+/* ---------- Trazo que se dibuja (confirmación de envío) ---------- */
+
+.draw-check {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: ring-progress 0.5s ease-out 0.1s forwards;
 }
 
 /* ---------- Franja de promesas ---------- */
