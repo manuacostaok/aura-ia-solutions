@@ -1,5 +1,6 @@
 import Footer from "@/components/Footer";
 import Hero from "@/components/Hero";
+import Indispensable from "@/components/Indispensable";
 import IdeaCTA from "@/components/IdeaCTA";
 import Intro from "@/components/Intro";
 import Nav from "@/components/Nav";
@@ -37,6 +38,7 @@ export default function Home() {
         <Intro />
         <Hero />
         <PromiseStrip />
+        <Indispensable />
         <ProcessSection />
         <Services />
         <Works />

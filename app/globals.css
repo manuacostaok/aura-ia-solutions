@@ -147,6 +147,22 @@ h3 {
     border-color: var(--color-snow);
   }
 
+  /* Botón oscuro para usar sobre fondo aqua. */
+  .btn-ink {
+    background: var(--color-ink);
+    border-color: var(--color-ink);
+    color: var(--color-snow);
+  }
+
+  .btn-ink::before {
+    background: var(--color-snow);
+  }
+
+  .btn-ink:hover,
+  .btn-ink:active {
+    color: var(--color-ink);
+  }
+
   .btn-secondary {
     border-color: currentColor;
   }

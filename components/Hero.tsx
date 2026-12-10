@@ -4,6 +4,7 @@ import DeviceShowcase from "./DeviceShowcase";
 import { ArrowRightIcon } from "./Icons";
 import MiniFlow from "./MiniFlow";
 import RotatingWord from "./RotatingWord";
+import Signal from "./Signal";
 
 const sites = realCaseIds.flatMap((id) => {
   const work = works.find((item) => item.id === id);
@@ -12,14 +13,11 @@ const sites = realCaseIds.flatMap((id) => {
 
 export default function Hero() {
   return (
-    <section id="inicio" className="section scroll-mt-16 border-t-[1.5px] border-line">
+    <section id="inicio" className="section relative isolate scroll-mt-16 overflow-clip border-t-[1.5px] border-line">
+      <Signal count={6} rotate={160} className="-bottom-80 -right-64 h-[58rem] w-[58rem]" />
       <div className="shell grid grid-cols-1 items-center gap-16 lg:grid-cols-[1.05fr_1fr] lg:gap-14">
         <div>
-          <p className="label text-dim">
-            {siteConfig.brand} · {siteConfig.tagline}
-          </p>
-
-          <h1 className="mt-5 text-[clamp(2.4rem,5.4vw,3.75rem)] leading-[1.02] tracking-[-0.035em]">
+          <h1 className="text-[clamp(2.4rem,5.4vw,3.75rem)] leading-[1.02] tracking-[-0.035em]">
             Tu web a medida en {DELIVERY_DAYS} días
             <span className="block whitespace-nowrap text-[clamp(1.7rem,7.2vw,3.4rem)]">
               para <RotatingWord />

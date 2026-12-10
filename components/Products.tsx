@@ -5,6 +5,7 @@ import { iconByKey } from "./Icons";
 import ProductCard from "./ProductCard";
 import ProductsCarousel from "./ProductsCarousel";
 import RevealOnScroll from "./RevealOnScroll";
+import Signal from "./Signal";
 import type { StoryStep } from "./ScrollStory";
 
 const AGENT_FLOW: StoryStep[] = [
@@ -38,13 +39,11 @@ export default function Products() {
   const visibleProjects = projects.filter((project) => project.enabled && project.featured);
 
   return (
-    <section id="productos" className="on-paper section scroll-mt-16 bg-paper text-ink">
+    <section id="productos" className="on-paper section relative isolate scroll-mt-16 overflow-clip bg-paper text-ink">
+      <Signal tone="paper" count={5} rotate={110} className="-left-80 top-24 h-[50rem] w-[50rem]" />
       <div className="shell">
         <RevealOnScroll className="max-w-2xl">
-          <p className="label text-ink-3">Más que webs</p>
-          <h2 className="title mt-4">
-            Cuando una web no alcanza, construimos el <span className="mark">sistema</span>.
-          </h2>
+          <h2 className="title">Cuando una web no alcanza, construimos el sistema.</h2>
           <p className="mt-4 text-base text-ink-2 sm:text-lg">
             Software a medida, automatizaciones y bots para que tu negocio también atienda y se organice solo.
           </p>
@@ -64,13 +63,15 @@ export default function Products() {
         </ul>
 
         <div className="mt-20">
-          <p className="label text-ink-3">Cómo atiende un agente</p>
+          <h3 className="font-display text-2xl font-bold tracking-[-0.02em] sm:text-3xl">Cómo atiende un agente</h3>
           <div className="mt-6">
             <AgentStory steps={AGENT_FLOW} />
           </div>
         </div>
 
-        <p className="label mt-20 text-ink-3">Plataformas que ya construimos y funcionan</p>
+        <h3 className="mt-20 font-display text-2xl font-bold tracking-[-0.02em] sm:text-3xl">
+          Plataformas que ya construimos y funcionan
+        </h3>
         <div className="mt-5">
           <ProductsCarousel label="Plataformas y paneles">
             {visibleProjects.map((project) => (

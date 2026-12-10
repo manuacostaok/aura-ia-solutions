@@ -1,15 +1,28 @@
 import type { CSSProperties } from "react";
 import { ArrowRightIcon } from "./Icons";
 import { LogoMark, Wordmark } from "./Logo";
+import Signal, { signalExtent } from "./Signal";
 
 const delay = (seconds: number) => ({ "--delay": `${seconds}s` }) as CSSProperties;
+
+const SIGNAL_RINGS = 16;
+// Tamaño de la señal relativo al isotipo (560 unidades de ancho), para que los anillos coincidan con los del logo.
+const SIGNAL_SIZE = `${((2 * signalExtent(SIGNAL_RINGS)) / 560) * 100}%`;
 
 /** Primera pantalla: presentación sobria. El contacto aparece recién al bajar. */
 export default function Intro() {
   return (
-    <section id="top" className="flex min-h-[100svh] flex-col items-center justify-center px-6 pb-24 pt-16 text-center">
+    <section id="top" className="relative isolate flex min-h-[100svh] flex-col items-center justify-center overflow-clip px-6 pb-24 pt-16 text-center">
       <div role="img" aria-label="Aura Soft Solutions" className="flex flex-col items-center text-aqua">
-        <LogoMark animated className="h-40 w-40 sm:h-52 sm:w-52" />
+        <span className="relative block h-40 w-40 sm:h-52 sm:w-52">
+          <Signal
+            intro
+            count={SIGNAL_RINGS}
+            size={SIGNAL_SIZE}
+            className="left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2"
+          />
+          <LogoMark animated className="relative h-full w-full" />
+        </span>
         <span className="intro-in mt-6 block" style={delay(1.7)}>
           <Wordmark className="h-9 w-auto sm:h-11" />
         </span>

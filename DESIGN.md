@@ -24,6 +24,22 @@ links van en un menú a pantalla completa (`aria-expanded`, Escape, foco, sin li
 Todo en CSS (`animation-timeline`) salvo los dos anclados y los contadores; sin soporte o con
 "reducir movimiento" el contenido se ve completo.
 
+## Color: el aqua es protagonista (decisión de Manu, se aparta de la guía 70/30)
+- Bloques enteros en aqua `#87CED2` con texto `#0B1318` (nunca blanco): franja de promesas + "Hoy es
+  indispensable" (un solo bloque continuo) y el cierre con el formulario. Dentro, paneles oscuros.
+- Oscuro (`#0B1318`) para la presentación, el hero, servicios, trabajos y "Por qué Aura"; claro para
+  el proceso y "Más que webs". Para volver al 70% oscuro basta con cambiar el fondo de esas 3 secciones.
+- Contraste medido: `#0B1318` sobre aqua 10,6:1; `#34444A` sobre aqua 5,7:1.
+
+## Fondo propio: la señal
+Los anillos del logo, repetidos hacia afuera como línea fina, grandes y cortados por el borde, con un
+ángulo distinto en cada sección (`components/Signal.tsx`). En la presentación nacen del logo.
+
+## Tono de la página
+- Título de cada sección sin etiqueta mono repetida ni palabra resaltada en cada una.
+- Argumento central: tener web propia hoy es indispensable ("Hoy, antes de elegirte, te buscan").
+- Trabajos: el primer caso va destacado y ancho, sin cajas redondeadas, con la columna del medio escalonada.
+
 ## Reglas aplicadas
 - Sin degradés, brillos, vidrio ni puntos que laten. Sombras solo neutras y cortas.
 - Contraste: texto sobre oscuro ≥ 7:1 (mínimo medido 9,3:1), sobre claro ≥ 4,5:1.

@@ -2,6 +2,7 @@ import { processSteps } from "@/data/content";
 import { DELIVERY_DAYS } from "@/data/site-config";
 import ProcessStory from "./ProcessStory";
 import RevealOnScroll from "./RevealOnScroll";
+import Signal from "./Signal";
 
 const TAGS: Record<string, string> = {
   elegimos: "Elegimos",
@@ -13,13 +14,11 @@ const TAGS: Record<string, string> = {
 
 export default function ProcessSection() {
   return (
-    <section id="proceso" className="on-paper section scroll-mt-16 bg-paper text-ink">
+    <section id="proceso" className="on-paper section relative isolate scroll-mt-16 overflow-clip bg-paper text-ink">
+      <Signal tone="paper" count={5} rotate={20} className="-right-72 -top-48 h-[48rem] w-[48rem]" />
       <div className="shell">
         <RevealOnScroll className="max-w-2xl">
-          <p className="label text-ink-3">Cómo trabajamos</p>
-          <h2 className="title mt-4">
-            Tu web en <span className="mark whitespace-nowrap">{DELIVERY_DAYS} días</span> y sin estrés.
-          </h2>
+          <h2 className="title">Tu web en {DELIVERY_DAYS} días y sin estrés.</h2>
           <p className="mt-5 text-base leading-relaxed text-ink-2 sm:text-lg">
             Nos ocupamos del diseño y de la puesta online. Vos contanos de tu negocio y mandanos tus fotos.
           </p>

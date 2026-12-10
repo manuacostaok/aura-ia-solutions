@@ -24,7 +24,7 @@ export const siteConfig = {
     "Webs, catálogos y tiendas con la identidad de tu marca. Rondas de cambios incluidas, hasta que quede como la imaginaste.",
   title: `Aura Soft Solutions — Tu web a medida en ${DELIVERY_DAYS} días`,
   description:
-    `Diseñamos tu página web, catálogo o tienda online a medida y la publicamos en ${DELIVERY_DAYS} días, con rondas de cambios incluidas. También software a medida, automatizaciones y WhatsApp Bots para negocios.`,
+    `Hoy tener una web propia es indispensable para tu negocio. Diseñamos tu página web, catálogo o tienda online a medida y la publicamos en ${DELIVERY_DAYS} días, con rondas de cambios incluidas. También software a medida, automatizaciones y WhatsApp Bots.`,
   url: "https://www.aurasoftsolutions.com.ar",
   whatsapp: WHATSAPP_NUMBER,
   instagram: INSTAGRAM_URL,

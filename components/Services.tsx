@@ -7,6 +7,7 @@ import { findShowcase, type Showcase } from "@/data/projects";
 import { primaryServices } from "@/data/services";
 import { ArrowRightIcon, iconByKey } from "./Icons";
 import RevealOnScroll from "./RevealOnScroll";
+import Signal from "./Signal";
 
 function Laptop({ showcase }: { showcase: Showcase }) {
   const shouldReduceMotion = useReducedMotion();
@@ -59,13 +60,11 @@ export default function Services() {
   const activeShowcase = findShowcase(active.exampleId);
 
   return (
-    <section id="servicios" className="section scroll-mt-16">
+    <section id="servicios" className="section relative isolate scroll-mt-16 overflow-clip">
+      <Signal count={5} rotate={250} className="-bottom-72 -left-72 h-[50rem] w-[50rem]" />
       <div className="shell">
         <RevealOnScroll className="max-w-2xl">
-          <p className="label text-dim">Qué hacemos</p>
-          <h2 className="title mt-4">
-            Elegí la web que tu negocio <span className="text-aqua">necesita</span>.
-          </h2>
+          <h2 className="title">Elegí la web que tu negocio necesita.</h2>
           <p className="mt-4 text-base text-dim sm:text-lg">
             Tres formatos, según cómo vendés. Tocá uno para ver un trabajo real.
           </p>
