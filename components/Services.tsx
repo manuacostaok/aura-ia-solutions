@@ -81,7 +81,7 @@ export default function Services() {
               return (
                 <li
                   key={service.id}
-                  className={`rounded-[22px] border-[1.5px] transition-colors ${
+                  className={`flip-3d rounded-[22px] border-[1.5px] transition-colors ${
                     isActive ? "border-aqua bg-surface" : "border-line"
                   }`}
                 >

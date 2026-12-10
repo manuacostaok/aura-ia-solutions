@@ -5,6 +5,7 @@ import { iconByKey } from "./Icons";
 import ProductCard from "./ProductCard";
 import ProductsCarousel from "./ProductsCarousel";
 import RevealOnScroll from "./RevealOnScroll";
+import Tilt from "./Tilt";
 import Signal from "./Signal";
 import type { StoryStep } from "./ScrollStory";
 
@@ -53,7 +54,7 @@ export default function Products() {
           {secondaryServices.map((service) => {
             const Icon = iconByKey[service.icon];
             return (
-              <li key={service.id} className="border-t-[1.5px] border-ink pt-5">
+              <li key={service.id} className="flip-3d border-t-[1.5px] border-ink pt-5">
                 <Icon className="h-6 w-6" />
                 <p className="mt-3 font-display text-lg font-bold tracking-[-0.01em]">{service.title}</p>
                 <p className="mt-1.5 text-sm leading-relaxed text-ink-2">{service.description}</p>
@@ -79,7 +80,9 @@ export default function Products() {
                 key={project.id}
                 className="flex shrink-0 basis-[86%] snap-start sm:basis-[calc((100%-1.25rem)/2)] lg:basis-[calc((100%-2.5rem)/3)]"
               >
-                <ProductCard project={project} />
+                <Tilt className="flex w-full" max={6}>
+                  <ProductCard project={project} />
+                </Tilt>
               </li>
             ))}
           </ProductsCarousel>

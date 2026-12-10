@@ -22,7 +22,7 @@ export default function WhyUs() {
 
         <ul>
           {differentiators.map((item) => (
-            <li key={item.id} className="border-t-[1.5px] border-line py-7 last:border-b-[1.5px]">
+            <li key={item.id} className="rise-3d border-t-[1.5px] border-line py-7 last:border-b-[1.5px]">
               <RevealOnScroll>
                 <h3 className="text-xl tracking-[-0.02em] sm:text-2xl">{item.title}</h3>
                 <p className="mt-2 max-w-lg text-base leading-relaxed text-dim">{item.description}</p>

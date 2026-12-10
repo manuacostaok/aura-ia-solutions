@@ -129,7 +129,8 @@ export default function Works() {
           <h3 className="font-display text-2xl font-bold tracking-[-0.02em] sm:text-3xl">También en nuestra biblioteca</h3>
           <ul className="mt-6 grid grid-cols-2 gap-x-5 gap-y-8 lg:grid-cols-4">
             {library.map((work) => (
-              <li key={work.id}>
+              <li key={work.id} className="flip-3d">
+                <Tilt max={9}>
                 <a
                   href={work.url}
                   target="_blank"
@@ -151,10 +152,11 @@ export default function Works() {
                     {work.name}
                   </span>
                 </a>
+                </Tilt>
               </li>
             ))}
 
-            <li>
+            <li className="flip-3d">
               <a
                 href={getWhatsAppUrl(WHATSAPP_MESSAGES.web)}
                 className="flex h-full min-h-48 flex-col items-start justify-between gap-5 rounded-md border-[1.5px] border-dashed border-line p-5 hover:border-aqua"

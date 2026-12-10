@@ -34,16 +34,18 @@ export default function Signal({
   const dotFill = tone === "dark" ? "fill-aqua/60" : tone === "aqua" ? "fill-ink/40" : "fill-ink-3/50";
 
   return (
+    <div
+      aria-hidden="true"
+      style={size ? { width: size, height: size } : undefined}
+      className={`pointer-events-none absolute -z-10 ${intro ? "" : "signal-floor"} ${className}`}
+    >
     <svg
       aria-hidden="true"
       viewBox={`${-extent} ${-extent} ${extent * 2} ${extent * 2}`}
       fill="none"
       strokeLinecap="round"
-      style={{
-        ...(intro ? { "--delay": "2.1s" } : {}),
-        ...(size ? { width: size, height: size } : {}),
-      } as React.CSSProperties}
-      className={`${intro ? "intro-in" : "reveal"} pointer-events-none absolute -z-10 ${tone === "dark" ? "stroke-aqua/20" : tone === "aqua" ? "stroke-ink/15" : "stroke-paper-line"} ${className}`}
+      style={(intro ? { "--delay": "2.1s" } : undefined) as unknown as React.CSSProperties}
+      className={`${intro ? "intro-in" : "reveal"} block h-full w-full ${tone === "dark" ? "stroke-aqua/20" : tone === "aqua" ? "stroke-ink/15" : "stroke-paper-line"}`}
     >
       <g transform={`rotate(${rotate})`}>
         {radii.map((r) => (
@@ -73,5 +75,6 @@ export default function Signal({
           );
         })}
     </svg>
+    </div>
   );
 }

@@ -30,9 +30,11 @@ export default function PromiseStrip() {
       aria-label="Lo que prometemos"
       className="on-paper overflow-hidden border-y-[1.5px] border-ink bg-aqua py-5 text-ink sm:py-7"
     >
-      <div className="marquee-track">
-        <Row />
-        <Row hidden />
+      <div className="flip-3d">
+        <div className="marquee-track">
+          <Row />
+          <Row hidden />
+        </div>
       </div>
     </section>
   );

@@ -338,8 +338,54 @@ h3 {
   to { transform: perspective(1400px) rotateY(0deg) translateX(0); opacity: 1; }
 }
 
+.flip-3d {
+  transform-origin: 50% 0%;
+}
+
+.rise-3d-r {
+  transform-origin: 100% 50%;
+}
+
+.signal-floor {
+  transform-origin: 50% 50%;
+}
+
+@keyframes flip-3d {
+  from { transform: perspective(1200px) rotateX(36deg) translateY(28px); opacity: 0.1; }
+  to { transform: perspective(1200px) rotateX(0deg) translateY(0); opacity: 1; }
+}
+
+@keyframes rise-3d-r {
+  from { transform: perspective(1400px) rotateY(30deg) translateX(24px); opacity: 0.2; }
+  to { transform: perspective(1400px) rotateY(0deg) translateX(0); opacity: 1; }
+}
+
+/* Los anillos de fondo se acuestan como un piso y se van parando al bajar. */
+@keyframes signal-floor {
+  from { transform: perspective(1100px) rotateX(74deg); }
+  to { transform: perspective(1100px) rotateX(38deg); }
+}
+
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
+    .flip-3d {
+      animation: flip-3d linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 65%;
+    }
+
+    .rise-3d-r {
+      animation: rise-3d-r linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 70%;
+    }
+
+    .signal-floor {
+      animation: signal-floor linear both;
+      animation-timeline: view();
+      animation-range: cover 0% cover 100%;
+    }
+
     .lid {
       animation: lid-open linear both;
       animation-timeline: view();

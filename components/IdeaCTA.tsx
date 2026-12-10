@@ -34,7 +34,7 @@ export default function IdeaCTA() {
           )}
         </RevealOnScroll>
 
-        <div className="rounded-md bg-night p-5 text-snow sm:p-8">
+        <div className="rise-3d-r rounded-md bg-night p-5 text-snow sm:p-8">
           <QuoteForm />
         </div>
       </div>

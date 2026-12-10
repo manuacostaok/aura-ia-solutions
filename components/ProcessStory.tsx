@@ -14,7 +14,13 @@ const CONTENT = ["Logo", "Fotos", "Textos"];
 /** Una web que se va armando mientras se baja: cada etapa del proceso muestra su estado real. */
 function Build({ active }: { active: number }) {
   const online = active === 4;
+  // La notebook gira un poco con cada etapa, como si la fueras rodeando.
+  const turn = (active - 2) * 7;
   return (
+    <div
+      className="transition-transform duration-[900ms] ease-out will-change-transform"
+      style={{ transform: `perspective(1400px) rotateY(${turn}deg) rotateX(${active === 2 ? 3 : 0}deg)` }}
+    >
     <div className="lid-stage">
       <div className="laptop-screen lid">
         <div className="overflow-hidden rounded-t-md bg-night">
@@ -79,6 +85,7 @@ function Build({ active }: { active: number }) {
         </div>
       </div>
       <div className="laptop-base" />
+    </div>
     </div>
   );
 }

@@ -37,11 +37,11 @@ export default function Home() {
         <OrbitHero />
         <PromiseStrip />
         <Indispensable />
+        <WhyUs />
         <ProcessSection />
         <Services />
         <Works />
         <Products />
-        <WhyUs />
         <IdeaCTA />
       </main>
       <Footer />
