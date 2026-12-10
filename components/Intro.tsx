@@ -1,6 +1,7 @@
 import type { CSSProperties } from "react";
 import { ArrowRightIcon } from "./Icons";
 import { LogoMark, Wordmark } from "./Logo";
+import Aurora from "./Aurora";
 import Signal, { signalExtent } from "./Signal";
 
 const delay = (seconds: number) => ({ "--delay": `${seconds}s` }) as CSSProperties;
@@ -13,10 +14,12 @@ const SIGNAL_SIZE = `${((2 * signalExtent(SIGNAL_RINGS)) / 560) * 100}%`;
 export default function Intro() {
   return (
     <section id="top" className="relative isolate flex min-h-[100svh] flex-col items-center justify-center overflow-clip px-6 pb-24 pt-16 text-center">
+      <Aurora intro className="inset-x-0 top-0 h-[24rem] sm:h-[32rem]" />
       <div role="img" aria-label="Aura Soft Solutions" className="flex flex-col items-center text-aqua">
         <span className="relative block h-40 w-40 sm:h-52 sm:w-52">
           <Signal
             intro
+            orbit
             count={SIGNAL_RINGS}
             size={SIGNAL_SIZE}
             className="left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2"

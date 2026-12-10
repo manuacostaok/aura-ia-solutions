@@ -15,7 +15,7 @@ const hostOf = (url: string) => url.replace(/^https?:\/\/(www\.)?/, "").replace(
 export default function Hero() {
   return (
     <section id="inicio" className="section relative isolate scroll-mt-16 overflow-clip border-t-[1.5px] border-line">
-      <Signal count={6} rotate={160} className="-bottom-80 -right-64 h-[58rem] w-[58rem]" />
+      <Signal orbit count={6} rotate={160} className="-bottom-80 -right-64 h-[58rem] w-[58rem]" />
       <div className="shell grid grid-cols-1 items-center gap-14 lg:grid-cols-[0.92fr_1.08fr] lg:gap-12">
         <div>
           <h1 className="text-[clamp(2.4rem,5.4vw,3.75rem)] leading-[1.02] tracking-[-0.035em]">

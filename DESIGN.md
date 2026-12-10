@@ -45,6 +45,16 @@ Todo en CSS (`animation-timeline`) salvo los dos anclados y los contadores; sin 
 Los anillos del logo, repetidos hacia afuera como línea fina, grandes y cortados por el borde, con un
 ángulo distinto en cada sección (`components/Signal.tsx`). En la presentación nacen del logo.
 
+## Galaxia y aurora (la versión 2027 de lo que tenía la web anterior)
+La web anterior tenía una galaxia 3D de puntos y un fondo de auroras difuso. El estilo 2027 prohíbe
+degradés, brillos y partículas, así que se reinterpretaron en líneas finas aqua:
+- **Galaxia = órbitas del logo** (`Signal` con `orbit`): los anillos del logo con un punto que gira
+  muy lento sobre cada anillo alterno. En la presentación (16 anillos) y en el hero.
+- **Aurora = cintas de líneas finas** (`components/Aurora.tsx`): ondulan y se desplazan despacio; el
+  "brillo" sale de que las líneas del centro de la cinta son más visibles que las del borde. En la
+  presentación y en "El aura es lo que hace que te noten" (con `subtle` por el texto).
+- Sin degradé de color, desenfoque ni resplandor. Con movimiento reducido quedan quietas.
+
 ## Tono de la página
 - Título de cada sección sin etiqueta mono repetida ni palabra resaltada en cada una.
 - Argumento central: tener web propia hoy es indispensable ("Hoy, antes de elegirte, te buscan").

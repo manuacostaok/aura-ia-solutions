@@ -1,4 +1,5 @@
 import { differentiators } from "@/data/content";
+import Aurora from "./Aurora";
 import { LogoMark } from "./Logo";
 import RevealOnScroll from "./RevealOnScroll";
 import ScrollWords from "./ScrollWords";
@@ -7,6 +8,7 @@ import Signal from "./Signal";
 export default function WhyUs() {
   return (
     <section className="section relative isolate overflow-clip">
+      <Aurora subtle className="inset-x-0 top-6 h-[34rem]" />
       <Signal count={5} rotate={300} className="-right-72 top-1/2 h-[50rem] w-[50rem] -translate-y-1/2" />
       <div className="shell grid grid-cols-1 gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
         <RevealOnScroll>

@@ -10,6 +10,7 @@ export default function Signal({
   tone = "dark",
   rotate = 0,
   intro = false,
+  orbit = false,
   size,
   className = "",
 }: {
@@ -18,6 +19,8 @@ export default function Signal({
   rotate?: number;
   /** Aparece al cargar, después del logo, en vez de al bajar. */
   intro?: boolean;
+  /** Suma puntos que giran muy lento sobre los anillos, como órbitas. */
+  orbit?: boolean;
   /** Ancho y alto fijos (CSS). Si no se da, el tamaño sale de className. */
   size?: string;
   className?: string;
@@ -27,6 +30,8 @@ export default function Signal({
   const gap = (21.5 * Math.PI) / 180;
   const radii = Array.from({ length: count }, (_, index) => start + index * step);
   const extent = signalExtent(count);
+  const dotRadius = extent * 0.0065;
+  const dotFill = tone === "dark" ? "fill-aqua/60" : tone === "aqua" ? "fill-ink/40" : "fill-ink-3/50";
 
   return (
     <svg
@@ -50,6 +55,23 @@ export default function Signal({
           />
         ))}
       </g>
+      {orbit &&
+        radii.map((r, index) => {
+          if (index % 2 === 1) return null;
+          const angle = index * 2.4 + 0.9;
+          return (
+            <g
+              key={`orbit-${r}`}
+              className="orbit"
+              style={{
+                animationDuration: `${90 + index * 40}s`,
+                animationDirection: index % 4 === 0 ? "normal" : "reverse",
+              }}
+            >
+              <circle cx={r * Math.sin(angle)} cy={-r * Math.cos(angle)} r={dotRadius} className={dotFill} />
+            </g>
+          );
+        })}
     </svg>
   );
 }

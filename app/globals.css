@@ -351,6 +351,34 @@ h3 {
   94%, 100% { transform: translateY(calc(-100% + 100cqh)); }
 }
 
+/* ---------- Galaxia y aurora de la marca (líneas finas, sin brillo) ---------- */
+
+@keyframes orbit-spin {
+  to { transform: rotate(360deg); }
+}
+
+.orbit {
+  animation: orbit-spin 120s linear infinite;
+}
+
+@keyframes aurora-a {
+  from { transform: translate(-70px, 0); }
+  to { transform: translate(70px, 26px); }
+}
+
+@keyframes aurora-b {
+  from { transform: translate(60px, 10px); }
+  to { transform: translate(-60px, -16px); }
+}
+
+.aurora-a {
+  animation: aurora-a 48s ease-in-out infinite alternate;
+}
+
+.aurora-b {
+  animation: aurora-b 62s ease-in-out infinite alternate;
+}
+
 /* ---------- Focus ---------- */
 
 a:focus-visible,
@@ -371,7 +399,10 @@ label:focus-within {
   html {
     scroll-behavior: auto;
   }
-  .site-scroll {
+  .site-scroll,
+  .orbit,
+  .aurora-a,
+  .aurora-b {
     animation: none !important;
   }
   *,
