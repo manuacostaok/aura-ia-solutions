@@ -231,14 +231,6 @@ export const works: Work[] = [
     image: "/screenshots/boutique-flowers.webp",
   },
   {
-    id: "her-off",
-    name: "HER OFF",
-    rubro: "fitness",
-    description: "Sitio para un gimnasio de entrenamiento funcional en Rosario: método, horarios y postulaciones.",
-    url: "https://herox-gym.vercel.app/",
-    image: "/screenshots/herox-gym.webp",
-  },
-  {
     id: "condes",
     name: "Condes Marketing Digital",
     rubro: "marketing",

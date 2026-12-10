@@ -59,7 +59,7 @@ function Build({ active }: { active: number }) {
 
             <Layer on={active >= 2}>
               <Image
-                src="/screenshots/barby-jeans.webp"
+                src="/screenshots/castelar-growshop.webp"
                 alt=""
                 fill
                 sizes="(min-width: 1024px) 480px, 90vw"

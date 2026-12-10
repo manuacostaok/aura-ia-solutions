@@ -19,7 +19,7 @@ export const primaryServices: PrimaryService[] = [
     result: "Una web que trabaja para vos, no un folleto digital.",
     icon: "web",
     rubros: ["Inmobiliarias", "Fotografía", "Gimnasios", "Artistas", "Estudios"],
-    exampleId: "her-off",
+    exampleId: "truno-racing",
   },
   {
     id: "carrito-whatsapp",

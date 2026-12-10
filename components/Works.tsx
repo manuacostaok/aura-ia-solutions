@@ -150,23 +150,25 @@ export default function Works() {
                 </a>
               </li>
             ))}
-          </ul>
 
-          <a
-            href={getWhatsAppUrl(WHATSAPP_MESSAGES.web)}
-            className="mt-12 flex flex-col items-start justify-between gap-5 rounded-md border-[1.5px] border-dashed border-line p-6 hover:border-aqua sm:flex-row sm:items-center"
-          >
-            <span>
-              <span className="block font-display text-xl font-bold">¿Tu rubro no está acá?</span>
-              <span className="mt-2 block max-w-md text-sm leading-relaxed text-dim">
-                Si vendés, mostrás trabajos o atendés clientes, podemos hacer tu web.
-              </span>
-            </span>
-            <span className="btn btn-primary shrink-0">
-              <WhatsAppIcon className="h-4 w-4" />
-              Contanos tu proyecto
-            </span>
-          </a>
+            <li>
+              <a
+                href={getWhatsAppUrl(WHATSAPP_MESSAGES.web)}
+                className="flex h-full min-h-48 flex-col items-start justify-between gap-5 rounded-md border-[1.5px] border-dashed border-line p-5 hover:border-aqua"
+              >
+                <span>
+                  <span className="block font-display text-lg font-bold tracking-[-0.02em]">¿Tu rubro no está acá?</span>
+                  <span className="mt-2 block text-sm leading-relaxed text-dim">
+                    Si vendés, mostrás trabajos o atendés clientes, podemos hacer tu web.
+                  </span>
+                </span>
+                <span className="btn btn-primary !min-h-11 !px-4 !text-sm">
+                  <WhatsAppIcon className="h-4 w-4" />
+                  Contanos tu proyecto
+                </span>
+              </a>
+            </li>
+          </ul>
         </div>
       </div>
     </section>
