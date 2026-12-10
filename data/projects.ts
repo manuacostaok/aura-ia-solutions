@@ -294,6 +294,23 @@ export const realCaseIds = [
   "guapeton",
 ];
 
+/** Alto (en px) de las capturas de página completa, a 1000 px de ancho, en public/screenshots/full. */
+const FULL_PAGE_HEIGHTS: Record<string, number> = {
+  "alma-mates": 3333,
+  "barby-jeans": 3333,
+  "castelar-growshop": 3333,
+  guapeton: 3333,
+  "kawsay-nutrientes": 3333,
+  "la-viuda-grow": 3333,
+  "orlux-joyas": 2292,
+  "srta-wine": 2583,
+  "truno-racing": 3333,
+  "twister-seeds": 3333,
+};
+
+export const fullPageOf = (id: string) =>
+  FULL_PAGE_HEIGHTS[id] ? { src: `/screenshots/full/${id}.webp`, width: 1000, height: FULL_PAGE_HEIGHTS[id] } : undefined;
+
 export const rubroLabel = (id: RubroId) => rubros.find((rubro) => rubro.id === id)?.label ?? id;
 
 /** Resuelve un proyecto (web o plataforma) a un formato común para previews. */

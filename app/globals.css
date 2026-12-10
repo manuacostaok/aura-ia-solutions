@@ -334,6 +334,23 @@ h3 {
   to { transform: translateX(-50%); }
 }
 
+/* ---------- Visor de webs reales: la captura completa se recorre sola ---------- */
+
+.site-scroll {
+  animation: site-scroll 26s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.site-viewer:hover .site-scroll,
+.site-viewer:focus-within .site-scroll {
+  animation-play-state: paused;
+}
+
+@keyframes site-scroll {
+  0%, 6% { transform: translateY(0); }
+  94%, 100% { transform: translateY(calc(-100% + 100cqh)); }
+}
+
 /* ---------- Focus ---------- */
 
 a:focus-visible,
@@ -353,6 +370,9 @@ label:focus-within {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+  .site-scroll {
+    animation: none !important;
   }
   *,
   *::before,

@@ -31,6 +31,16 @@ Todo en CSS (`animation-timeline`) salvo los dos anclados y los contadores; sin 
   el proceso y "Más que webs". Para volver al 70% oscuro basta con cambiar el fondo de esas 3 secciones.
 - Contraste medido: `#0B1318` sobre aqua 10,6:1; `#34444A` sobre aqua 5,7:1.
 
+## Trabajos reales como protagonista
+- `components/SiteViewer.tsx`: una notebook que recorre sola la web real de arriba hacia abajo (captura de
+  página completa en `public/screenshots/full/*.webp`, 1000 px de ancho) más la misma web en un celular.
+  Se pausa al pasar o enfocar; con movimiento reducido queda quieta arriba. Alto de cada captura en
+  `FULL_PAGE_HEIGHTS` (`data/projects.ts`).
+- Hero: abre con un trabajo real (Barby Jeans) con su descripción y el link, en vez de un carrusel.
+- Trabajos: índice grande de los 10 casos reales; al elegir uno (pasar, foco o tocar) el visor cambia.
+  En celular el detalle se abre debajo del caso elegido. Los otros 8 sitios van como "biblioteca".
+- Para sumar un caso: agregarlo a `works` y `realCaseIds`, capturar PC completa y celular, y anotar su alto.
+
 ## Fondo propio: la señal
 Los anillos del logo, repetidos hacia afuera como línea fina, grandes y cortados por el borde, con un
 ángulo distinto en cada sección (`components/Signal.tsx`). En la presentación nacen del logo.
