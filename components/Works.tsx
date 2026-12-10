@@ -8,6 +8,7 @@ import CountUp from "./CountUp";
 import { ArrowRightIcon, WhatsAppIcon } from "./Icons";
 import RevealOnScroll from "./RevealOnScroll";
 import SiteViewer from "./SiteViewer";
+import Tilt from "./Tilt";
 
 const hostOf = (url: string) => url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
 
@@ -30,7 +31,9 @@ const library = works.filter((work) => !realCaseIds.includes(work.id));
 function Detail({ work }: { work: (typeof cases)[number] }) {
   return (
     <div key={work.id} className="intro-in">
-      <SiteViewer id={work.id} name={work.name} image={work.image} />
+      <Tilt>
+        <SiteViewer id={work.id} name={work.name} image={work.image} />
+      </Tilt>
       <div className="mx-auto mt-5 flex max-w-2xl flex-col gap-4 sm:flex-row sm:items-end sm:justify-between sm:gap-8">
         <p className="max-w-md text-base leading-relaxed text-dim">{work.description}</p>
         <a

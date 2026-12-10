@@ -74,3 +74,13 @@ degradés, brillos y partículas, así que se reinterpretaron en líneas finas a
 - Pasar `public/formulario.html` al mismo estilo (sigue con el violeta).
 - Quitar las dependencias `three`, `@types/three` y `animejs`, que ya no se usan.
 - No probado en un celular real: solo simulación a 390 px.
+
+## Presentación 3D: las webs orbitando (`OrbitHero`)
+
+- **Momento firma.** El logo de Aura se dibuja en 3D (WebGL, three.js cargado aparte con `import()`), de una sola tinta aqua y sin luces. Al bajar, las 10 webs reales salen de su centro y orbitan sobre anillos como los del isotipo; al final del recorrido la cámara entra a una de ellas y aparece su nombre con el link a la web viva. La página se vende con lo que ya hicimos.
+- **Interacción.** Arrastrar gira la órbita (con inercia); el mouse frena la órbita sobre una web, muestra su etiqueta y el click abre el sitio real; en celular el toque marca la web y muestra la etiqueta con el link. El scroll vertical sigue funcionando en celular (`touch-action: pan-y`).
+- **Escena en scroll.** Sección de ~4 pantallas con escenario fijo: presentación → promesa con las webs a un costado del texto → la cámara entra a una web → texto del caso. Un riel fino a la derecha marca el avance.
+- **Estilo.** Sin degradés ni brillos: logo plano, planos con captura real y marco fino aqua, niebla del color de fondo para la profundidad, polvo estelar chico en espiral (la galaxia) y la aurora de líneas detrás.
+- **Respaldo.** Sin WebGL o con `prefers-reduced-motion`, se muestra la versión estática (`Intro` + `Hero`, con una web real en notebook). Mientras carga el 3D se ve el isotipo CSS. Las mismas webs están como lista de links para lectores de pantalla.
+- **Rendimiento.** En pantallas chicas: menos polvo, 2 anillos, sin antialias y pixel ratio máx. 1.5. El render se pausa fuera de pantalla y con la pestaña oculta. No probado en un celular real.
+- **Inclinación 3D** (`Tilt`) en el visor de trabajos de la sección Trabajos (solo mouse).

@@ -1,9 +1,8 @@
 import Footer from "@/components/Footer";
-import Hero from "@/components/Hero";
 import Indispensable from "@/components/Indispensable";
 import IdeaCTA from "@/components/IdeaCTA";
-import Intro from "@/components/Intro";
 import Nav from "@/components/Nav";
+import OrbitHero from "@/components/OrbitHero";
 import ProcessSection from "@/components/ProcessSection";
 import Products from "@/components/Products";
 import PromiseStrip from "@/components/PromiseStrip";
@@ -35,8 +34,7 @@ export default function Home() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
       <Nav />
       <main>
-        <Intro />
-        <Hero />
+        <OrbitHero />
         <PromiseStrip />
         <Indispensable />
         <ProcessSection />

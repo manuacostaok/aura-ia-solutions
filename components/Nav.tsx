@@ -28,18 +28,18 @@ export default function Nav() {
     const intro = document.getElementById("top");
     if (!intro) return;
 
-    const observer = new IntersectionObserver(([entry]) => setShown(entry.intersectionRatio < 0.35), {
-      threshold: [0, 0.35, 0.6],
-    });
-    observer.observe(intro);
-
-    const onScroll = () => setCompact(window.scrollY > intro.offsetHeight + 280);
+    // La presentación puede medir varias pantallas (la escena 3D), así que se mide por scroll y no por visibilidad.
+    const onScroll = () => {
+      setShown(window.scrollY > window.innerHeight * 0.6);
+      setCompact(window.scrollY > intro.offsetHeight + 280);
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
 
     return () => {
-      observer.disconnect();
       window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
     };
   }, []);
 

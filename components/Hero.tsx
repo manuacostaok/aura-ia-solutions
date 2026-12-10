@@ -5,53 +5,72 @@ import MiniFlow from "./MiniFlow";
 import RotatingWord from "./RotatingWord";
 import SiteViewer from "./SiteViewer";
 import Signal from "./Signal";
+import Tilt from "./Tilt";
 
-/** El trabajo real que abre la página. */
+/** El trabajo real que abre la página estática. */
 const FEATURED_ID = "barby-jeans";
 const featured = works.find((work) => work.id === FEATURED_ID);
 
 const hostOf = (url: string) => url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
 
+/** Título, promesa y botones. Se usan en la versión 3D (encima de la escena) y en la estática. */
+export function HeroCopy({ overlay = false }: { overlay?: boolean }) {
+  return (
+    <div>
+      <h1
+        className={`leading-[1.02] tracking-[-0.035em] ${
+          overlay ? "text-[clamp(2.1rem,4.2vw,3.5rem)]" : "text-[clamp(2.4rem,5.4vw,3.75rem)]"
+        }`}
+      >
+        Tu web a medida en {DELIVERY_DAYS} días
+        <span
+          className={`block whitespace-nowrap ${
+            overlay ? "text-[clamp(1.5rem,6.2vw,2.6rem)] lg:text-[clamp(1.5rem,2.6vw,2.6rem)]" : "text-[clamp(1.7rem,7.2vw,3.4rem)]"
+          }`}
+        >
+          para <RotatingWord />
+        </span>
+      </h1>
+
+      <p className="mt-5 max-w-lg text-base leading-relaxed text-dim sm:mt-6 sm:text-lg">
+        <strong className="font-semibold text-snow">{siteConfig.promise}</strong> {siteConfig.subheadline}
+      </p>
+
+      <div className="mt-7 flex flex-col gap-3 sm:mt-8 sm:flex-row">
+        <a href="#presupuesto" className="btn btn-primary">
+          Pedir presupuesto
+          <ArrowRightIcon className="h-4 w-4" />
+        </a>
+        <a href="#desarrollos" className="btn btn-secondary">
+          Ver trabajos
+          <ArrowRightIcon className="h-4 w-4 rotate-90" />
+        </a>
+      </div>
+
+      <p className={`mt-5 max-w-md text-sm text-dim ${overlay ? "hidden sm:block" : ""}`}>
+        Landing, web con carrito a WhatsApp o tienda completa. Te respondemos por WhatsApp.
+      </p>
+
+      <div className={`mt-10 ${overlay ? "hidden lg:block" : ""}`}>
+        <MiniFlow />
+      </div>
+    </div>
+  );
+}
+
+/** Versión estática del hero (sin WebGL o con movimiento reducido): un trabajo real en una notebook. */
 export default function Hero() {
   return (
     <section id="inicio" className="section relative isolate scroll-mt-16 overflow-clip border-t-[1.5px] border-line">
       <Signal orbit count={6} rotate={160} className="-bottom-80 -right-64 h-[58rem] w-[58rem]" />
       <div className="shell grid grid-cols-1 items-center gap-14 lg:grid-cols-[0.92fr_1.08fr] lg:gap-12">
-        <div>
-          <h1 className="text-[clamp(2.4rem,5.4vw,3.75rem)] leading-[1.02] tracking-[-0.035em]">
-            Tu web a medida en {DELIVERY_DAYS} días
-            <span className="block whitespace-nowrap text-[clamp(1.7rem,7.2vw,3.4rem)]">
-              para <RotatingWord />
-            </span>
-          </h1>
-
-          <p className="mt-6 max-w-lg text-base leading-relaxed text-dim sm:text-lg">
-            <strong className="font-semibold text-snow">{siteConfig.promise}</strong> {siteConfig.subheadline}
-          </p>
-
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <a href="#presupuesto" className="btn btn-primary">
-              Pedir presupuesto
-              <ArrowRightIcon className="h-4 w-4" />
-            </a>
-            <a href="#desarrollos" className="btn btn-secondary">
-              Ver trabajos
-              <ArrowRightIcon className="h-4 w-4 rotate-90" />
-            </a>
-          </div>
-
-          <p className="mt-5 max-w-md text-sm text-dim">
-            Landing, web con carrito a WhatsApp o tienda completa. Te respondemos por WhatsApp.
-          </p>
-
-          <div className="mt-10">
-            <MiniFlow />
-          </div>
-        </div>
+        <HeroCopy />
 
         {featured && (
           <figure>
-            <SiteViewer id={featured.id} name={featured.name} image={featured.image} priority />
+            <Tilt>
+              <SiteViewer id={featured.id} name={featured.name} image={featured.image} priority />
+            </Tilt>
             <figcaption className="mx-auto mt-6 flex max-w-2xl flex-col gap-3 sm:flex-row sm:items-end sm:justify-between sm:gap-8">
               <p className="max-w-sm text-sm leading-relaxed text-dim">
                 <span className="label block text-aqua">Trabajo real · online hoy</span>
