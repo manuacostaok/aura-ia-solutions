@@ -100,7 +100,7 @@ export default function Nav() {
             <a href={getWhatsAppUrl()} aria-label="Hablar por WhatsApp" className={`${iconButton} sm:hidden`}>
               <WhatsAppIcon className="h-5 w-5" />
             </a>
-            <a href="#presupuesto" className="btn btn-primary !hidden !min-h-11 !px-5 !text-sm sm:!inline-flex">
+            <a href="#presupuesto" className="btn btn-primary btn-flat !hidden !min-h-11 !px-5 !text-sm sm:!inline-flex">
               Pedir presupuesto
             </a>
             <button

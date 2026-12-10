@@ -22,8 +22,8 @@ export default function SiteViewer({
   const full = fullPageOf(id);
 
   return (
-    <div className={`site-viewer relative mx-auto w-full max-w-2xl pb-8 ${className}`}>
-      <div className="laptop-screen">
+    <div className={`site-viewer lid-stage relative mx-auto w-full max-w-2xl pb-8 ${className}`}>
+      <div className="laptop-screen lid">
         <div className="relative aspect-[16/10] w-full overflow-hidden rounded-t-md bg-night [container-type:size]">
           {full ? (
             <Image

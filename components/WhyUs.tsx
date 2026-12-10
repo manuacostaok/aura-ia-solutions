@@ -1,6 +1,6 @@
 import { differentiators } from "@/data/content";
 import Aurora from "./Aurora";
-import { LogoMark } from "./Logo";
+import Logo3D from "./Logo3D";
 import RevealOnScroll from "./RevealOnScroll";
 import ScrollWords from "./ScrollWords";
 import Signal from "./Signal";
@@ -12,8 +12,8 @@ export default function WhyUs() {
       <Signal count={5} rotate={300} className="-right-72 top-1/2 h-[50rem] w-[50rem] -translate-y-1/2" />
       <div className="shell grid grid-cols-1 gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
         <RevealOnScroll>
-          <LogoMark className="h-16 w-16 text-aqua" />
-          <h2 className="title mt-8">El aura es lo que hace que te noten.</h2>
+          <Logo3D className="-ml-3 h-56 w-56 sm:h-64 sm:w-64" />
+          <h2 className="title mt-2">El aura es lo que hace que te noten.</h2>
           <ScrollWords
             className="mt-5 max-w-md text-lg leading-relaxed text-snow"
             text="Es la presencia que separa a tu negocio del resto. La construimos con webs a medida y pocos clientes a la vez, para cuidar cada proyecto de principio a fin."

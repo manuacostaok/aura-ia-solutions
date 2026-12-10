@@ -15,8 +15,8 @@ const CONTENT = ["Logo", "Fotos", "Textos"];
 function Build({ active }: { active: number }) {
   const online = active === 4;
   return (
-    <div>
-      <div className="laptop-screen">
+    <div className="lid-stage">
+      <div className="laptop-screen lid">
         <div className="overflow-hidden rounded-t-md bg-night">
           <div className="flex h-8 items-center gap-1.5 border-b-[1.5px] border-line px-3">
             <span className="h-1.5 w-1.5 rounded-full bg-line" />

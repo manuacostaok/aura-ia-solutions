@@ -7,13 +7,14 @@ import { findShowcase, type Showcase } from "@/data/projects";
 import { primaryServices } from "@/data/services";
 import { ArrowRightIcon, iconByKey } from "./Icons";
 import RevealOnScroll from "./RevealOnScroll";
+import Tilt from "./Tilt";
 import Signal from "./Signal";
 
 function Laptop({ showcase }: { showcase: Showcase }) {
   const shouldReduceMotion = useReducedMotion();
   return (
-    <div className="px-[4%]">
-      <div className="laptop-screen">
+    <div className="lid-stage px-[4%]">
+      <div className="laptop-screen lid">
         <div className="relative aspect-[16/10] w-full overflow-hidden rounded-t-md bg-night">
           <AnimatePresence initial={false}>
             <motion.div
@@ -143,7 +144,9 @@ export default function Services() {
 
           {activeShowcase && (
             <div className="hidden lg:sticky lg:top-24 lg:block">
-              <Laptop showcase={activeShowcase} />
+              <Tilt>
+                <Laptop showcase={activeShowcase} />
+              </Tilt>
               <LiveLink showcase={activeShowcase} />
             </div>
           )}

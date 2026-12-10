@@ -97,22 +97,30 @@ h3 {
     box-decoration-break: clone;
   }
 
-  /* Botones con relleno animado: una capa sólida sube desde abajo al pasar o tocar. */
+  /*
+   * Botones: bloque rectangular con letra de máquina y una base dura que se aplasta al apretar,
+   * como una tecla. El relleno entra de costado, no de abajo.
+   */
   .btn {
     position: relative;
     isolation: isolate;
     overflow: hidden;
     display: inline-flex;
-    min-height: 48px;
+    min-height: 52px;
     align-items: center;
     justify-content: center;
-    gap: 0.5rem;
-    border-radius: 999px;
+    gap: 0.75rem;
+    white-space: nowrap;
+    border-radius: 3px;
     border: 1.5px solid transparent;
-    padding-inline: 1.75rem;
-    font-size: 0.9375rem;
-    font-weight: 600;
-    transition: color 0.25s, border-color 0.25s, transform 0.15s;
+    padding-inline: 1.5rem;
+    font-family: var(--font-jetbrains), ui-monospace, monospace;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    box-shadow: 5px 5px 0 var(--btn-base, var(--color-line));
+    transition: color 0.25s, border-color 0.25s, transform 0.15s, box-shadow 0.15s;
   }
 
   .btn::before {
@@ -120,20 +128,35 @@ h3 {
     position: absolute;
     inset: 0;
     z-index: -1;
-    transform: translateY(101%);
-    transition: transform 0.3s cubic-bezier(0.65, 0, 0.35, 1);
+    transform: translateX(-101%);
+    transition: transform 0.35s cubic-bezier(0.65, 0, 0.35, 1);
   }
 
   .btn:hover::before,
   .btn:active::before {
-    transform: translateY(0);
+    transform: translateX(0);
+  }
+
+  .btn:hover {
+    transform: translate(2px, 2px);
+    box-shadow: 3px 3px 0 var(--btn-base, var(--color-line));
   }
 
   .btn:active {
-    transform: scale(0.98);
+    transform: translate(5px, 5px);
+    box-shadow: 0 0 0 var(--btn-base, var(--color-line));
+  }
+
+  /* Sin base: botones chicos dentro de la barra. */
+  .btn-flat,
+  .btn-flat:hover,
+  .btn-flat:active {
+    transform: none;
+    box-shadow: none;
   }
 
   .btn-primary {
+    --btn-base: rgb(135 206 210 / 0.4);
     background: var(--color-aqua);
     border-color: var(--color-aqua);
     color: var(--color-ink);
@@ -149,6 +172,7 @@ h3 {
 
   /* Botón oscuro para usar sobre fondo aqua. */
   .btn-ink {
+    --btn-base: rgb(11 19 24 / 0.32);
     background: var(--color-ink);
     border-color: var(--color-ink);
     color: var(--color-snow);
@@ -164,6 +188,7 @@ h3 {
   }
 
   .btn-secondary {
+    --btn-base: rgb(237 244 245 / 0.16);
     border-color: currentColor;
   }
 
@@ -285,6 +310,46 @@ h3 {
     .parallax-y {
       animation: float-y linear both;
       animation-timeline: view();
+    }
+  }
+}
+
+/* ---------- 3D al bajar: la notebook se abre y los paneles giran hacia vos ---------- */
+
+.lid-stage {
+  perspective: 1500px;
+}
+
+.lid {
+  transform-origin: 50% 100%;
+}
+
+.rise-3d {
+  transform-origin: 0% 50%;
+}
+
+@keyframes lid-open {
+  from { transform: rotateX(-84deg); }
+  to { transform: rotateX(0deg); }
+}
+
+@keyframes rise-3d {
+  from { transform: perspective(1400px) rotateY(-32deg) translateX(-24px); opacity: 0.2; }
+  to { transform: perspective(1400px) rotateY(0deg) translateX(0); opacity: 1; }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .lid {
+      animation: lid-open linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 80%;
+    }
+
+    .rise-3d {
+      animation: rise-3d linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 70%;
     }
   }
 }

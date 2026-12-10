@@ -55,7 +55,7 @@ export default function Indispensable() {
             </ul>
           </RevealOnScroll>
 
-          <RevealOnScroll className="rounded-md bg-night p-8 text-snow sm:p-10">
+          <div className="rise-3d rounded-md bg-night p-8 text-snow sm:p-10">
             <h3 className="font-display text-3xl font-bold tracking-[-0.03em]">Con web propia</h3>
             <ul className="mt-6 space-y-5">
               {WITH.map((item) => (
@@ -65,7 +65,7 @@ export default function Indispensable() {
                 </li>
               ))}
             </ul>
-          </RevealOnScroll>
+          </div>
         </div>
 
         <a href="#proceso" className="btn btn-ink mt-12">

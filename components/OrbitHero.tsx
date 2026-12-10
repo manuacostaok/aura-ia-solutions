@@ -1,13 +1,14 @@
 "use client";
 
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useEffect, useRef, useState } from "react";
 import { realCaseIds, works } from "@/data/projects";
 import Aurora from "./Aurora";
-import Hero, { HeroCopy } from "./Hero";
+import Hero, { HeroBody, HeroTitle } from "./Hero";
 import { ArrowRightIcon } from "./Icons";
 import Intro, { IntroText } from "./Intro";
 import { LogoMark } from "./Logo";
 import type { OrbitScene, OrbitSite } from "./orbitScene";
+import { useWebGL } from "./webgl";
 
 const SITES: OrbitSite[] = realCaseIds.flatMap((id) => {
   const work = works.find((item) => item.id === id);
@@ -23,34 +24,16 @@ const smooth = (a: number, b: number, x: number) => {
 
 type Mode = "3d" | "static";
 
-let capability: boolean | undefined;
-const subscribeNothing = () => () => {};
-
-/** Sin WebGL, o con movimiento reducido, queda la presentación estática. Se calcula una sola vez. */
-function detectCapability() {
-  if (capability === undefined) capability = !window.matchMedia("(prefers-reduced-motion: reduce)").matches && canUseWebGL();
-  return capability;
-}
-
-function canUseWebGL() {
-  try {
-    const probe = document.createElement("canvas");
-    return Boolean(probe.getContext("webgl2") || probe.getContext("webgl"));
-  } catch {
-    return false;
-  }
-}
-
 /**
- * Presentación inmersiva: el logo de Aura en 3D y, al bajar, las webs reales que hicimos orbitando sobre sus anillos
- * (se arrastran, se tocan) hasta que la cámara entra en una. Sin WebGL o con movimiento reducido se muestra la versión
+ * Presentación inmersiva: el logo de Aura en 3D y, al bajar, las webs reales que hicimos girando como un carrusel sobre
+ * sus anillos (se arrastran, se tocan) hasta que la cámara entra en una. Sin WebGL o con movimiento reducido se muestra la versión
  * estática de siempre (Intro + Hero).
  */
 export default function OrbitHero() {
-  const capable = useSyncExternalStore(subscribeNothing, detectCapability, () => true);
+  const capable = useWebGL();
   const [failed, setFailed] = useState(false);
   const mode: Mode = capable && !failed ? "3d" : "static";
-  const [active, setActive] = useState<number | null>(null);
+  const [front, setFront] = useState(0);
 
   const sectionRef = useRef<HTMLElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
@@ -61,10 +44,8 @@ export default function OrbitHero() {
   const placeholderRef = useRef<HTMLSpanElement>(null);
   const auroraRef = useRef<HTMLDivElement>(null);
   const railRef = useRef<HTMLSpanElement>(null);
-  const hintRef = useRef<HTMLParagraphElement>(null);
-  const labelRef = useRef<HTMLDivElement>(null);
+  const captionRef = useRef<HTMLDivElement>(null);
   const sceneRef = useRef<OrbitScene | null>(null);
-  const diveSite = useRef(0);
   const [diveIndex, setDiveIndex] = useState(0);
 
   useEffect(() => {
@@ -77,7 +58,7 @@ export default function OrbitHero() {
     let disposed = false;
     let raf = 0;
     let visible = true;
-    let lastActive: number | null = null;
+    let lastFront = 0;
     let lastDive = 0;
     let observer: IntersectionObserver | undefined;
     let resizer: ResizeObserver | undefined;
@@ -136,21 +117,20 @@ export default function OrbitHero() {
 
           if (auroraRef.current) auroraRef.current.style.opacity = (1 - smooth(0.05, 0.3, p) * 0.7).toFixed(3);
           if (railRef.current) railRef.current.style.transform = `scaleY(${p.toFixed(4)})`;
-          if (hintRef.current) hintRef.current.style.opacity = (smooth(0.22, 0.3, p) * (1 - smooth(0.6, 0.68, p))).toFixed(3);
+          if (captionRef.current) {
+            const o = smooth(0.24, 0.32, p) * (1 - smooth(0.7, 0.78, p));
+            captionRef.current.style.opacity = o.toFixed(3);
+            captionRef.current.inert = o < 0.2;
+          }
 
           if (state.dive !== lastDive) {
             lastDive = state.dive;
-            diveSite.current = state.dive;
             setDiveIndex(state.dive);
           }
 
-          const showLabel = p > 0.2 && p < 0.7 ? state.active : null;
-          if (showLabel !== lastActive) {
-            lastActive = showLabel;
-            setActive(showLabel);
-          }
-          if (labelRef.current && showLabel !== null) {
-            labelRef.current.style.transform = `translate3d(${state.labelX.toFixed(1)}px, ${state.labelY.toFixed(1)}px, 0) translate(-50%, 10px)`;
+          if (state.front !== lastFront) {
+            lastFront = state.front;
+            setFront(state.front);
           }
         };
         raf = requestAnimationFrame(tick);
@@ -176,7 +156,7 @@ export default function OrbitHero() {
     );
   }
 
-  const activeSite = active !== null ? SITES[active] : null;
+  const frontSite = SITES[front] ?? SITES[0];
   const diveTarget = SITES[diveIndex] ?? SITES[0];
 
   return (
@@ -208,14 +188,16 @@ export default function OrbitHero() {
           <IntroText />
         </div>
 
-        {/* 2 · Promesa, con las webs orbitando */}
-        <div
-          ref={copyRef}
-          className="pointer-events-none absolute inset-0 flex items-start pt-24 opacity-0 will-change-transform lg:items-center lg:pt-0"
-        >
+        {/* 2 · Promesa arriba, con el carrusel de webs abajo */}
+        <div ref={copyRef} className="pointer-events-none absolute inset-x-0 top-0 pt-24 opacity-0 will-change-transform lg:pt-28">
           <div className="shell">
-            <div className="pointer-events-auto max-w-xl lg:max-w-[min(36rem,44%)]">
-              <HeroCopy overlay />
+            <div className="grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:items-end lg:gap-12">
+              <div className="pointer-events-auto">
+                <HeroTitle overlay />
+              </div>
+              <div className="pointer-events-auto">
+                <HeroBody overlay />
+              </div>
             </div>
           </div>
         </div>
@@ -248,33 +230,22 @@ export default function OrbitHero() {
           </div>
         </div>
 
-        {/* Etiqueta de la web señalada (mouse) o tocada (celular) */}
-        <div ref={labelRef} className="pointer-events-none absolute left-0 top-0 z-10">
-          {activeSite && (
+        {/* La web que está adelante del carrusel */}
+        <div ref={captionRef} className="pointer-events-none absolute inset-x-0 bottom-0 opacity-0">
+          <div className="shell flex flex-col items-center gap-1 pb-5 text-center sm:pb-7">
             <a
-              href={activeSite.url}
+              href={frontSite.url}
               target="_blank"
               rel="noopener noreferrer"
-              onPointerEnter={() => sceneRef.current && (sceneRef.current.state.labelHover = true)}
-              onPointerLeave={() => sceneRef.current && (sceneRef.current.state.labelHover = false)}
-              className="pointer-events-auto flex min-h-11 items-center gap-3 border-[1.5px] border-aqua bg-night px-4 py-2 text-left hover:bg-surface"
+              className="pointer-events-auto inline-flex min-h-11 items-center gap-3 px-3 hover:text-aqua"
             >
-              <span>
-                <span className="label block text-aqua">{hostOf(activeSite.url)}</span>
-                <span className="block font-display text-base font-bold tracking-[-0.02em] text-snow">{activeSite.name}</span>
-              </span>
+              <span className="font-display text-xl font-bold tracking-[-0.02em] text-snow sm:text-2xl">{frontSite.name}</span>
+              <span className="label text-aqua">{hostOf(frontSite.url)}</span>
               <ArrowRightIcon className="h-4 w-4 -rotate-45 text-aqua" />
             </a>
-          )}
+            <p className="label text-dim">Arrastrá para girar · tocá una web para traerla</p>
+          </div>
         </div>
-
-        <p
-          ref={hintRef}
-          aria-hidden="true"
-          className="label pointer-events-none absolute inset-x-0 bottom-3 hidden text-center text-dim opacity-0 sm:block"
-        >
-          Arrastrá para girar
-        </p>
 
         {/* Progreso de la presentación */}
         <span aria-hidden="true" className="pointer-events-none absolute right-4 top-1/2 hidden h-28 w-px -translate-y-1/2 bg-line sm:block">

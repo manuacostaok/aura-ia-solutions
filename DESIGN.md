@@ -84,3 +84,18 @@ degradés, brillos y partículas, así que se reinterpretaron en líneas finas a
 - **Respaldo.** Sin WebGL o con `prefers-reduced-motion`, se muestra la versión estática (`Intro` + `Hero`, con una web real en notebook). Mientras carga el 3D se ve el isotipo CSS. Las mismas webs están como lista de links para lectores de pantalla.
 - **Rendimiento.** En pantallas chicas: menos polvo, 2 anillos, sin antialias y pixel ratio máx. 1.5. El render se pausa fuera de pantalla y con la pestaña oculta. No probado en un celular real.
 - **Inclinación 3D** (`Tilt`) en el visor de trabajos de la sección Trabajos (solo mouse).
+
+### Ajuste: carrusel en vez de órbitas
+
+Las 10 webs flotando en tres órbitas se veían chicas y apretadas. Ahora el logo se acuesta y se vuelve el piso de anillos de la galaxia, y las webs giran **de pie** sobre ese piso como un carrusel: la de adelante se lee entera, con su nombre debajo, y las de los costados se acomodan en perspectiva. Click en la de adelante abre el sitio; click en una de costado la trae al frente; arrastrar gira. El texto va arriba en dos columnas (título / promesa y botones). Al final la cámara entra en la web de adelante.
+
+### Botones
+
+Rectángulos de borde casi recto, letra mono en mayúsculas y una base dura que se aplasta al apretar (como una tecla). El relleno entra de costado. Reemplaza las píldoras con flecha, que se veían de plantilla.
+
+### 3D en el resto de la página
+
+- **Notebook que se abre** al entrar en pantalla (visor de Trabajos, Tipos de web y la web que se arma en "Cómo trabajamos"): solo CSS (`lid`, `animation-timeline: view()`).
+- **Panel "Con web propia"** que gira hacia vos al entrar (`rise-3d`).
+- **Inclinación con el mouse** (`Tilt`) en el visor de Trabajos y en la notebook de Tipos de web.
+- **Isotipo astrolabio** (`Logo3D`, three.js) en "El aura es lo que hace que te noten": los tres anillos giran en ejes distintos, siguen al puntero y se abren con el scroll. Sin WebGL queda el isotipo plano.
