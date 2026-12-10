@@ -8,26 +8,40 @@ const STEPS: StoryStep[] = [
     id: "qr",
     label: "En la mesa",
     title: "Un QR en el centro de cada mesa",
-    description: "Los invitados lo escanean con la cámara del celular y entran a la web de la fiesta. Sin descargar nada y sin registrarse.",
-  },
-  {
-    id: "subir",
-    label: "En el celular",
-    title: "Suben fotos y juegan la trivia por mesas",
-    description: "Cada foto se sube en calidad original. Mientras tanto, la trivia suma puntos para la mesa de cada uno.",
+    description: "Lo escanean con la cámara del celular, entran a la web de la fiesta y suben sus fotos. Sin descargar nada y sin registrarse.",
   },
   {
     id: "pantalla",
     label: "En el salón",
     title: "La pantalla las pasa en vivo",
-    description: "Cada foto aparece en la pantalla grande apenas llega, y después queda el álbum para que todos lo descarguen.",
+    description: "Cada foto que suben aparece en la pantalla grande, mezclada con las fotos de la historia de los festejados.",
+  },
+  {
+    id: "trivia",
+    label: "En las mesas",
+    title: "Una trivia que suma puntos por mesa",
+    description: "¿Cuánto conocés a los festejados? Cada acierto suma para tu mesa y se ve el ranking en vivo.",
+  },
+  {
+    id: "mensajes",
+    label: "En la fiesta",
+    title: "Mensajes para escuchar después",
+    description: "Palabras, audios y videos de los invitados para los festejados, guardados para cuando termine la noche.",
+  },
+  {
+    id: "guardado",
+    label: "Después",
+    title: "Todo queda guardado",
+    description: "A la semana, la familia recibe la web-recuerdo con la historia, todas las fotos, los audios y un video resumen.",
   },
 ];
 
 const IMAGES = [
   { src: "/screenshots/momento-qr.webp", alt: "Tarjeta de mesa con el código QR de la fiesta" },
-  { src: "/screenshots/momento.webp", alt: "Web de la fiesta en el celular de los invitados, con contador de fotos y mensajes" },
-  { src: "/screenshots/momento-pantalla.webp", alt: "Pantalla del salón mostrando las fotos de los invitados en vivo" },
+  { src: "/screenshots/momento-pantalla.webp", alt: "Pantalla del salón pasando las fotos de los invitados en vivo" },
+  { src: "/screenshots/momento-trivia.webp", alt: "Trivia por mesas con una foto y cuatro opciones de respuesta" },
+  { src: "/screenshots/momento-mensajes.webp", alt: "Mensajes, audios y videos que dejan los invitados" },
+  { src: "/screenshots/momento-guardado.webp", alt: "Web-recuerdo que recibe la familia con todo lo de la fiesta" },
 ];
 
 /** Momento: de la mesa a la pantalla. Sección anclada: el panel cambia con el paso que se lee. */
