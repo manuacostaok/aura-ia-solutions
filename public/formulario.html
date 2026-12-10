@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Formulario para tu web | Aura Soft Solutions</title>
 <meta name="description" content="Contanos sobre tu negocio en 10 preguntas y te armamos la propuesta para tu web.">
+<meta name="theme-color" content="#0b1318">
 <meta property="og:title" content="Contanos sobre tu negocio y armamos tu web">
 <meta property="og:description" content="10 preguntas, unos 10 minutos. Aura Soft Solutions.">
 <meta property="og:type" content="website">
@@ -16,81 +17,152 @@
 <meta name="twitter:image" content="https://www.aurasoftsolutions.com.ar/opengraph-image">
 <link rel="canonical" href="https://www.aurasoftsolutions.com.ar/formulario">
 <link rel="icon" href="/icon" type="image/png" sizes="64x64">
-<meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Figtree:wght@400;500;600&display=swap">
+<link rel="apple-touch-icon" href="/apple-icon">
+<link rel="preload" href="/fonts/space-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-/* Layout: columna única de 10 tarjetas-pregunta numeradas (es una secuencia real), barra de progreso sticky, resumen final que arma el mensaje de WhatsApp */
+/* Estilo 2027 · Aqua Splash, igual que la web principal: oscuro con el bloque final en aqua, tipografías propias (OFL), sin degradés ni brillos. */
+@font-face{font-family:"Space Grotesk";src:url(/fonts/space-grotesk-latin-wght-normal.woff2) format("woff2");font-weight:300 700;font-display:swap}
+@font-face{font-family:"Inter";src:url(/fonts/inter-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"JetBrains Mono";src:url(/fonts/jetbrains-mono-latin-wght-normal.woff2) format("woff2");font-weight:100 800;font-display:swap}
 :root{
-  --bg:#f3f2f7; --surface:#ffffff; --fg:#1b1a24; --muted:#615f72; --line:#dddbe6;
-  --accent:#5b3fd6; --accent-soft:#ebe6ff; --ok:#1f9d63;
-  --display:"Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
-  --body:"Figtree", "Segoe UI", system-ui, sans-serif;
+  --night:#0b1318; --surface:#132028; --line:#2a3b44; --aqua:#87ced2; --snow:#edf4f5; --dim:#b9c8cb; --ink:#0b1318; --ink-2:#34444a;
+  --display:"Space Grotesk","Segoe UI",system-ui,sans-serif;
+  --body:"Inter","Segoe UI",system-ui,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  color-scheme:dark;
 }
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --bg:#121119; --surface:#1c1a26; --fg:#ecebf3; --muted:#a3a0b8; --line:#2f2c3d;
-  --accent:#9c87ff; --accent-soft:#2a2442; --ok:#43c88a; color-scheme:dark}}
-:root[data-theme="dark"]{
-  --bg:#121119; --surface:#1c1a26; --fg:#ecebf3; --muted:#a3a0b8; --line:#2f2c3d;
-  --accent:#9c87ff; --accent-soft:#2a2442; --ok:#43c88a; color-scheme:dark}
 *{box-sizing:border-box}
-body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.55;
-  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 48px}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
-.wrap{max-width:720px;margin:0 auto;display:grid;gap:20px}
-header{padding-top:40px;display:grid;gap:10px}
-.brand{font:600 12px/1 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
-h1{font:700 clamp(30px,6vw,44px)/1.05 var(--display);margin:0;text-wrap:balance}
-header p{margin:0;color:var(--muted);max-width:60ch}
-.progress{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding:12px 0;display:flex;align-items:center;gap:12px}
-.bar{flex:1;height:6px;border-radius:99px;background:var(--line);overflow:hidden}
-.bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .3s}
-.progress span{font:600 13px var(--body);color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
-fieldset{border:1px solid var(--line);background:var(--surface);border-radius:14px;padding:22px;margin:0;display:grid;gap:14px;min-width:0}
+html{background:var(--night);scroll-behavior:smooth;overflow-x:clip}
+body{margin:0;background:var(--night);color:var(--snow);font-family:var(--body);font-size:16px;line-height:1.6;overflow-x:clip;
+  padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}
+a{color:inherit}
+.wrap{max-width:68rem;margin:0 auto;padding-inline:24px}
+.mono{font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:.14em;text-transform:uppercase}
+
+/* Cabecera */
+header{position:relative;isolation:isolate;overflow:clip;padding-top:max(28px,env(safe-area-inset-top,0px));padding-bottom:56px}
+header .rings{position:absolute;z-index:-1;right:-14rem;top:-12rem;width:40rem;height:40rem;stroke:var(--aqua);stroke-opacity:.2;fill:none;stroke-linecap:round;pointer-events:none}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:44px}
+.lockup{display:flex;align-items:center;gap:14px;color:var(--aqua);text-decoration:none;min-height:44px}
+.lockup svg:first-child{width:36px;height:36px}
+.lockup svg:last-child{height:19px;width:auto}
+.back{display:inline-flex;align-items:center;min-height:44px;padding-inline:4px;color:var(--dim);text-decoration:none}
+.back:hover{color:var(--aqua)}
+h1{font:700 clamp(2.4rem,7vw,4.5rem)/1 var(--display);letter-spacing:-.04em;margin:56px 0 0;max-width:14ch;text-wrap:balance}
+h1 em{font-style:normal;color:var(--aqua)}
+.lead{margin:22px 0 0;max-width:46rem;color:var(--dim);font-size:18px}
+
+/* Progreso: los tres anillos del logo se completan a medida que respondés */
+.progress{position:sticky;top:0;z-index:5;background:var(--night);border-block:1.5px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
+.progress .wrap{display:flex;align-items:center;gap:14px;min-height:56px}
+.pm{width:34px;height:34px;color:var(--aqua);flex:none}
+.pm path{fill:none;stroke-width:26;stroke-linecap:round}
+.pm .track{stroke:var(--line)}
+.pm .pm-fill{stroke:var(--aqua);stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .5s cubic-bezier(.65,0,.35,1)}
+.progress .txt{color:var(--dim);font-variant-numeric:tabular-nums}
+.progress .txt b{color:var(--snow);font-weight:600}
+
+/* Preguntas: sin cajas, separadas por una línea; el título a la izquierda y los campos a la derecha */
+form{margin-top:8px}
+fieldset{border:0;border-top:1.5px solid var(--line);margin:0;padding:44px 0;min-width:0;display:grid;gap:18px 56px;align-content:start}
 legend{display:contents}
-.qhead{display:flex;gap:14px;align-items:baseline}
-.num{font:700 15px var(--display);color:var(--accent);background:var(--accent-soft);border-radius:8px;padding:3px 9px;flex:none;font-variant-numeric:tabular-nums}
-fieldset.done .num{background:var(--ok);color:#fff}
-.qtitle{font:700 20px/1.25 var(--display);text-wrap:balance}
-.hint{margin:-6px 0 0;color:var(--muted);font-size:14px}
-.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
-label.f{display:grid;gap:5px;font-size:14px;font-weight:600;min-width:0}
+.num{font:500 12px/1 var(--mono);letter-spacing:.14em;color:var(--aqua);border:1.5px solid var(--aqua);border-radius:3px;padding:5px 8px;width:fit-content;font-variant-numeric:tabular-nums;transition:background .25s,color .25s}
+fieldset.done .num{background:var(--aqua);color:var(--ink)}
+.qtitle{font:700 clamp(1.5rem,3.4vw,2rem)/1.12 var(--display);letter-spacing:-.025em;text-wrap:balance}
+.hint{margin:0;color:var(--dim);font-size:15px;max-width:34ch}
+.qbody{display:grid;gap:18px;min-width:0}
+@media(min-width:900px){
+  fieldset{grid-template-columns:minmax(0,19rem) minmax(0,1fr);grid-auto-rows:min-content}
+  fieldset>.num,fieldset>.qtitle,fieldset>.hint{grid-column:1}
+  fieldset>.qbody{grid-column:2;grid-row:1 / span 8}
+}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:16px}
+label.f{display:grid;gap:7px;font-size:14px;font-weight:600;min-width:0}
 input[type=text],input[type=tel],input[type=email],input[type=date],textarea,select{
-  width:100%;font:400 15px var(--body);color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:10px 12px}
-textarea{min-height:76px;resize:vertical}
-input:focus-visible,textarea:focus-visible,select:focus-visible,button:focus-visible,.chip:has(input:focus-visible){outline:2px solid var(--accent);outline-offset:2px}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);border-radius:99px;padding:7px 13px;font-size:14px;cursor:pointer;background:var(--bg);user-select:none}
-.chip input{accent-color:var(--accent);margin:0}
-.chip:has(input:checked){border-color:var(--accent);background:var(--accent-soft);font-weight:600}
-.sub{font-size:13px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
-.final{border:2px solid var(--accent);background:var(--surface);border-radius:14px;padding:22px;display:grid;gap:14px}
-.final h2{font:700 22px var(--display);margin:0}
-.final p{margin:0;color:var(--muted)}
-pre{margin:0;white-space:pre-wrap;word-break:break-word;background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:14px;font:13px/1.5 ui-monospace,Menlo,monospace;max-height:320px;overflow:auto}
-.actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.btn{font:600 15px var(--body);border-radius:10px;padding:12px 18px;border:1px solid var(--accent);cursor:pointer;text-decoration:none;display:inline-block}
-.btn.primary{background:var(--accent);color:#fff}
-.btn.ghost{background:transparent;color:var(--accent)}
-.toast{font-size:14px;color:var(--ok);font-weight:600}
-.num-wa{font-size:14px;color:var(--muted)}
-.final p.faltan{color:var(--fg);background:var(--accent-soft);border-radius:9px;padding:10px 14px;font-weight:600;font-size:14px}
-footer{text-align:center;color:var(--muted);font-size:13px;padding-top:12px}
-@media (prefers-reduced-motion:reduce){.bar i{transition:none}}
+  width:100%;font:400 16px var(--body);color:var(--snow);background:var(--surface);border:1.5px solid var(--line);border-radius:3px;padding:12px 14px;min-height:48px}
+textarea{min-height:92px;resize:vertical}
+::placeholder{color:#8fa3a8;opacity:1}
+input:hover,textarea:hover,select:hover{border-color:#456069}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--aqua)}
+:focus-visible{outline:2px solid var(--aqua);outline-offset:3px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{display:inline-flex;align-items:center;min-height:44px;border:1.5px solid var(--line);border-radius:3px;padding:8px 14px;font-size:15px;cursor:pointer;user-select:none;color:var(--dim);transition:border-color .2s,background .2s,color .2s}
+.chip:hover{border-color:var(--aqua);color:var(--snow)}
+.chip input{position:absolute;opacity:0;width:1px;height:1px;margin:0;pointer-events:none}
+.chip:has(input:checked){background:var(--aqua);border-color:var(--aqua);color:var(--ink);font-weight:600}
+.chip:has(input:focus-visible){outline:2px solid var(--aqua);outline-offset:3px}
+.sub{font:500 12px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-top:6px}
+
+/* Botones: iguales a los de la web (rectángulo, letra de máquina, base dura que se aplasta) */
+.btn{position:relative;isolation:isolate;overflow:hidden;display:inline-flex;min-height:52px;align-items:center;justify-content:center;gap:12px;white-space:nowrap;
+  border-radius:3px;border:1.5px solid transparent;padding-inline:24px;font:700 13px var(--mono);letter-spacing:.1em;text-transform:uppercase;text-decoration:none;cursor:pointer;
+  box-shadow:5px 5px 0 var(--base);transition:color .25s,border-color .25s,transform .15s,box-shadow .15s}
+.btn::before{content:"";position:absolute;inset:0;z-index:-1;transform:translateX(-101%);transition:transform .35s cubic-bezier(.65,0,.35,1)}
+.btn:hover::before,.btn:active::before{transform:translateX(0)}
+.btn:hover{transform:translate(2px,2px);box-shadow:3px 3px 0 var(--base)}
+.btn:active{transform:translate(5px,5px);box-shadow:0 0 0 var(--base)}
+
+/* Cierre: bloque aqua con el resumen en un panel oscuro */
+.final{background:var(--aqua);color:var(--ink);margin-top:24px;padding:72px 0;border-block:1.5px solid var(--ink)}
+.final .wrap{display:grid;gap:40px}
+@media(min-width:900px){.final .wrap{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:64px;align-items:start}}
+.final h2{font:700 clamp(2.2rem,5.4vw,3.75rem)/1 var(--display);letter-spacing:-.04em;margin:0}
+.final p{margin:18px 0 0;font-size:18px;color:var(--ink-2);max-width:30rem}
+.final p.faltan{color:var(--ink);background:var(--aqua);border-radius:3px;padding:12px 16px;font-weight:600;font-size:15px;margin:0;max-width:none}
+.panel{background:var(--night);color:var(--snow);border-radius:3px;padding:24px;display:grid;gap:20px}
+pre{margin:0;white-space:pre-wrap;word-break:break-word;background:var(--surface);border:1.5px solid var(--line);border-radius:3px;padding:16px;font:13px/1.6 var(--mono);max-height:340px;overflow:auto;color:var(--snow)}
+.actions{display:flex;flex-wrap:wrap;gap:18px;align-items:center}
+.btn-wa{--base:rgb(135 206 210 / .4);background:var(--aqua);border-color:var(--aqua);color:var(--ink)}
+.btn-wa::before{background:var(--snow)}
+.btn-wa:hover{border-color:var(--snow)}
+.btn-ghost{--base:rgb(237 244 245 / .16);border-color:var(--dim);color:var(--snow);background:transparent}
+.btn-ghost::before{background:var(--aqua)}
+.btn-ghost:hover{color:var(--ink);border-color:var(--aqua)}
+.toast{font-size:14px;color:var(--aqua);font-weight:600}
+.num-wa{font-size:14px;color:var(--dim)}
+.num-wa strong{color:var(--snow)}
+
+footer{padding:36px 0 calc(36px + env(safe-area-inset-bottom,0px));display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px;color:var(--dim);font-size:14px}
+footer a{text-decoration:none}
+footer a:hover{color:var(--aqua)}
+
+/* Las preguntas se acomodan al entrar en pantalla (solo con soporte y sin "reducir movimiento") */
+@keyframes q-in{from{opacity:.15;transform:translateY(24px)}to{opacity:1;transform:none}}
+@supports (animation-timeline:view()){@media (prefers-reduced-motion:no-preference){
+  fieldset{animation:q-in linear both;animation-timeline:view();animation-range:entry 0% entry 35%}
+}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.pm .pm-fill,.btn,.btn::before,.chip,.num{transition:none}}
 </style>
 </head>
 <body>
-<div class="wrap">
 <header>
-  <div class="brand">Aura Soft Solutions</div>
-  <h1>Contanos sobre tu negocio y armamos tu web</h1>
-  <p>Son 10 preguntas, te lleva unos 10 minutos. Casi todo se responde marcando opciones. Si algo no aplica a tu negocio, dejalo en blanco. Al final ves si te faltó alguna y se arma un mensaje para mandarnos por WhatsApp.</p>
+  <svg class="rings" viewBox="-560 -560 1120 1120" aria-hidden="true"><g stroke-width="2"><path vector-effect="non-scaling-stroke" d="M -45 -127 A 135 135 0 1 0 45 -127"/><path vector-effect="non-scaling-stroke" d="M -75 -210 A 223 223 0 1 0 75 -210"/><path vector-effect="non-scaling-stroke" d="M -105 -293 A 311 311 0 1 0 105 -293"/><path vector-effect="non-scaling-stroke" d="M -135 -376 A 399 399 0 1 0 135 -376"/><path vector-effect="non-scaling-stroke" d="M -165 -459 A 487 487 0 1 0 165 -459"/></g></svg>
+  <div class="wrap">
+    <div class="top">
+      <a class="lockup" href="/" aria-label="Aura Soft Solutions, volver al inicio">
+        <svg viewBox="260 140 560 560" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="22" aria-hidden="true"><circle cx="540" cy="420" r="42" fill="currentColor" stroke="none"/><path d="M 501.7 312.8 A 115 115 0 1 0 578.3 312.8"/><path d="M 470.1 245.6 A 190 190 0 1 0 609.9 245.6"/><path d="M 440.8 175.7 A 265 265 0 1 0 639.2 175.7"/></svg>
+        <svg viewBox="190 710 700 170" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="26" aria-hidden="true"><path d="M 208 860 L 268 742 Q 276 726 284 742 L 344 860"/><path d="M 394 738 L 394 812 Q 394 860 442 860 L 470 860 Q 518 860 518 812 L 518 738"/><path d="M 572 860 L 572 738 L 646 738 Q 690 738 690 776 Q 690 812 646 812 L 586 812 M 646 812 L 694 860"/><path d="M 736 860 L 796 742 Q 804 726 812 742 L 872 860"/></svg>
+      </a>
+      <a class="back mono" href="/">← Volver al sitio</a>
+    </div>
+    <h1>Contanos sobre tu negocio y <em>armamos tu web</em></h1>
+    <p class="lead">Son 10 preguntas, te lleva unos 10 minutos. Casi todo se responde marcando opciones. Si algo no aplica a tu negocio, dejalo en blanco. Al final ves si te faltó alguna y se arma un mensaje para mandarnos por WhatsApp.</p>
+  </div>
 </header>
 
-<div class="progress" aria-live="polite"><div class="bar"><i id="barFill"></i></div><span id="progTxt">0 de 10</span></div>
+<div class="progress" aria-live="polite">
+  <div class="wrap">
+    <svg class="pm" viewBox="260 140 560 560" aria-hidden="true"><circle cx="540" cy="420" r="42" fill="currentColor"/><path class="track" d="M 501.7 312.8 A 115 115 0 1 0 578.3 312.8" pathLength="1"/><path class="track" d="M 470.1 245.6 A 190 190 0 1 0 609.9 245.6" pathLength="1"/><path class="track" d="M 440.8 175.7 A 265 265 0 1 0 639.2 175.7" pathLength="1"/><path class="pm-fill" d="M 501.7 312.8 A 115 115 0 1 0 578.3 312.8" pathLength="1"/><path class="pm-fill" d="M 470.1 245.6 A 190 190 0 1 0 609.9 245.6" pathLength="1"/><path class="pm-fill" d="M 440.8 175.7 A 265 265 0 1 0 639.2 175.7" pathLength="1"/></svg>
+    <span class="txt mono" id="progTxt"><b>0</b> de 10</span>
+  </div>
+</div>
 
+<main class="wrap">
 <form id="brief" novalidate>
 
-<fieldset data-q="1"><legend><div class="qhead"><span class="num">01</span><span class="qtitle">¿Cómo se llama tu negocio y a qué se dedica?</span></div></legend>
+<fieldset data-q="1"><legend><span class="num">01</span><span class="qtitle">¿Cómo se llama tu negocio y a qué se dedica?</span></legend>
+  <div class="qbody">
   <div class="grid2">
     <label class="f">Nombre del negocio<input type="text" id="q1_nombre" placeholder="Ej: Makani Burgers"></label>
     <label class="f">Rubro<input type="text" id="q1_rubro" placeholder="Ej: hamburguesería, indumentaria, psicóloga"></label>
@@ -98,10 +170,13 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding-top:12px}
     <label class="f">Ciudad y país<input type="text" id="q1_ciudad" placeholder="Ej: San Miguel, Argentina"></label>
   </div>
   <label class="f">Contanos en 2 o 3 líneas qué hacés y qué te diferencia<textarea id="q1_desc"></textarea></label>
+
+  </div>
 </fieldset>
 
-<fieldset data-q="2"><legend><div class="qhead"><span class="num">02</span><span class="qtitle">¿Cómo te contactan tus clientes?</span></div></legend>
+<fieldset data-q="2"><legend><span class="num">02</span><span class="qtitle">¿Cómo te contactan tus clientes?</span></legend>
   <p class="hint">Estos datos van a aparecer en la web.</p>
+  <div class="qbody">
   <div class="grid2">
     <label class="f">Tu nombre<input type="text" id="q2_contacto"></label>
     <label class="f">WhatsApp del negocio<input type="tel" id="q2_wa" placeholder="Con código de área, ej: 351 612 3456"></label>
@@ -119,10 +194,13 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding-top:12px}
     <label class="chip"><input type="checkbox" name="q2_otras" value="YouTube">YouTube</label>
     <label class="chip"><input type="checkbox" name="q2_otras" value="Google Maps">Ficha en Google Maps</label>
   </div>
+
+  </div>
 </fieldset>
 
-<fieldset data-q="3"><legend><div class="qhead"><span class="num">03</span><span class="qtitle">¿Qué querés lograr con la web?</span></div></legend>
+<fieldset data-q="3"><legend><span class="num">03</span><span class="qtitle">¿Qué querés lograr con la web?</span></legend>
   <p class="hint">Marcá todas las que apliquen.</p>
+  <div class="qbody">
   <div class="chips">
     <label class="chip"><input type="checkbox" name="q3" value="Más consultas por WhatsApp">Más consultas por WhatsApp</label>
     <label class="chip"><input type="checkbox" name="q3" value="Aparecer en Google">Aparecer en Google</label>
@@ -133,10 +211,13 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding-top:12px}
     <label class="chip"><input type="checkbox" name="q3" value="Dejar de depender de Tienda Nube/otra plataforma">Dejar Tienda Nube u otra plataforma</label>
   </div>
   <label class="f">¿Qué es lo que más te preguntan por WhatsApp o Instagram?<textarea id="q3_dolor" placeholder="Ej: si hacen envíos, cuánto sale, cómo se cuida, si tienen stock"></textarea></label>
+
+  </div>
 </fieldset>
 
-<fieldset data-q="4"><legend><div class="qhead"><span class="num">04</span><span class="qtitle">¿Qué tipo de web te imaginás?</span></div></legend>
+<fieldset data-q="4"><legend><span class="num">04</span><span class="qtitle">¿Qué tipo de web te imaginás?</span></legend>
   <p class="hint">Si no estás seguro, marcá la última y te recomendamos según lo que respondas.</p>
+  <div class="qbody">
   <div class="chips">
     <label class="chip"><input type="radio" name="q4" value="Tarjeta web (una pantalla con todo lo básico)">Tarjeta web de una pantalla</label>
     <label class="chip"><input type="radio" name="q4" value="Web institucional (servicios, quiénes somos, contacto)">Web institucional / de servicios</label>
@@ -147,9 +228,12 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding-top:12px}
     <label class="chip"><input type="radio" name="q4" value="No sé, que me recomienden">No sé, recomiéndenme</label>
   </div>
   <label class="f">¿Ya tenés web o tienda online? Pasanos el link<input type="text" id="q4_actual" placeholder="Ej: tunegocio.mitiendanube.com (si no tenés, dejalo vacío)"></label>
+
+  </div>
 </fieldset>
 
-<fieldset data-q="5"><legend><div class="qhead"><span class="num">05</span><span class="qtitle">¿Qué vas a mostrar y cuánto es?</span></div></legend>
+<fieldset data-q="5"><legend><span class="num">05</span><span class="qtitle">¿Qué vas a mostrar y cuánto es?</span></legend>
+  <div class="qbody">
   <div class="grid2">
     <label class="f">Cantidad aprox. de productos o servicios
       <select id="q5_cant"><option value="">Elegí</option><option>Menos de 10</option><option>10 a 50</option><option>50 a 200</option><option>Más de 200</option></select></label>
@@ -178,9 +262,12 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding-top:12px}
     <label class="chip"><input type="radio" name="q5_lista" value="No tengo, la armamos juntos">No tengo, la armamos juntos</label>
   </div>
   <label class="f">Tus 3 productos más vendidos<input type="text" id="q5_top" placeholder="Ej: cactus en maceta de barro, lombricompuesto 5 kg, aloe vera"></label>
+
+  </div>
 </fieldset>
 
-<fieldset data-q="6"><legend><div class="qhead"><span class="num">06</span><span class="qtitle">¿Cómo cobrás y cómo entregás?</span></div></legend>
+<fieldset data-q="6"><legend><span class="num">06</span><span class="qtitle">¿Cómo cobrás y cómo entregás?</span></legend>
+  <div class="qbody">
   <div class="sub">Formas de pago</div>
   <div class="chips">
     <label class="chip"><input type="checkbox" name="q6_pago" value="Mercado Pago">Mercado Pago</label>
@@ -202,9 +289,12 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding-top:12px}
     <label class="f">¿Cuánto sale el envío?<input type="text" id="q6_costo" placeholder="Ej: $3.000 en la zona, gratis desde $30.000"></label>
   </div>
   <label class="f">¿Pedís seña o compra mínima?<input type="text" id="q6_cond" placeholder="Ej: no / seña del 50% para encargos"></label>
+
+  </div>
 </fieldset>
 
-<fieldset data-q="7"><legend><div class="qhead"><span class="num">07</span><span class="qtitle">¿Cómo querés que se vea?</span></div></legend>
+<fieldset data-q="7"><legend><span class="num">07</span><span class="qtitle">¿Cómo querés que se vea?</span></legend>
+  <div class="qbody">
   <div class="sub">Logo</div>
   <div class="chips">
     <label class="chip"><input type="radio" name="q7_logo" value="Tengo logo en buena calidad (PNG/PDF/vector)">Tengo logo en buena calidad</label>
@@ -216,10 +306,13 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding-top:12px}
     <label class="f">Estilo en 3 palabras<input type="text" id="q7_estilo" placeholder="Ej: elegante, minimalista, cálido"></label>
   </div>
   <label class="f">Webs o cuentas que te gustan (y qué te gusta de ellas)<textarea id="q7_ref"></textarea></label>
+
+  </div>
 </fieldset>
 
-<fieldset data-q="8"><legend><div class="qhead"><span class="num">08</span><span class="qtitle">¿Qué contenido tenés listo?</span></div></legend>
+<fieldset data-q="8"><legend><span class="num">08</span><span class="qtitle">¿Qué contenido tenés listo?</span></legend>
   <p class="hint">Si no tenés textos, los escribimos nosotros con lo que nos cuentes.</p>
+  <div class="qbody">
   <div class="chips">
     <label class="chip"><input type="checkbox" name="q8" value="Fotos propias de productos/trabajos">Fotos propias</label>
     <label class="chip"><input type="checkbox" name="q8" value="Fotos del local/equipo">Fotos del local o equipo</label>
@@ -231,10 +324,13 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding-top:12px}
     <label class="chip"><input type="checkbox" name="q8" value="Se pueden usar las fotos de Instagram">Usen las de mi Instagram</label>
   </div>
   <label class="f">¿Cómo nos pasás el material?<input type="text" id="q8_como" placeholder="Ej: Google Drive, WhatsApp, los bajan del Instagram"></label>
+
+  </div>
 </fieldset>
 
-<fieldset data-q="9"><legend><div class="qhead"><span class="num">09</span><span class="qtitle">¿Te interesa alguna de estas funciones?</span></div></legend>
+<fieldset data-q="9"><legend><span class="num">09</span><span class="qtitle">¿Te interesa alguna de estas funciones?</span></legend>
   <p class="hint">Son opcionales y se cotizan aparte. Marcá las que te interesen o "Por ahora ninguna".</p>
+  <div class="qbody">
   <div class="chips">
     <label class="chip"><input type="checkbox" name="q9" value="Por ahora ninguna">Por ahora ninguna</label>
     <label class="chip"><input type="checkbox" name="q9" value="Panel para cargar productos y precios yo mismo">Panel para cargar productos yo</label>
@@ -249,11 +345,14 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding-top:12px}
     <label class="chip"><input type="checkbox" name="q9" value="Publicidad en Instagram/Facebook">Publicidad en Instagram y Facebook</label>
   </div>
   <label class="f">¿Alguna otra función que necesites?<input type="text" id="q9_otro" placeholder="Ej: guía de cuidados, imprimir pedidos"></label>
+
+  </div>
 </fieldset>
 
-<fieldset data-q="10"><legend><div class="qhead"><span class="num">10</span><span class="qtitle">Dominio, tiempos y presupuesto</span></div></legend>
-  <div class="sub">Dominio</div>
+<fieldset data-q="10"><legend><span class="num">10</span><span class="qtitle">Dominio, tiempos y presupuesto</span></legend>
   <p class="hint">Es la dirección de tu web, por ejemplo tunegocio.com.ar. Se paga aparte, una vez por año (un .com.ar sale alrededor de $8.000 a $10.000 al año).</p>
+  <div class="qbody">
+  <div class="sub">Dominio</div>
   <div class="chips">
     <label class="chip"><input type="radio" name="q10_dom" value="Ya tengo dominio">Ya tengo uno</label>
     <label class="chip"><input type="radio" name="q10_dom" value="Quiero uno .com.ar">Quiero uno .com.ar</label>
@@ -277,23 +376,36 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding-top:12px}
   </div>
   <label class="f">¿Quién decide y aprueba?<input type="text" id="q10_decide" placeholder="Ej: yo y mi socia"></label>
   <label class="f">¿Algo más que quieras contarnos?<textarea id="q10_extra"></textarea></label>
+
+  </div>
 </fieldset>
 </form>
+</main>
 
 <section class="final" aria-labelledby="finTitle">
-  <h2 id="finTitle">Mandanos tus respuestas</h2>
-  <p>Revisá el resumen y tocá el botón. Si no se abre WhatsApp, copiá el texto y mandalo al número de abajo.</p>
-  <p class="faltan" id="faltan" hidden></p>
-  <pre id="resumen">Completá el formulario y acá se arma el mensaje.</pre>
-  <div class="actions">
-    <a class="btn primary" id="waBtn" href="https://wa.me/5491165028141" target="_blank" rel="noopener">Enviar por WhatsApp</a>
-    <button type="button" class="btn ghost" id="copyBtn">Copiar texto</button>
-    <span class="toast" id="toast" hidden>Copiado</span>
+  <div class="wrap">
+    <div>
+      <h2 id="finTitle">Mandanos tus respuestas</h2>
+      <p>Revisá el resumen y tocá el botón. Si no se abre WhatsApp, copiá el texto y mandalo al número que figura abajo.</p>
+    </div>
+    <div class="panel">
+      <p class="faltan" id="faltan" hidden></p>
+      <pre id="resumen">Completá el formulario y acá se arma el mensaje.</pre>
+      <div class="actions">
+        <a class="btn btn-wa" id="waBtn" href="https://wa.me/5491165028141" target="_blank" rel="noopener">Enviar por WhatsApp</a>
+        <button type="button" class="btn btn-ghost" id="copyBtn">Copiar texto</button>
+        <span class="toast" id="toast" role="status" hidden>Copiado</span>
+      </div>
+      <div class="num-wa">WhatsApp de Aura: <strong>+54 9 11 6502-8141</strong></div>
+    </div>
   </div>
-  <div class="num-wa">WhatsApp de Aura: <strong>+54 9 11 6502-8141</strong></div>
 </section>
 
-<footer>Hecho por Aura Soft Solutions · aurasoftsolutions.com.ar</footer>
+<div class="wrap">
+  <footer>
+    <span>© 2026 Aura Soft Solutions</span>
+    <span>Desarrollado por <a href="https://www.aurasoftsolutions.com.ar">Aura Soft Solutions</a></span>
+  </footer>
 </div>
 
 <script>
@@ -328,8 +440,8 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding-top:12px}
     const fal=document.getElementById('faltan');
     fal.hidden=!(done&&miss.length);
     fal.textContent='Te quedaron sin responder: '+miss.join(', ')+'. Si podés, completalas así te pasamos un presupuesto más preciso.';
-    document.getElementById('barFill').style.width=(done*10)+'%';
-    document.getElementById('progTxt').textContent=done+' de 10';
+    document.querySelectorAll('.pm-fill').forEach((p,i)=>{const f=Math.min(1,Math.max(0,(done-i*10/3)/(10/3)));p.style.strokeDashoffset=String(1-f);});
+    document.getElementById('progTxt').innerHTML='<b>'+done+'</b> de 10';
     const out=done?t.trim():'Completá el formulario y acá se arma el mensaje.';
     document.getElementById('resumen').textContent=out;
     document.getElementById('waBtn').href='https://wa.me/5491165028141'+(done?'?text='+encodeURIComponent(out):'');

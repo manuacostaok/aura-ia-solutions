@@ -105,3 +105,7 @@ Rectángulos de borde casi recto, letra mono en mayúsculas y una base dura que 
 - **"El aura" sube al tercer lugar**, justo después del argumento "web indispensable": primero se convence de que necesita una web, enseguida ve quién la hace y por qué con nosotros, y recién después cómo se trabaja. Al principio del todo no va: la primera pantalla ya tiene el gancho y las webs reales.
 - **Anillos de fondo acostados** (`signal-floor`): las texturas de señal de cada sección se ven como el piso de la galaxia del hero y se van parando al bajar.
 - **Entradas 3D** al bajar: tarjetas que se abren hacia vos (`flip-3d`) en la franja, Tipos de web, biblioteca de Trabajos y servicios; paneles que giran (`rise-3d` / `rise-3d-r`) en "El aura" y en el formulario. La notebook de "Cómo trabajamos" gira un poco con cada etapa. Inclinación con el mouse en la biblioteca de Trabajos y las plataformas.
+
+### Formulario (/formulario)
+
+Rehecho con el mismo sistema: fondo oscuro, preguntas separadas por una línea fina (título a la izquierda, campos a la derecha en escritorio), opciones como botones rectangulares que se rellenan de aqua al marcarlas, y el cierre en un bloque aqua con el resumen en un panel oscuro. El progreso es el isotipo: los tres anillos se completan a medida que se responde. Tipografías propias servidas desde `/fonts` (sin Google Fonts), favicon, apple-touch-icon y crédito "Desarrollado por Aura Soft Solutions". Los 10 bloques de preguntas, el guardado local y el armado del mensaje de WhatsApp quedaron como estaban.
