@@ -1,7 +1,8 @@
 import { projects } from "@/data/projects";
 import { secondaryServices } from "@/data/services";
 import AgentStory from "./AgentStory";
-import { iconByKey } from "./Icons";
+import { ArrowRightIcon, iconByKey } from "./Icons";
+import MomentoStory from "./MomentoStory";
 import ProductCard from "./ProductCard";
 import ProductsCarousel from "./ProductsCarousel";
 import RevealOnScroll from "./RevealOnScroll";
@@ -38,6 +39,7 @@ const AGENT_FLOW: StoryStep[] = [
 
 export default function Products() {
   const visibleProjects = projects.filter((project) => project.enabled && project.featured);
+  const momentoUrl = projects.find((project) => project.id === "momento")?.url ?? "#";
 
   return (
     <section id="productos" className="on-paper section relative isolate scroll-mt-16 overflow-clip bg-paper text-ink">
@@ -69,6 +71,29 @@ export default function Products() {
             <AgentStory steps={AGENT_FLOW} />
           </div>
         </div>
+
+        <div className="mt-20 max-w-2xl">
+          <p className="label text-ink-3">Eventos digitales</p>
+          <h3 className="mt-3 font-display text-2xl font-bold tracking-[-0.02em] sm:text-3xl">
+            Momento: la fiesta, en la pantalla del salón.
+          </h3>
+          <p className="mt-3 text-base text-ink-2 sm:text-lg">
+            Un QR en cada mesa para que los invitados suban sus fotos. Ya lo usamos en un casamiento real, con 13 mesas y más
+            de 190 fotos pasando en vivo.
+          </p>
+        </div>
+        <div className="mt-6">
+          <MomentoStory />
+        </div>
+        <a
+          href={momentoUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="btn btn-ink mt-6"
+        >
+          Ver la demo de Momento
+          <ArrowRightIcon className="h-4 w-4" />
+        </a>
 
         <h3 className="mt-20 font-display text-2xl font-bold tracking-[-0.02em] sm:text-3xl">
           Plataformas que ya construimos y funcionan

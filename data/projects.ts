@@ -89,13 +89,13 @@ export const projects: Project[] = [
     name: "Momento",
     category: "Digital Events",
     badge: "EVENTOS DIGITALES",
-    description: "Recuerdos digitales para fiestas de 15, casamientos y cumpleaños: un QR en la mesa que lleva a una web con fotos y mensajes de los invitados.",
-    features: ["QR por mesa o evento", "Web de recuerdos personalizada", "Sin registro, listo en minutos"],
+    description: "Recuerdos digitales para casamientos, fiestas de 15 y cumpleaños: un QR en cada mesa para subir fotos, que se ven en vivo en la pantalla del salón.",
+    features: ["QR por mesa, sin registro", "Pantalla en vivo y trivia por mesas", "Ya funcionó en un casamiento real"],
     url: "https://momento-fiestas.vercel.app",
     image: "/screenshots/momento.webp",
-    ctaLabel: "Ver proyecto →",
+    ctaLabel: "Ver la demo →",
     featured: true,
-    enabled: false,
+    enabled: true,
   },
 ];
 

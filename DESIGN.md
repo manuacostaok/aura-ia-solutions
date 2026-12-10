@@ -109,3 +109,7 @@ Rectángulos de borde casi recto, letra mono en mayúsculas y una base dura que 
 ### Formulario (/formulario)
 
 Rehecho con el mismo sistema: fondo oscuro, preguntas separadas por una línea fina (título a la izquierda, campos a la derecha en escritorio), opciones como botones rectangulares que se rellenan de aqua al marcarlas, y el cierre en un bloque aqua con el resumen en un panel oscuro. El progreso es el isotipo: los tres anillos se completan a medida que se responde. Tipografías propias servidas desde `/fonts` (sin Google Fonts), favicon, apple-touch-icon y crédito "Desarrollado por Aura Soft Solutions". Los 10 bloques de preguntas, el guardado local y el armado del mensaje de WhatsApp quedaron como estaban.
+
+### Momento (eventos con QR)
+
+Momento pasa a estar publicado: tarjeta en "Plataformas que ya construimos" (el contador sube a 6) y un bloque propio en "Más servicios" con una historia anclada en tres pasos (el QR en la mesa, el celular, la pantalla del salón), con capturas de la demo de fiesta. El caso real del casamiento aparece solo como cifras (13 mesas, más de 190 fotos), sin nombres, fotos ni link, porque la web de la fiesta es privada.
