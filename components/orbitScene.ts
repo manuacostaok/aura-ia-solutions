@@ -5,6 +5,9 @@ import * as THREE from "three";
  * webs reales que hicimos giran de pie sobre ese piso como un carrusel. La de adelante se lee entera; las de los
  * costados se acomodan en perspectiva. Todo en aqua sobre el oscuro de la marca, sin brillos ni degradés.
  *
+ * Al final del scroll no hay zoom: el carrusel se frena con una web de frente, las demás se apagan y todo sube un poco
+ * para dejar lugar a la franja aqua que arma el DOM (`OrbitHero`).
+ *
  * El componente de React (`OrbitHero`) maneja el scroll y el DOM; este módulo solo dibuja y lee el puntero.
  */
 
@@ -13,7 +16,7 @@ export type OrbitSite = { id: string; name: string; url: string; image: string }
 export type OrbitState = {
   /** Web que está adelante del carrusel. */
   front: number;
-  /** Web a la que la cámara entra al final del scroll. */
+  /** Web que queda elegida al final del scroll (la que muestra la franja aqua). */
   dive: number;
   /** La escena ya dibujó su primer cuadro. */
   ready: boolean;
@@ -273,8 +276,6 @@ export function createOrbitScene(canvas: HTMLCanvasElement, sites: OrbitSite[], 
   const introCam = new THREE.Vector3(0, 2.6, 25);
   const layoutCam = new THREE.Vector3();
   const layoutLook = new THREE.Vector3();
-  const diveCam = new THREE.Vector3();
-  const diveLook = new THREE.Vector3();
   const flatQuat = new THREE.Quaternion().setFromEuler(new THREE.Euler(-Math.PI / 2, 0, 0));
   const billboardQuat = new THREE.Quaternion();
   const tiltQuat = new THREE.Quaternion();
@@ -296,7 +297,7 @@ export function createOrbitScene(canvas: HTMLCanvasElement, sites: OrbitSite[], 
     const half = Math.tan((camera.fov * Math.PI) / 360);
 
     const toLayout = smoothstep(0.1, 0.3, p);
-    const dive = smoothstep(0.8, 0.97, p);
+    const settle = smoothstep(0.8, 0.97, p);
 
     /* Giro: solo con el carrusel visible. Se frena al señalar una web y al acercarse a la que se va a abrir. */
     const idle = hover === null && !dragging && focusSpin === null ? 1 : 0;
@@ -355,11 +356,11 @@ export function createOrbitScene(canvas: HTMLCanvasElement, sites: OrbitSite[], 
       holder.rotation.z = Math.sin(time * 0.3 + i * 1.4) * 0.045;
     });
     logoDot.scale.setScalar(easeOutBack(clamp01((intro - 1.0) / 0.6)));
-    logoMaterial.opacity = clamp01(intro / 0.8) * (1 - smoothstep(0.22, 0.34, p)) * (1 - dive);
+    logoMaterial.opacity = clamp01(intro / 0.8) * (1 - smoothstep(0.22, 0.34, p));
 
-    lineMaterial.opacity = 0.34 * smoothstep(0.16, 0.34, p) * (1 - dive);
-    trackMaterial.opacity = 0.75 * smoothstep(0.16, 0.34, p) * (1 - dive);
-    dustMaterial.opacity = 0.6 * clamp01(intro / 2.2) * (1 - dive * 0.85);
+    lineMaterial.opacity = 0.34 * smoothstep(0.16, 0.34, p);
+    trackMaterial.opacity = 0.75 * smoothstep(0.16, 0.34, p);
+    dustMaterial.opacity = 0.6 * clamp01(intro / 2.2);
     dust.rotation.y = time * 0.01;
 
     /* Cámara: de la vista de presentación a la del carrusel, con un poco de paralaje con el puntero. */
@@ -387,29 +388,18 @@ export function createOrbitScene(canvas: HTMLCanvasElement, sites: OrbitSite[], 
       plane.mesh.rotation.y = plane.angle;
       plane.mesh.scale.setScalar(Math.max(0.0001, easeOutBack(appear) * (1 + plane.hover * 0.04)));
       let opacity = clamp01((facing + 0.1) / 0.55) * clamp01(appear * 1.6);
-      if (dive > 0 && i !== state.dive) opacity *= 1 - dive;
+      if (settle > 0 && i !== state.dive) opacity *= 1 - settle * 0.7;
       plane.opacity = opacity;
       plane.material.opacity = opacity;
       plane.mesh.visible = opacity > 0.01;
     });
 
-    /* Entrar a la web de adelante: la cámara se acerca y la deja arriba, para dejar lugar al texto de abajo. */
+    /* Final: sin acercar la cámara. Solo se desplaza hacia abajo, y la escena sube, para dejar lugar a la franja aqua. */
     frameMaterial.opacity = frameOpacity;
-    if (dive > 0) {
-      const fill = portrait ? 0.92 : 0.62;
-      const fit = portrait
-        ? PLANE_W / (fill * 2 * half * aspect)
-        : Math.min(PLANE_H / (fill * 2 * half), PLANE_W / (0.9 * 2 * half * aspect));
-      const planeAngle = planes[state.dive].angle + spin; // ≈ 0 cuando ya está alineada
-      const px = Math.sin(planeAngle) * RADIUS;
-      const pz = Math.cos(planeAngle) * RADIUS;
-      const shift = (portrait ? 0.1 : 0.08) * 2 * half * fit;
-      diveCam.set(px, 0, pz + fit);
-      diveLook.set(px, -shift, pz);
-      const e = dive * dive * (3 - 2 * dive);
-      camPos.lerp(diveCam, e);
-      lookTarget.lerp(diveLook, e);
-      frameMaterial.opacity = frameOpacity * (1 - e);
+    if (settle > 0) {
+      const lift = (portrait ? 0.33 : 0.15) * 2 * half * d * settle;
+      camPos.y -= lift;
+      lookTarget.y -= lift;
     }
 
     fog.near = camPos.z - 2;

@@ -77,9 +77,9 @@ degradés, brillos y partículas, así que se reinterpretaron en líneas finas a
 
 ## Presentación 3D: las webs orbitando (`OrbitHero`)
 
-- **Momento firma.** El logo de Aura se dibuja en 3D (WebGL, three.js cargado aparte con `import()`), de una sola tinta aqua y sin luces. Al bajar, las 10 webs reales salen de su centro y orbitan sobre anillos como los del isotipo; al final del recorrido la cámara entra a una de ellas y aparece su nombre con el link a la web viva. La página se vende con lo que ya hicimos.
+- **Momento firma.** El logo de Aura se dibuja en 3D (WebGL, three.js cargado aparte con `import()`), de una sola tinta aqua y sin luces. Al bajar, las 10 webs reales salen de su centro y orbitan sobre anillos como los del isotipo; al final del recorrido una queda de frente, las demás se apagan y sube una franja sólida del aqua de la marca con su nombre y el link a la web viva. La página se vende con lo que ya hicimos.
 - **Interacción.** Arrastrar gira la órbita (con inercia); el mouse frena la órbita sobre una web, muestra su etiqueta y el click abre el sitio real; en celular el toque marca la web y muestra la etiqueta con el link. El scroll vertical sigue funcionando en celular (`touch-action: pan-y`).
-- **Escena en scroll.** Sección de ~4 pantallas con escenario fijo: presentación → promesa con las webs a un costado del texto → la cámara entra a una web → texto del caso. Un riel fino a la derecha marca el avance.
+- **Escena en scroll.** Sección de ~4 pantallas con escenario fijo: presentación → promesa con las webs a un costado del texto → una web de frente con la franja aqua que sube desde abajo (sin zoom de cámara) → la tira aqua de la sección siguiente. Un riel fino a la derecha marca el avance.
 - **Estilo.** Sin degradés ni brillos: logo plano, planos con captura real y marco fino aqua, niebla del color de fondo para la profundidad, polvo estelar chico en espiral (la galaxia) y la aurora de líneas detrás.
 - **Respaldo.** Sin WebGL o con `prefers-reduced-motion`, se muestra la versión estática (`Intro` + `Hero`, con una web real en notebook). Mientras carga el 3D se ve el isotipo CSS. Las mismas webs están como lista de links para lectores de pantalla.
 - **Rendimiento.** En pantallas chicas: menos polvo, 2 anillos, sin antialias y pixel ratio máx. 1.5. El render se pausa fuera de pantalla y con la pestaña oculta. No probado en un celular real.
@@ -87,7 +87,7 @@ degradés, brillos y partículas, así que se reinterpretaron en líneas finas a
 
 ### Ajuste: carrusel en vez de órbitas
 
-Las 10 webs flotando en tres órbitas se veían chicas y apretadas. Ahora el logo se acuesta y se vuelve el piso de anillos de la galaxia, y las webs giran **de pie** sobre ese piso como un carrusel: la de adelante se lee entera, con su nombre debajo, y las de los costados se acomodan en perspectiva. Click en la de adelante abre el sitio; click en una de costado la trae al frente; arrastrar gira. El texto va arriba en dos columnas (título / promesa y botones). Al final la cámara entra en la web de adelante.
+Las 10 webs flotando en tres órbitas se veían chicas y apretadas. Ahora el logo se acuesta y se vuelve el piso de anillos de la galaxia, y las webs giran **de pie** sobre ese piso como un carrusel: la de adelante se lee entera, con su nombre debajo, y las de los costados se acomodan en perspectiva. Click en la de adelante abre el sitio; click en una de costado la trae al frente; arrastrar gira. El texto va arriba en dos columnas (título / promesa y botones). Al final no hay zoom: la escena sube un poco y una franja aqua con el nombre de la web de adelante sube desde abajo y se pega a la tira aqua que sigue, así el color pasa de una sección a la otra sin corte. (El zoom anterior, que se metía dentro de la web hasta la sección siguiente, se sacó.)
 
 ### Botones
 
