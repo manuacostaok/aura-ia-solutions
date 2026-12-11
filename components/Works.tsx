@@ -13,10 +13,13 @@ import Tilt from "./Tilt";
 
 const hostOf = (url: string) => url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
 
+/** Total aproximado de webs y demos hechas (proyectos en Vercel, sin duplicados, propuestas ni plataformas). Actualizar a mano. */
+const WEBS_MADE = 150;
+
 const platformCount = projects.filter((project) => project.enabled && project.featured).length;
 
 const stats = [
-  { value: works.length, label: "Sitios online" },
+  { value: WEBS_MADE, prefix: "+", label: "Webs y demos hechas", spoken: `Más de ${WEBS_MADE} webs y demos hechas` },
   { value: new Set(works.map((work) => work.rubro)).size, label: "Rubros distintos" },
   { value: platformCount, label: "Plataformas propias" },
   { value: DELIVERY_DAYS, prefix: "<", label: "Días de entrega", spoken: `Entrega en ${DELIVERY_PHRASE}` },
