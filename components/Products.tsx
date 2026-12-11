@@ -8,6 +8,7 @@ import ProductCard from "./ProductCard";
 import ProductsCarousel from "./ProductsCarousel";
 import RevealOnScroll from "./RevealOnScroll";
 import Tilt from "./Tilt";
+import Geometry from "./Geometry";
 import Signal from "./Signal";
 import WaveRings from "./WaveRings";
 import type { StoryStep } from "./ScrollStory";
@@ -47,6 +48,7 @@ export default function Products() {
   return (
     <section id="productos" className="on-paper section relative isolate scroll-mt-16 overflow-clip wave wave-paper text-ink">
       <WaveRings />
+      <Geometry kind="flower" tone="paper" className="-bottom-44 -right-48 w-[36rem]" />
       <Signal tone="paper" count={5} rotate={110} className="-left-80 top-24 h-[50rem] w-[50rem]" />
       <div className="shell">
         <RevealOnScroll className="max-w-2xl">

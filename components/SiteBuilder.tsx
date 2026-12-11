@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { BUILDER_RUBROS, BUILDER_STEPS, type BuilderRubro } from "@/data/builder";
 import { getWhatsAppUrl, WHATSAPP_MESSAGES } from "@/data/site-config";
+import Geometry from "./Geometry";
 import { ArrowRightIcon, WhatsAppIcon } from "./Icons";
 
 const clamp01 = (x: number) => Math.min(1, Math.max(0, x));
@@ -155,12 +156,13 @@ export default function SiteBuilder() {
       ref={sectionRef}
       id="armado"
       aria-labelledby="armado-title"
-      className={`relative scroll-mt-16 border-t-[1.5px] border-line ${reduced ? "" : "h-[300svh] lg:h-[320svh]"}`}
+      className={`relative isolate scroll-mt-16 border-t-[1.5px] border-line ${reduced ? "" : "h-[300svh] lg:h-[320svh]"}`}
     >
       <div
         ref={stageRef}
         className={`${reduced ? "py-20" : "sticky top-0 h-[100svh] overflow-clip pt-[4.5rem] lg:pt-16"} flex flex-col justify-center`}
       >
+        <Geometry kind="spiral" className="-right-[16%] top-1/2 w-[36rem] -translate-y-1/2 lg:w-[58rem]" />
         <div className="shell grid w-full grid-cols-1 items-center gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.618fr)] lg:gap-12">
           <div>
             <p className="label text-aqua">Un ejemplo</p>

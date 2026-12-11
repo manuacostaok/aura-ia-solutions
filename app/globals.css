@@ -519,6 +519,7 @@ h3 {
 
 a:focus-visible,
 button:focus-visible,
+summary:focus-visible,
 label:focus-within {
   outline: 2px solid var(--color-aqua);
   outline-offset: 3px;
@@ -996,4 +997,59 @@ label:focus-within {
     opacity: 1;
     transform: none;
   }
+}
+
+/* ---------- Geometría sagrada de fondo (Geometry): línea fina, tenue, que se dibuja al entrar ---------- */
+
+.geo {
+  view-timeline-name: --geo;
+  opacity: 0.2;
+  stroke-width: 1px;
+}
+
+.geo * {
+  vector-effect: non-scaling-stroke;
+}
+
+.geo .geo-faint {
+  opacity: 0.5;
+}
+
+.geo .geo-bold {
+  stroke-width: 1.6px;
+}
+
+/* Con trazo de espesor fijo las unidades del guion son píxeles de pantalla: 4000 alcanza para la línea más larga. */
+@keyframes geo-draw {
+  from { stroke-dasharray: 4000; stroke-dashoffset: 4000; }
+  to { stroke-dasharray: 4000; stroke-dashoffset: 0; }
+}
+
+@keyframes geo-turn {
+  from { transform: rotate(-9deg); }
+  to { transform: rotate(9deg); }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .geo {
+      animation: geo-turn linear both;
+      animation-timeline: --geo;
+      animation-range: cover 0% cover 100%;
+    }
+
+    .geo .geo-draw {
+      animation: geo-draw linear both;
+      animation-timeline: --geo;
+      animation-range: entry 0% cover 38%;
+    }
+  }
+}
+
+.geo-dark .geo {
+  opacity: 0.34;
+}
+
+.geo-aqua .geo {
+  opacity: 0.26;
 }

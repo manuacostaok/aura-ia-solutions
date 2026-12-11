@@ -1,4 +1,4 @@
-import { INSTAGRAM_URL } from "@/data/site-config";
+import { INSTAGRAM_URL, PRICE_FROM } from "@/data/site-config";
 import { ArrowRightIcon, InstagramIcon } from "./Icons";
 import QuoteForm from "./QuoteForm";
 import RevealOnScroll from "./RevealOnScroll";
@@ -17,7 +17,7 @@ export default function IdeaCTA() {
             Contanos qué tenés en mente y lo hacemos con aura.
           </h2>
           <p className="mt-6 max-w-md text-lg leading-relaxed text-ink-2">
-            Respondé cuatro preguntas cortas y te escribimos por WhatsApp con info y presupuesto.
+            Respondé cuatro preguntas cortas y te escribimos por WhatsApp con info y presupuesto. Webs desde {PRICE_FROM}, y pagás 50% al confirmar y 50% al entregar.
           </p>
           <a href="/formulario" className="btn btn-ink mt-8 flex w-fit">
             Pedí tu web

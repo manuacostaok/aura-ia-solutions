@@ -1,4 +1,5 @@
 import { processSteps } from "@/data/content";
+import Geometry from "./Geometry";
 import WaveRings from "./WaveRings";
 import { DELIVERY_PHRASE } from "@/data/site-config";
 import ProcessStory from "./ProcessStory";
@@ -17,6 +18,7 @@ export default function ProcessSection() {
   return (
     <section id="proceso" className="on-paper section relative isolate scroll-mt-16 overflow-clip wave wave-paper text-ink">
       <WaveRings />
+      <Geometry kind="seed" tone="paper" className="-left-28 bottom-16 w-[26rem]" />
       <Signal tone="paper" count={5} rotate={20} className="-right-72 -top-48 h-[48rem] w-[48rem]" />
       <div className="shell">
         <RevealOnScroll className="max-w-2xl">

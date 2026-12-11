@@ -8,6 +8,7 @@ import { primaryServices } from "@/data/services";
 import { ArrowRightIcon, iconByKey } from "./Icons";
 import RevealOnScroll from "./RevealOnScroll";
 import Tilt from "./Tilt";
+import Geometry from "./Geometry";
 import Signal from "./Signal";
 
 function Laptop({ showcase }: { showcase: Showcase }) {
@@ -62,6 +63,7 @@ export default function Services() {
 
   return (
     <section id="servicios" className="section relative isolate scroll-mt-16 overflow-clip border-t-[1.5px] border-line">
+      <Geometry kind="flower" className="-right-52 -top-36 w-[38rem]" />
       <Signal count={5} rotate={250} className="-bottom-72 -left-72 h-[50rem] w-[50rem]" />
       <div className="shell">
         <RevealOnScroll className="max-w-2xl">

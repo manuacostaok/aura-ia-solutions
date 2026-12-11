@@ -14,6 +14,7 @@ export default function Footer() {
         <div>
           <LogoLockup />
           <p className="label mt-4 text-dim">Páginas web · Catálogos · Automatización</p>
+          <p className="mt-2 text-sm text-dim">Trabajamos con negocios de toda Argentina.</p>
         </div>
 
         <div className="flex items-center gap-3">

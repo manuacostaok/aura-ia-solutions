@@ -5,6 +5,7 @@ import { useState } from "react";
 import { projects, realCaseIds, rubroLabel, works } from "@/data/projects";
 import { DELIVERY_DAYS, DELIVERY_PHRASE, getWhatsAppUrl, WHATSAPP_MESSAGES } from "@/data/site-config";
 import CountUp from "./CountUp";
+import Geometry from "./Geometry";
 import { ArrowRightIcon, WhatsAppIcon } from "./Icons";
 import RevealOnScroll from "./RevealOnScroll";
 import SiteViewer from "./SiteViewer";
@@ -56,7 +57,8 @@ export default function Works() {
   const active = cases.find((work) => work.id === activeId) ?? cases[0];
 
   return (
-    <section id="desarrollos" className="section scroll-mt-16">
+    <section id="desarrollos" className="section relative isolate scroll-mt-16 overflow-clip">
+      <Geometry kind="spiral" className="-right-32 top-6 w-[50rem]" />
       <div className="shell">
         <RevealOnScroll className="max-w-2xl">
           <h2 className="title">Desarrollos reales.</h2>

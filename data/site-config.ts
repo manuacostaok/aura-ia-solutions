@@ -12,6 +12,9 @@ export const INSTAGRAM_URL = "https://instagram.com/aura.soft.solutions";
 export const TURNOS_AHORA_URL = "https://turnosahora.vercel.app/";
 export const GROWTRACK_PRO_URL = "https://growtrackpro.vercel.app/";
 
+/** Precio de entrada que se muestra en la web (pesos argentinos). Un solo lugar para cambiarlo. */
+export const PRICE_FROM = "$350.000";
+
 /** Plazo prometido en la web y en los textos para buscadores. Un solo lugar para cambiarlo. */
 export const DELIVERY_DAYS = 7;
 
@@ -24,10 +27,10 @@ export const siteConfig = {
   headline: `Tu web a medida en ${DELIVERY_PHRASE}.`,
   promise: "Nos ocupamos de todo, vos seguí con tu negocio.",
   subheadline:
-    "Webs, catálogos y tiendas con la identidad de tu marca. Rondas de cambios incluidas, hasta que quede como la imaginaste.",
-  title: `Aura Soft Solutions — Tu web a medida en ${DELIVERY_PHRASE}`,
+    "Webs, catálogos y tiendas con la identidad de tu marca, para negocios de toda Argentina. Rondas de cambios incluidas, hasta que quede como la imaginaste.",
+  title: "Diseño de páginas web y tiendas online en Argentina | Aura Soft Solutions",
   description:
-    `Hoy tener una web propia es indispensable para tu negocio. Diseñamos tu página web, catálogo o tienda online a medida y la publicamos en ${DELIVERY_PHRASE}, con rondas de cambios incluidas. También software a medida, automatizaciones y WhatsApp Bots.`,
+    `Páginas web, catálogos y tiendas online a medida para negocios de toda Argentina. Online en ${DELIVERY_PHRASE}, desde ${PRICE_FROM}. Pagás 50% al confirmar y 50% al entregar.`,
   url: "https://www.aurasoftsolutions.com.ar",
   whatsapp: WHATSAPP_NUMBER,
   instagram: INSTAGRAM_URL,

@@ -132,3 +132,15 @@ El logo no se toca (sus anillos crecen de a 75 parejos, no en φ). La proporció
 ### Orden de secciones (decisión de Manu)
 
 Hero → promesas → Indispensable (el problema) → Trabajos (la prueba) → Tipos de web (la oferta) → Cómo trabajamos (el proceso y los 7 días) → ejemplo del scroll → Por qué Aura → Productos → formulario. Primero el problema, después las pruebas, la oferta y el proceso; la marca y los extras al final. Los fondos alternan claro/oscuro donde se puede (la onda solo abre secciones claras que vienen después de una oscura) y las secciones oscuras seguidas se separan con una línea fina. El menú sigue el mismo orden.
+
+### Geometría sagrada de fondo (`Geometry`)
+
+Capa sutil, solo línea fina y del color de cada sección (aqua sobre oscuro, tinta sobre claro), con la intención del aura: Flor de la Vida (Tipos de web, Productos), Semilla de la Vida (Cómo trabajamos), Cubo de Metatrón (Por qué Aura, detrás del logo) y la espiral áurea sobre los cuadrados de Fibonacci 1, 1, 2, 3, 5, 8, 13, 21 (Trabajos y el ejemplo del scroll). Cada figura es distinta y ninguna se repite pegada a otra. Se dibuja sola al entrar en pantalla y gira unos grados con el scroll (CSS `animation-timeline`, con `prefers-reduced-motion` queda quieta y completa). Son decorativas (`aria-hidden`), van detrás del contenido y se generan con matemática (mallas hexagonales, arcos de cuarto de círculo), no con imágenes. Intensidad: 0,34 sobre oscuro, 0,2 sobre claro. No va en el hero 3D ni en las secciones aqua, que ya tienen los anillos de señal.
+
+### Reseñas (`Testimonials`, `data/testimonials.ts`)
+
+Sección oscura entre "Por qué Aura" y "Más servicios", con reseñas reales de clientes (ORLUX, Kawsay, Twister Seeds, Castelar Growshop, Jade Burbujas) tomadas de las historias destacadas de Instagram. Los textos son los originales: si se acortan, se corta entre oraciones y se marca con […]; no se corrigen. Una reseña grande (con `ScrollWords`) a 1 : φ con la comilla fija a la izquierda, y las otras cuatro en dos columnas separadas por línea, sin tarjetas. Cada una enlaza al sitio real del cliente. Sin marcado `Review` de schema.org a propósito: Google no admite reseñas sobre uno mismo y puede penalizar. Para sumar una, agregarla en `data/testimonials.ts`.
+
+### Precio, pago y preguntas (`Faq`, `data/faq.ts`)
+
+Sección oscura "Precios" antes del formulario (así la onda aqua sigue naciendo de un bloque oscuro): precio de entrada grande ("Tu web, desde $350.000", constante `PRICE_FROM` en `data/site-config.ts`), las condiciones en cuatro líneas (50% al confirmar y 50% al entregar, menos de 7 días, rondas de cambios, toda Argentina) y ocho preguntas en `<details>` nativos (sin JS, con foco visible). Las mismas preguntas alimentan el `FAQPage` de schema.org en `app/page.tsx`, así que lo que se dice en pantalla y lo que lee Google no se desfasan. El alcance se declara como toda Argentina: en el título, la descripción, el subtítulo del hero, el pie y los datos estructurados (`areaServed`, `priceRange`). Lo que se promete en las preguntas (pago 50/50, dominio a nombre del cliente y a su cargo, panel aparte) tiene que coincidir con lo que se cotiza.
