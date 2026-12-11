@@ -1,4 +1,4 @@
-import { projects, type Project } from "@/data/projects";
+import { canchaDemos, projects } from "@/data/projects";
 import { secondaryServices } from "@/data/services";
 import AgentStory from "./AgentStory";
 import { ArrowRightIcon, iconByKey } from "./Icons";
@@ -39,12 +39,8 @@ const AGENT_FLOW: StoryStep[] = [
 ];
 
 export default function Products() {
-  const enabledProjects = projects.filter((project) => project.enabled && project.featured);
-  // Hay Cancha y Torneame tienen su propio bloque arriba; no se repiten en el carrusel.
-  const canchas = ["hay-cancha", "torneame"]
-    .map((id) => enabledProjects.find((project) => project.id === id))
-    .filter((project): project is Project => Boolean(project));
-  const visibleProjects = enabledProjects.filter((project) => !canchas.includes(project));
+  const visibleProjects = projects.filter((project) => project.enabled && project.featured);
+  const canchas = canchaDemos.filter((project) => project.enabled);
   const momentoUrl = projects.find((project) => project.id === "momento")?.url ?? "#";
 
   return (

@@ -99,6 +99,36 @@ export const projects: Project[] = [
   },
 ];
 
+/** Webs reales de canchas y torneos que se muestran en su propio bloque (no entran al carrusel de plataformas). */
+export const canchaDemos: Project[] = [
+  {
+    id: "lusail-futbol",
+    name: "Lusail Fútbol",
+    category: "Sports Venue",
+    badge: "CANCHAS Y SALÓN",
+    description: "Complejo de fútbol 5 y 7 con salón de eventos: reserva de turnos, escuelitas, cumples y pedido por WhatsApp.",
+    features: ["Turnos libres a la vista", "Escuelitas y torneos del predio", "Cumples y salón con presupuesto"],
+    url: "https://lusail-futbol.vercel.app/",
+    image: "/screenshots/lusail-futbol.webp",
+    ctaLabel: "Ver la demo →",
+    featured: false,
+    enabled: true,
+  },
+  {
+    id: "torneos-el-ceibo",
+    name: "Torneos El Ceibo",
+    category: "Tournaments",
+    badge: "TORNEOS",
+    description: "Torneos de fútbol F5, F7 y F9: fixture, tabla, partidos en vivo e inscripción de equipos por WhatsApp.",
+    features: ["Torneo en curso con tabla y fixture", "Partidos en vivo por Kick", "Inscripción de equipos"],
+    url: "https://torneos-elceibo.vercel.app/",
+    image: "/screenshots/torneos-el-ceibo.webp",
+    ctaLabel: "Ver la demo →",
+    featured: false,
+    enabled: true,
+  },
+];
+
 /* -------------------------------------------------------------------------- */
 /* Desarrollos reales: sitios web, catálogos y plataformas por rubro          */
 /* -------------------------------------------------------------------------- */
@@ -112,7 +142,8 @@ export type RubroId =
   | "marketing"
   | "cultivo"
   | "automotor"
-  | "gastronomia";
+  | "gastronomia"
+  | "deportes";
 
 export const rubros: { id: RubroId; label: string }[] = [
   { id: "inmobiliarias", label: "Inmobiliarias y arquitectura" },
@@ -124,6 +155,7 @@ export const rubros: { id: RubroId; label: string }[] = [
   { id: "cultivo", label: "Growshops y cultivo" },
   { id: "automotor", label: "Autos y talleres" },
   { id: "gastronomia", label: "Gastronomía" },
+  { id: "deportes", label: "Canchas y torneos" },
 ];
 
 export type Work = {
@@ -247,6 +279,22 @@ export const works: Work[] = [
     description: "Hamburguesería de San Miguel: menú con extras, pedido armado a WhatsApp, presupuesto para juntadas y atención con bot.",
     url: "https://the-burger-bombys.vercel.app/",
     image: "/screenshots/burger-bombys.webp",
+  },
+  {
+    id: "lusail-futbol",
+    name: "Lusail Fútbol",
+    rubro: "deportes",
+    description: "Canchas de fútbol 5 y 7 con salón de eventos en Solano: reserva de turnos, escuelitas, cumples y pedido por WhatsApp.",
+    url: "https://lusail-futbol.vercel.app/",
+    image: "/screenshots/lusail-futbol.webp",
+  },
+  {
+    id: "torneos-el-ceibo",
+    name: "Torneos El Ceibo",
+    rubro: "deportes",
+    description: "Torneos de fútbol F5, F7 y F9: torneo en curso, fixture, partidos en vivo e inscripción de equipos por WhatsApp.",
+    url: "https://torneos-elceibo.vercel.app/",
+    image: "/screenshots/torneos-el-ceibo.webp",
   },
   {
     id: "dj-panda",
