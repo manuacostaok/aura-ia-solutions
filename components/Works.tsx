@@ -167,9 +167,9 @@ export default function Works() {
                     Si vendés, mostrás trabajos o atendés clientes, podemos hacer tu web.
                   </span>
                 </span>
-                <span className="btn btn-primary !min-h-11 !px-4 !text-sm">
+                <span className="btn btn-primary !min-h-11 max-w-full !px-4 !text-sm">
                   <WhatsAppIcon className="h-4 w-4" />
-                  Contanos tu proyecto
+                  Escribinos
                 </span>
               </a>
             </li>

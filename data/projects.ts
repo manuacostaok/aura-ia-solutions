@@ -147,7 +147,10 @@ export type RubroId =
   | "turismo"
   | "industria"
   | "muebles"
-  | "salud";
+  | "salud"
+  | "legal"
+  | "energia"
+  | "belleza";
 
 export const rubros: { id: RubroId; label: string }[] = [
   { id: "inmobiliarias", label: "Inmobiliarias y arquitectura" },
@@ -164,6 +167,9 @@ export const rubros: { id: RubroId; label: string }[] = [
   { id: "industria", label: "Maquinaria e industria" },
   { id: "muebles", label: "Muebles a medida" },
   { id: "salud", label: "Salud y bienestar" },
+  { id: "legal", label: "Abogados y estudios" },
+  { id: "energia", label: "Energía solar" },
+  { id: "belleza", label: "Barberías y estética" },
 ];
 
 export type Work = {
@@ -351,6 +357,54 @@ export const works: Work[] = [
     description: "Fútbol 5 en un rooftop de Tigre: reserva de cancha, torneo en juego con tablas y fixture, e inscripción de equipos por WhatsApp.",
     url: "https://remeros-futbol-5.vercel.app/",
     image: "/screenshots/remeros-rf5.webp",
+  },
+  {
+    id: "abogada-palavecino",
+    name: "Brenda Palavecino",
+    rubro: "legal",
+    description: "Abogada de familia y sucesiones: elegís el área que te preocupa, mirás los temas que acompaña y consultás directo por WhatsApp.",
+    url: "https://abogada-palavecino.vercel.app/",
+    image: "/screenshots/abogada-palavecino.webp",
+  },
+  {
+    id: "figo-bodegon",
+    name: "Figo Bodegón",
+    rubro: "gastronomia",
+    description: "Bodegón y parrilla en San Miguel: la carta con precios donde armás tu mesa con un toque y la mandás junto con la reserva por WhatsApp.",
+    url: "https://figo-bodegon-aura.vercel.app/",
+    image: "/screenshots/figo-bodegon.webp",
+  },
+  {
+    id: "peyber-energia",
+    name: "PeyBer Energías",
+    rubro: "energia",
+    description: "Paneles solares en Buenos Aires: una calculadora de ahorro según la factura de luz y presupuesto sin cargo por WhatsApp.",
+    url: "https://peyber-energia.vercel.app/",
+    image: "/screenshots/peyber-energia.webp",
+  },
+  {
+    id: "tierra-gaucha",
+    name: "Tierra Gaucha Brokers",
+    rubro: "inmobiliarias",
+    description: "Campos, lotes y casas en El Calafate y Santa Cruz: un recorrido que dibuja la ruta al bajar y muestra lo que hay en cada parada.",
+    url: "https://tierragauchabrokers.vercel.app/",
+    image: "/screenshots/tierra-gaucha.webp",
+  },
+  {
+    id: "farmacia-roma",
+    name: "Farmacia Roma",
+    rubro: "salud",
+    description: "Farmacia de barrio en Villa Martelli desde 1977: obras sociales, ofertas 2x1, ortopedia y pedido con delivery por WhatsApp.",
+    url: "https://farmacia-roma-martelli.vercel.app/",
+    image: "/screenshots/farmacia-roma.webp",
+  },
+  {
+    id: "chicago-studio",
+    name: "Chicago Studio Barber Shop",
+    rubro: "belleza",
+    description: "Barbería en Cancún: elegís los servicios, los sumás a tu turno y agendás día y hora, con los precios confirmados por WhatsApp.",
+    url: "https://chicago-studio-cancun.vercel.app/",
+    image: "/screenshots/chicago-studio.webp",
   },
   {
     id: "dj-panda",
