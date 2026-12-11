@@ -42,7 +42,7 @@ export default function Indispensable() {
           </p>
         </RevealOnScroll>
 
-        <div className="mt-16 grid grid-cols-1 items-stretch gap-10 md:grid-cols-[1fr_1.15fr] md:gap-0">
+        <div className="mt-16 grid grid-cols-1 items-stretch gap-10 md:grid-cols-[minmax(0,1fr)_minmax(0,1.618fr)] md:gap-0">
           <RevealOnScroll className="md:py-10 md:pr-12">
             <h3 className="font-display text-3xl font-bold tracking-[-0.03em] text-ink-2">Sin web</h3>
             <ul className="mt-6 space-y-5">

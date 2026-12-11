@@ -6,9 +6,10 @@
 export default function WaveRings() {
   return (
     <svg aria-hidden="true" viewBox="-100 -100 200 200" className="wave-rings">
-      <circle r="92" />
-      <circle r="68" />
-      <circle r="44" />
+      {/* Radios en proporción áurea: r, r/φ, r/φ² */}
+      <circle r="90" />
+      <circle r="55.6" />
+      <circle r="34.4" />
     </svg>
   );
 }

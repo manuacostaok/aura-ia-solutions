@@ -11,9 +11,9 @@ export default function IdeaCTA() {
       <WaveRings />
       <Signal tone="aqua" count={5} rotate={80} className="-left-80 -top-40 h-[50rem] w-[50rem]" />
       <span id="contacto" className="absolute left-0 top-0" aria-hidden="true" />
-      <div className="shell grid grid-cols-1 gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-start lg:gap-16">
+      <div className="shell grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.618fr)] lg:items-start lg:gap-16">
         <RevealOnScroll>
-          <h2 className="font-display text-[clamp(2.4rem,6vw,4.5rem)] font-bold leading-[1] tracking-[-0.04em]">
+          <h2 className="font-display text-[clamp(2.4rem,5vw,var(--step-5))] font-bold leading-[1] tracking-[-0.04em]">
             Contanos qué tenés en mente y lo hacemos con aura.
           </h2>
           <p className="mt-6 max-w-md text-lg leading-relaxed text-ink-2">

@@ -71,7 +71,7 @@ export default function Services() {
           </p>
         </RevealOnScroll>
 
-        <div className="mt-12 grid grid-cols-1 gap-10 lg:grid-cols-[1fr_1.05fr] lg:items-start lg:gap-14">
+        <div className="mt-12 grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.618fr)] lg:items-start lg:gap-14">
           <ul className="space-y-3">
             {primaryServices.map((service) => {
               const Icon = iconByKey[service.icon];

@@ -35,7 +35,7 @@ export default function ScrollStory({
   }, []);
 
   return (
-    <div className="grid grid-cols-1 gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
+    <div className="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1.618fr)_minmax(0,1fr)] lg:gap-16">
       <div aria-hidden="true" className="hidden lg:block">
         <div className="sticky top-28">{panel(active)}</div>
       </div>

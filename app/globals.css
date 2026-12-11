@@ -20,6 +20,31 @@
   --font-mono: var(--font-jetbrains);
 }
 
+/*
+ * Proporción áurea como sistema (el símbolo del logo es el aura). Se siente, no se dibuja:
+ * columnas 1 : 1,618, espacios y tamaños en saltos de φ, y tiempos de movimiento en la serie 0,146 / 0,236 / 0,382 / 0,618.
+ */
+:root {
+  --phi: 1.618;
+  --phi-inv: 0.618;
+  /* Espacios: 0,4rem × φⁿ */
+  --sp-1: 0.647rem;
+  --sp-2: 1.047rem;
+  --sp-3: 1.694rem;
+  --sp-4: 2.742rem;
+  --sp-5: 4.437rem;
+  --sp-6: 7.18rem;
+  /* Tamaños de letra: 1rem × φ^(n/2) */
+  --step--1: 0.786rem;
+  --step-3: 2.058rem;
+  --step-5: 3.33rem;
+  /* Tiempos */
+  --t-1: 0.146s;
+  --t-2: 0.236s;
+  --t-3: 0.382s;
+  --t-4: 0.618s;
+}
+
 * {
   box-sizing: border-box;
 }
@@ -54,34 +79,34 @@ h3 {
   .shell {
     margin-inline: auto;
     max-width: 72rem;
-    padding-inline: 1.5rem;
+    padding-inline: var(--sp-3);
   }
 
   @media (min-width: 640px) {
     .shell {
-      padding-inline: 2.5rem;
+      padding-inline: var(--sp-4);
     }
   }
 
   .section {
-    padding-block: 5rem;
+    padding-block: var(--sp-5);
   }
 
   @media (min-width: 640px) {
     .section {
-      padding-block: 7rem;
+      padding-block: var(--sp-6);
     }
   }
 
   .title {
-    font-size: clamp(2rem, 5.2vw, 3.25rem);
+    font-size: clamp(var(--step-3), 5.2vw, var(--step-5));
     line-height: 1.04;
     letter-spacing: -0.03em;
   }
 
   .label {
     font-family: var(--font-jetbrains), ui-monospace, monospace;
-    font-size: 0.75rem;
+    font-size: var(--step--1);
     font-weight: 500;
     letter-spacing: 0.14em;
     text-transform: uppercase;
@@ -120,7 +145,7 @@ h3 {
     letter-spacing: 0.1em;
     text-transform: uppercase;
     box-shadow: 5px 5px 0 var(--btn-base, var(--color-line));
-    transition: color 0.25s, border-color 0.25s, transform 0.15s, box-shadow 0.15s;
+    transition: color var(--t-2), border-color var(--t-2), transform var(--t-1), box-shadow var(--t-1);
   }
 
   .btn::before {
@@ -129,7 +154,7 @@ h3 {
     inset: 0;
     z-index: -1;
     transform: translateX(-101%);
-    transition: transform 0.35s cubic-bezier(0.65, 0, 0.35, 1);
+    transition: transform var(--t-3) cubic-bezier(0.65, 0, 0.35, 1);
   }
 
   .btn:hover::before,
@@ -638,7 +663,7 @@ label:focus-within {
   font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   font-size: 3.5cqw;
   line-height: 1.25;
-  transition: background-color 0.5s, color 0.5s;
+  transition: background-color var(--t-4), color var(--t-4);
   --r: 50%;
   --r2: 50%;
   --i: 22%;
@@ -657,7 +682,7 @@ label:focus-within {
 .mk-b {
   opacity: 0;
   transform: translateY(0.9em);
-  transition: opacity 0.5s var(--d, 0s), transform 0.5s var(--d, 0s), background-color 0.5s, color 0.5s;
+  transition: opacity var(--t-4) var(--d, 0s), transform var(--t-4) var(--d, 0s), background-color var(--t-4), color var(--t-4);
 }
 
 .mk-b.on {
@@ -677,7 +702,7 @@ label:focus-within {
   background: color-mix(in srgb, var(--fg) 9%, var(--bg));
   font-family: var(--font-jetbrains), ui-monospace, monospace;
   font-size: 0.8em;
-  transition: background-color 0.5s;
+  transition: background-color var(--t-4);
 }
 
 .mk-url {
@@ -840,7 +865,7 @@ label:focus-within {
   border-radius: 0.3em;
   background: var(--soft);
   padding: 0.5em;
-  transition: opacity 0.5s var(--d, 0s), transform 0.5s var(--d, 0s), background-color 0.5s, border-color 0.4s;
+  transition: opacity var(--t-4) var(--d, 0s), transform var(--t-4) var(--d, 0s), background-color var(--t-4), border-color var(--t-3);
 }
 
 .mk-card.sel {
@@ -893,7 +918,7 @@ label:focus-within {
   font-size: 0.72em;
   font-weight: 700;
   text-align: center;
-  transition: background-color 0.4s, color 0.4s;
+  transition: background-color var(--t-3), color var(--t-3);
 }
 
 .mk-card.sel .mk-add {

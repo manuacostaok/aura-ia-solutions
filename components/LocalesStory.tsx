@@ -20,7 +20,7 @@ export default function LocalesStory({ canchas }: { canchas: Project[] }) {
   const burger = works.find((work) => work.id === "burger-bombys");
 
   return (
-    <div className="mt-20 grid gap-12 lg:grid-cols-[1.35fr_1fr] lg:gap-16">
+    <div className="mt-20 grid gap-12 lg:grid-cols-[minmax(0,1.618fr)_minmax(0,1fr)] lg:gap-16">
       <div>
         <p className="label text-ink-3">Canchas y complejos</p>
         <h3 className="mt-3 max-w-xl font-display text-2xl font-bold tracking-[-0.02em] sm:text-3xl">

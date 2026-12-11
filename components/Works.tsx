@@ -82,7 +82,7 @@ export default function Works() {
           ))}
         </dl>
 
-        <div className="mt-14 grid grid-cols-1 gap-x-12 lg:grid-cols-[0.8fr_1.2fr]">
+        <div className="mt-14 grid grid-cols-1 gap-x-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.618fr)]">
           <ul aria-label="Casos reales">
             {cases.map((work) => {
               const isActive = work.id === active.id;
