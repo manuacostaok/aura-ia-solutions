@@ -1,7 +1,8 @@
-import { projects } from "@/data/projects";
+import { projects, type Project } from "@/data/projects";
 import { secondaryServices } from "@/data/services";
 import AgentStory from "./AgentStory";
 import { ArrowRightIcon, iconByKey } from "./Icons";
+import LocalesStory from "./LocalesStory";
 import MomentoStory from "./MomentoStory";
 import ProductCard from "./ProductCard";
 import ProductsCarousel from "./ProductsCarousel";
@@ -38,7 +39,12 @@ const AGENT_FLOW: StoryStep[] = [
 ];
 
 export default function Products() {
-  const visibleProjects = projects.filter((project) => project.enabled && project.featured);
+  const enabledProjects = projects.filter((project) => project.enabled && project.featured);
+  // Hay Cancha y Torneame tienen su propio bloque arriba; no se repiten en el carrusel.
+  const canchas = ["hay-cancha", "torneame"]
+    .map((id) => enabledProjects.find((project) => project.id === id))
+    .filter((project): project is Project => Boolean(project));
+  const visibleProjects = enabledProjects.filter((project) => !canchas.includes(project));
   const momentoUrl = projects.find((project) => project.id === "momento")?.url ?? "#";
 
   return (
@@ -94,6 +100,8 @@ export default function Products() {
           Ver la demo de Momento
           <ArrowRightIcon className="h-4 w-4" />
         </a>
+
+        <LocalesStory canchas={canchas} />
 
         <h3 className="mt-20 font-display text-2xl font-bold tracking-[-0.02em] sm:text-3xl">
           Plataformas que ya construimos y funcionan

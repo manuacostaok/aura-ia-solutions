@@ -34,6 +34,7 @@ export const WHATSAPP_MESSAGES = {
   general: "Hola Aura Soft Solutions, quiero consultar por una solución digital.",
   web: "Hola Aura Soft Solutions, quiero consultar por una página web para mi negocio.",
   desarrollo: "Hola Aura Soft Solutions, tengo una idea y quiero consultar por un desarrollo a medida.",
+  menuQr: "Hola Aura Soft Solutions, quiero consultar por un menú digital con QR para las mesas de mi local.",
 } as const;
 
 /**

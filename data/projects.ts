@@ -111,7 +111,8 @@ export type RubroId =
   | "musica"
   | "marketing"
   | "cultivo"
-  | "automotor";
+  | "automotor"
+  | "gastronomia";
 
 export const rubros: { id: RubroId; label: string }[] = [
   { id: "inmobiliarias", label: "Inmobiliarias y arquitectura" },
@@ -122,6 +123,7 @@ export const rubros: { id: RubroId; label: string }[] = [
   { id: "musica", label: "Música y eventos" },
   { id: "cultivo", label: "Growshops y cultivo" },
   { id: "automotor", label: "Autos y talleres" },
+  { id: "gastronomia", label: "Gastronomía" },
 ];
 
 export type Work = {
@@ -237,6 +239,14 @@ export const works: Work[] = [
     description: "Sitio para una agencia de marketing digital y diseño de Uruguay: servicios, trabajos y presupuesto por WhatsApp.",
     url: "https://condes-demoweb.vercel.app/",
     image: "/screenshots/condes.webp",
+  },
+  {
+    id: "burger-bombys",
+    name: "The Burger Bomby's",
+    rubro: "gastronomia",
+    description: "Hamburguesería de San Miguel: menú con extras, pedido armado a WhatsApp, presupuesto para juntadas y atención con bot.",
+    url: "https://the-burger-bombys.vercel.app/",
+    image: "/screenshots/burger-bombys.webp",
   },
   {
     id: "dj-panda",
