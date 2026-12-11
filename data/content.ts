@@ -1,4 +1,4 @@
-import { DELIVERY_DAYS } from "./site-config";
+import { DELIVERY_PHRASE } from "./site-config";
 
 export type ProcessStep = {
   id: string;
@@ -36,7 +36,7 @@ export const processSteps: ProcessStep[] = [
     id: "online",
     number: "05",
     title: "Sale online",
-    description: `Publicamos tu web, lista para recibir clientes. Todo, en ${DELIVERY_DAYS} días.`,
+    description: `Publicamos tu web, lista para recibir clientes. Todo, en ${DELIVERY_PHRASE}.`,
   },
 ];
 

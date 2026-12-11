@@ -15,16 +15,19 @@ export const GROWTRACK_PRO_URL = "https://growtrackpro.vercel.app/";
 /** Plazo prometido en la web y en los textos para buscadores. Un solo lugar para cambiarlo. */
 export const DELIVERY_DAYS = 7;
 
+/** La promesa tal como se dice en los textos: se entrega antes del día 7, no justo en el 7. */
+export const DELIVERY_PHRASE = `menos de ${DELIVERY_DAYS} días`;
+
 export const siteConfig = {
   brand: "Aura Soft Solutions",
   tagline: "Soluciones digitales",
-  headline: `Tu web a medida en ${DELIVERY_DAYS} días.`,
+  headline: `Tu web a medida en ${DELIVERY_PHRASE}.`,
   promise: "Nos ocupamos de todo, vos seguí con tu negocio.",
   subheadline:
     "Webs, catálogos y tiendas con la identidad de tu marca. Rondas de cambios incluidas, hasta que quede como la imaginaste.",
-  title: `Aura Soft Solutions — Tu web a medida en ${DELIVERY_DAYS} días`,
+  title: `Aura Soft Solutions — Tu web a medida en ${DELIVERY_PHRASE}`,
   description:
-    `Hoy tener una web propia es indispensable para tu negocio. Diseñamos tu página web, catálogo o tienda online a medida y la publicamos en ${DELIVERY_DAYS} días, con rondas de cambios incluidas. También software a medida, automatizaciones y WhatsApp Bots.`,
+    `Hoy tener una web propia es indispensable para tu negocio. Diseñamos tu página web, catálogo o tienda online a medida y la publicamos en ${DELIVERY_PHRASE}, con rondas de cambios incluidas. También software a medida, automatizaciones y WhatsApp Bots.`,
   url: "https://www.aurasoftsolutions.com.ar",
   whatsapp: WHATSAPP_NUMBER,
   instagram: INSTAGRAM_URL,

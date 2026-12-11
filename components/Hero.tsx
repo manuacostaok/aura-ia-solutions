@@ -1,5 +1,5 @@
 import { works } from "@/data/projects";
-import { DELIVERY_DAYS, siteConfig } from "@/data/site-config";
+import { DELIVERY_PHRASE, siteConfig } from "@/data/site-config";
 import { ArrowRightIcon } from "./Icons";
 import MiniFlow from "./MiniFlow";
 import RotatingWord from "./RotatingWord";
@@ -21,7 +21,7 @@ export function HeroTitle({ overlay = false }: { overlay?: boolean }) {
         overlay ? "text-[clamp(2.1rem,7.4vw,3.3rem)] lg:text-[clamp(2.1rem,3.7vw,3.4rem)]" : "text-[clamp(2.4rem,5.4vw,3.75rem)]"
       }`}
     >
-      Tu web a medida en {DELIVERY_DAYS} días
+      Tu web a medida en {DELIVERY_PHRASE}
       <span
         className={`block whitespace-nowrap ${
           overlay ? "text-[clamp(1.5rem,6.2vw,2.6rem)] lg:text-[clamp(1.5rem,2.7vw,2.6rem)]" : "text-[clamp(1.7rem,7.2vw,3.4rem)]"

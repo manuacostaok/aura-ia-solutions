@@ -1,7 +1,7 @@
-import { DELIVERY_DAYS } from "@/data/site-config";
+import { DELIVERY_PHRASE } from "@/data/site-config";
 
 const MESSAGES = [
-  `Tu web en ${DELIVERY_DAYS} días`,
+  `Tu web en ${DELIVERY_PHRASE}`,
   "A medida de tu negocio",
   "Rondas de cambios incluidas",
   "Todo por WhatsApp",

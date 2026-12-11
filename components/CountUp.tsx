@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 
 /** Número que sube al entrar en pantalla. El HTML ya trae el valor final, así que sin JS se lee igual. */
-export default function CountUp({ to }: { to: number }) {
+export default function CountUp({ to, prefix }: { to: number; prefix?: string }) {
   const ref = useRef<HTMLSpanElement>(null);
   const [value, setValue] = useState(to);
 
@@ -36,6 +36,7 @@ export default function CountUp({ to }: { to: number }) {
 
   return (
     <span ref={ref} className="tabular-nums">
+      {prefix}
       {value}
     </span>
   );

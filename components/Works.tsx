@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useState } from "react";
 import { projects, realCaseIds, rubroLabel, works } from "@/data/projects";
-import { DELIVERY_DAYS, getWhatsAppUrl, WHATSAPP_MESSAGES } from "@/data/site-config";
+import { DELIVERY_DAYS, DELIVERY_PHRASE, getWhatsAppUrl, WHATSAPP_MESSAGES } from "@/data/site-config";
 import CountUp from "./CountUp";
 import { ArrowRightIcon, WhatsAppIcon } from "./Icons";
 import RevealOnScroll from "./RevealOnScroll";
@@ -18,7 +18,7 @@ const stats = [
   { value: works.length, label: "Sitios online" },
   { value: realCaseIds.length, label: "Casos reales" },
   { value: platformCount, label: "Plataformas propias" },
-  { value: DELIVERY_DAYS, label: "Días de entrega" },
+  { value: DELIVERY_DAYS, prefix: "<", label: "Días de entrega", spoken: `Entrega en ${DELIVERY_PHRASE}` },
 ];
 
 const cases = realCaseIds.flatMap((id) => {
@@ -74,7 +74,8 @@ export default function Works() {
               } ${index >= 2 ? "sm:border-l-[1.5px] sm:pl-6" : ""}`}
             >
               <dd className="font-display text-4xl font-bold tracking-[-0.03em] text-aqua sm:text-5xl">
-                <CountUp to={stat.value} />
+                <CountUp to={stat.value} prefix={stat.prefix} />
+                {stat.spoken ? <span className="sr-only">{stat.spoken}</span> : null}
               </dd>
               <dt className="label mt-1 text-dim">{stat.label}</dt>
             </div>

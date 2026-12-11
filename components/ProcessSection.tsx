@@ -1,5 +1,5 @@
 import { processSteps } from "@/data/content";
-import { DELIVERY_DAYS } from "@/data/site-config";
+import { DELIVERY_PHRASE } from "@/data/site-config";
 import ProcessStory from "./ProcessStory";
 import RevealOnScroll from "./RevealOnScroll";
 import Signal from "./Signal";
@@ -18,7 +18,7 @@ export default function ProcessSection() {
       <Signal tone="paper" count={5} rotate={20} className="-right-72 -top-48 h-[48rem] w-[48rem]" />
       <div className="shell">
         <RevealOnScroll className="max-w-2xl">
-          <h2 className="title">Tu web en {DELIVERY_DAYS} días y sin estrés.</h2>
+          <h2 className="title">Tu web en {DELIVERY_PHRASE} y sin estrés.</h2>
           <p className="mt-5 text-base leading-relaxed text-ink-2 sm:text-lg">
             Nos ocupamos del diseño y de la puesta online. Vos contanos de tu negocio y mandanos tus fotos.
           </p>
