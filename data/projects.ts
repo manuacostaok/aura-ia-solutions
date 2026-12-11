@@ -143,7 +143,11 @@ export type RubroId =
   | "cultivo"
   | "automotor"
   | "gastronomia"
-  | "deportes";
+  | "deportes"
+  | "turismo"
+  | "industria"
+  | "muebles"
+  | "salud";
 
 export const rubros: { id: RubroId; label: string }[] = [
   { id: "inmobiliarias", label: "Inmobiliarias y arquitectura" },
@@ -156,6 +160,10 @@ export const rubros: { id: RubroId; label: string }[] = [
   { id: "automotor", label: "Autos y talleres" },
   { id: "gastronomia", label: "Gastronomía" },
   { id: "deportes", label: "Canchas y torneos" },
+  { id: "turismo", label: "Turismo y cabañas" },
+  { id: "industria", label: "Maquinaria e industria" },
+  { id: "muebles", label: "Muebles a medida" },
+  { id: "salud", label: "Salud y bienestar" },
 ];
 
 export type Work = {
@@ -249,30 +257,6 @@ export const works: Work[] = [
     image: "/screenshots/guapeton.webp",
   },
   {
-    id: "reld",
-    name: "Reld Refrigeración",
-    rubro: "tiendas",
-    description: "Tienda online de equipos e insumos de refrigeración: catálogo por rubro, carrito, cotización y precios en pesos o dólares.",
-    url: "https://reld-web-demo.vercel.app/",
-    image: "/screenshots/reld.webp",
-  },
-  {
-    id: "boutique-flower-baskets",
-    name: "Boutique Flower Baskets",
-    rubro: "tiendas",
-    description: "Sitio bilingüe (ES/EN) para una florería de Edmonton: galería de trabajos y armado de regalos por WhatsApp.",
-    url: "https://boutiqueflowerbaskets.vercel.app/",
-    image: "/screenshots/boutique-flowers.webp",
-  },
-  {
-    id: "condes",
-    name: "Condes Marketing Digital",
-    rubro: "marketing",
-    description: "Sitio para una agencia de marketing digital y diseño de Uruguay: servicios, trabajos y presupuesto por WhatsApp.",
-    url: "https://condes-demoweb.vercel.app/",
-    image: "/screenshots/condes.webp",
-  },
-  {
     id: "burger-bombys",
     name: "The Burger Bomby's",
     rubro: "gastronomia",
@@ -297,36 +281,84 @@ export const works: Work[] = [
     image: "/screenshots/torneos-el-ceibo.webp",
   },
   {
+    id: "el-contrabandista",
+    name: "El Contrabandista",
+    rubro: "gastronomia",
+    description: "Alfajores artesanales de Santa Clara del Mar desde 1997: carta por categoría, pedido armado a WhatsApp y cajones para regalar.",
+    url: "https://alfajores-el-contrabandista.vercel.app/",
+    image: "/screenshots/el-contrabandista.webp",
+  },
+  {
+    id: "costa-florentino",
+    name: "Costa Florentino",
+    rubro: "turismo",
+    description: "Complejo de once cabañas frente al Paraná, en Entre Ríos: tipos de cabaña, galería, recorrido del predio y cotización de la estadía.",
+    url: "https://costa-florentino.vercel.app/",
+    image: "/screenshots/costa-florentino.webp",
+  },
+  {
+    id: "panamerican-vial",
+    name: "Panamerican Vial",
+    rubro: "industria",
+    description: "Venta y alquiler de maquinaria vial: equipos filtrables por tipo, taller propio y pedido de precio por WhatsApp.",
+    url: "https://panamerican-vial.vercel.app/",
+    image: "/screenshots/panamerican-vial.webp",
+  },
+  {
+    id: "garaje-muebles",
+    name: "Garaje Muebles",
+    rubro: "muebles",
+    description: "Fábrica de muebles a medida en San Juan: trabajos entregados por categoría, cotización y envíos a todo el país.",
+    url: "https://garaje-muebles.vercel.app/",
+    image: "/screenshots/garaje-muebles.webp",
+  },
+  {
+    id: "dique-loreto",
+    name: "Dique Loreto Eventos",
+    rubro: "musica",
+    description: "Salón de eventos en Dique Luján, Tigre: espacios, fiestas ya realizadas por tipo de evento y presupuesto a medida.",
+    url: "https://dique-loreto-eventos.vercel.app/",
+    image: "/screenshots/dique-loreto.webp",
+  },
+  {
+    id: "mova-btl",
+    name: "MOVA Soluciones BTL",
+    rubro: "marketing",
+    description: "Activaciones de marca, personal para eventos y contenido para redes: servicios, trabajos y cotización de cada activación.",
+    url: "https://mova-soluciones-btl.vercel.app/",
+    image: "/screenshots/mova-btl.webp",
+  },
+  {
+    id: "hilos-de-vida",
+    name: "Hilos de Vida",
+    rubro: "salud",
+    description: "Consultorio de psicología en línea y presencial: un selector de motivos que se suma solo al mensaje para agendar la cita.",
+    url: "https://hilos-de-vida-psico.vercel.app/",
+    image: "/screenshots/hilos-de-vida.webp",
+  },
+  {
+    id: "limache-detailing",
+    name: "Limache Detailing",
+    rubro: "automotor",
+    description: "Limpieza de interiores y tapizados a domicilio en Salta: precios a la vista, pasos para pedir turno y presupuesto por WhatsApp.",
+    url: "https://limache-detailing.vercel.app/",
+    image: "/screenshots/limache-detailing.webp",
+  },
+  {
+    id: "remeros-rf5",
+    name: "RF5 Rooftop",
+    rubro: "deportes",
+    description: "Fútbol 5 en un rooftop de Tigre: reserva de cancha, torneo en juego con tablas y fixture, e inscripción de equipos por WhatsApp.",
+    url: "https://remeros-futbol-5.vercel.app/",
+    image: "/screenshots/remeros-rf5.webp",
+  },
+  {
     id: "dj-panda",
     name: "DJ Panda",
     rubro: "musica",
     description: "Sitio para un DJ de bodas, corporativos y fiestas: servicios, sets y presupuesto por WhatsApp.",
     url: "https://djpanda-aura-demo.vercel.app/",
     image: "/screenshots/djpanda.webp",
-  },
-  {
-    id: "reciclaprop",
-    name: "ReciclaProp",
-    rubro: "inmobiliarias",
-    description: "Plataforma de flipping inmobiliario: búsqueda, calculadora de rentabilidad e IA de diseño.",
-    url: "https://recicla-prop-demo.vercel.app/",
-    image: "/screenshots/reciclaprop.webp",
-  },
-  {
-    id: "creart-publicidad",
-    name: "CreArt Publicidad",
-    rubro: "marketing",
-    description: "Catálogo para una empresa de publicidad: gigantografía, textil, stands e inflables, con cotización por WhatsApp.",
-    url: "https://creart-publicidad.vercel.app/",
-    image: "/screenshots/creart.webp",
-  },
-  {
-    id: "guacamaya-music",
-    name: "Guacamaya Music",
-    rubro: "musica",
-    description: "Landing de venta para una agencia de mentoría, distribución y marketing para artistas.",
-    url: "https://guacamayomusica.vercel.app/",
-    image: "/screenshots/guacamaya.webp",
   },
 ];
 
