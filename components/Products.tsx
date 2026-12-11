@@ -9,6 +9,7 @@ import ProductsCarousel from "./ProductsCarousel";
 import RevealOnScroll from "./RevealOnScroll";
 import Tilt from "./Tilt";
 import Signal from "./Signal";
+import WaveRings from "./WaveRings";
 import type { StoryStep } from "./ScrollStory";
 
 const AGENT_FLOW: StoryStep[] = [
@@ -44,7 +45,8 @@ export default function Products() {
   const momentoUrl = projects.find((project) => project.id === "momento")?.url ?? "#";
 
   return (
-    <section id="productos" className="on-paper section relative isolate scroll-mt-16 overflow-clip bg-paper text-ink">
+    <section id="productos" className="on-paper section relative isolate scroll-mt-16 overflow-clip wave wave-paper text-ink">
+      <WaveRings />
       <Signal tone="paper" count={5} rotate={110} className="-left-80 top-24 h-[50rem] w-[50rem]" />
       <div className="shell">
         <RevealOnScroll className="max-w-2xl">

@@ -3,10 +3,12 @@ import { ArrowRightIcon, InstagramIcon } from "./Icons";
 import QuoteForm from "./QuoteForm";
 import RevealOnScroll from "./RevealOnScroll";
 import Signal from "./Signal";
+import WaveRings from "./WaveRings";
 
 export default function IdeaCTA() {
   return (
-    <section id="presupuesto" className="on-paper section relative isolate scroll-mt-16 overflow-clip bg-aqua text-ink">
+    <section id="presupuesto" className="on-paper section relative isolate scroll-mt-16 overflow-clip wave wave-aqua text-ink">
+      <WaveRings />
       <Signal tone="aqua" count={5} rotate={80} className="-left-80 -top-40 h-[50rem] w-[50rem]" />
       <span id="contacto" className="absolute left-0 top-0" aria-hidden="true" />
       <div className="shell grid grid-cols-1 gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-start lg:gap-16">

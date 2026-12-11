@@ -113,3 +113,8 @@ Rehecho con el mismo sistema: fondo oscuro, preguntas separadas por una línea f
 ### Momento (eventos con QR)
 
 Momento pasa a estar publicado: tarjeta en "Plataformas que ya construimos" (el contador sube a 6) y un bloque propio en "Más servicios" con una historia anclada en tres pasos (el QR en la mesa, el celular, la pantalla del salón), con capturas de la demo de fiesta. El caso real del casamiento aparece solo como cifras (13 mesas, más de 190 fotos), sin nombres, fotos ni link, porque la web de la fiesta es privada.
+
+### La onda y "Tu web, armándose"
+
+- **La onda** (`.wave`, `WaveRings`): las secciones claras (Cómo trabajamos, Productos, Presupuesto) no entran como un bloque que sube: se abren como un círculo desde el centro de su borde superior, como los anillos del logo. Es CSS puro con `animation-timeline: view()` (clip-path lineal) más tres anillos de eco que se apagan. Sin soporte o con `prefers-reduced-motion` la sección es un fondo liso. Las secciones oscuras no la llevan: sobre el fondo noche no se vería.
+- **Tu web, armándose** (`SiteBuilder`, `data/builder.ts`, clases `.mk-*`): sección fijada de ~340svh. Al bajar, una web de ejemplo se arma en cuatro etapas (marca, catálogo, pedido, online) y el visitante puede cambiar de rubro (hamburguesería, gimnasio, inmobiliaria, ropa); cada rubro tiene su propia marca, color, tipografía y forma, para mostrar que cada web sale distinta. Las marcas son inventadas y la sección lo aclara ("Ejemplo ilustrativo, no es un cliente"). La web de ejemplo es `aria-hidden` y se escala con unidades de contenedor; el texto de cada paso está al lado. Con movimiento reducido no se fija y queda armada del todo.

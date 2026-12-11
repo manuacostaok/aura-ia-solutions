@@ -4,6 +4,7 @@ import IdeaCTA from "@/components/IdeaCTA";
 import Nav from "@/components/Nav";
 import OrbitHero from "@/components/OrbitHero";
 import ProcessSection from "@/components/ProcessSection";
+import SiteBuilder from "@/components/SiteBuilder";
 import Products from "@/components/Products";
 import PromiseStrip from "@/components/PromiseStrip";
 import Services from "@/components/Services";
@@ -38,6 +39,7 @@ export default function Home() {
         <PromiseStrip />
         <Indispensable />
         <WhyUs />
+        <SiteBuilder />
         <ProcessSection />
         <Services />
         <Works />
