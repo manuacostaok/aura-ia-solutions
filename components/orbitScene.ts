@@ -5,8 +5,8 @@ import * as THREE from "three";
  * webs reales que hicimos giran de pie sobre ese piso como un carrusel. La de adelante se lee entera; las de los
  * costados se acomodan en perspectiva. Todo en aqua sobre el oscuro de la marca, sin brillos ni degradés.
  *
- * Al final del scroll no hay zoom: el carrusel se frena con una web de frente, las demás se apagan y todo sube un poco
- * para dejar lugar a la franja aqua que arma el DOM (`OrbitHero`).
+ * Al final del scroll no hay zoom ni nada pegado: el carrusel da una vuelta completa y vuelve a la web principal
+ * (la primera de `realCaseIds`), las demás se apagan un poco y la escena se va con el scroll normal.
  *
  * El componente de React (`OrbitHero`) maneja el scroll y el DOM; este módulo solo dibuja y lee el puntero.
  */
@@ -16,7 +16,7 @@ export type OrbitSite = { id: string; name: string; url: string; image: string }
 export type OrbitState = {
   /** Web que está adelante del carrusel. */
   front: number;
-  /** Web que queda elegida al final del scroll (la que muestra la franja aqua). */
+  /** Web que queda de frente al final del scroll: la principal, salvo que la persona haya girado o tocado el carrusel. */
   dive: number;
   /** La escena ya dibujó su primer cuadro. */
   ready: boolean;
@@ -191,6 +191,8 @@ export function createOrbitScene(canvas: HTMLCanvasElement, sites: OrbitSite[], 
   let spinVelocity = 0;
   let hover: number | null = null;
   let focusSpin: number | null = null;
+  /* Si la persona giró el carrusel o tocó una web, el final respeta su elección; si no, siempre cierra con la principal (la primera). */
+  let chosenByUser = false;
   let width = 1;
   let height = 1;
   let spin = 0;
@@ -223,6 +225,7 @@ export function createOrbitScene(canvas: HTMLCanvasElement, sites: OrbitSite[], 
       const dx = event.clientX - lastX;
       lastX = event.clientX;
       moved += Math.abs(dx);
+      if (moved > 12) chosenByUser = true;
       userYaw += dx * 0.0055;
       spinVelocity = dx * 0.0055;
       return;
@@ -245,6 +248,7 @@ export function createOrbitScene(canvas: HTMLCanvasElement, sites: OrbitSite[], 
     } else {
       // Una web de costado: la trae al frente.
       focusSpin = spin + wrap(-planes[hit].angle - spin);
+      chosenByUser = true;
     }
   };
 
@@ -309,7 +313,8 @@ export function createOrbitScene(canvas: HTMLCanvasElement, sites: OrbitSite[], 
     pointer.sx += (pointer.x - pointer.sx) * 0.06;
     pointer.sy += (pointer.y - pointer.sy) * 0.06;
 
-    const scrollSpin = 2.1 * Math.min(p, 0.7);
+    /* Una vuelta completa con el scroll: pasan todas las webs y vuelve a quedar de frente la principal (la primera), igual que al aparecer. */
+    const scrollSpin = TAU * smoothstep(0.28, 0.74, p);
     spin = userYaw + orbitClock + scrollSpin;
 
     if (focusSpin !== null) {
@@ -330,7 +335,7 @@ export function createOrbitScene(canvas: HTMLCanvasElement, sites: OrbitSite[], 
     });
     if (!diveLocked) state.front = front;
     diveLocked = p > 0.76;
-    if (!diveLocked) state.dive = state.front;
+    if (!diveLocked) state.dive = chosenByUser ? state.front : 0;
 
     /* Al acercarse el final, el carrusel se acomoda para dejar esa web exactamente de frente. */
     const align = smoothstep(0.58, 0.78, p);
@@ -394,10 +399,10 @@ export function createOrbitScene(canvas: HTMLCanvasElement, sites: OrbitSite[], 
       plane.mesh.visible = opacity > 0.01;
     });
 
-    /* Final: sin acercar la cámara. Solo se desplaza hacia abajo, y la escena sube, para dejar lugar a la franja aqua. */
     frameMaterial.opacity = frameOpacity;
+    /* Final: sin acercar la cámara. Cuando el texto ya se fue, la escena sube un poco para que el carrusel quede centrado. */
     if (settle > 0) {
-      const lift = (portrait ? 0.33 : 0.15) * 2 * half * d * settle;
+      const lift = (portrait ? 0.2 : 0.08) * 2 * half * d * settle;
       camPos.y -= lift;
       lookTarget.y -= lift;
     }

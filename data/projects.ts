@@ -416,18 +416,22 @@ export const works: Work[] = [
   },
 ];
 
-/** Casos reales ya online. Cada uno tiene captura de PC (screenshots/) y de celular (screenshots/mobile/). */
+/**
+ * Casos reales ya online. Cada uno tiene captura de PC (screenshots/) y de celular (screenshots/mobile/).
+ * El orden importa: el primero es la web principal (con la que termina el hero y que abre la lista de casos);
+ * después van de las más finas a las más simples.
+ */
 export const realCaseIds = [
-  "barby-jeans",
-  "srta-wine",
-  "castelar-growshop",
-  "la-viuda-grow",
-  "truno-racing",
   "alma-mates",
-  "kawsay-nutrientes",
+  "barby-jeans",
   "orlux-joyas",
-  "twister-seeds",
+  "castelar-growshop",
+  "srta-wine",
+  "la-viuda-grow",
+  "kawsay-nutrientes",
+  "truno-racing",
   "guapeton",
+  "twister-seeds",
 ];
 
 /** Alto (en px) de las capturas de página completa, a 1000 px de ancho, en public/screenshots/full. */

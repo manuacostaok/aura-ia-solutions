@@ -77,9 +77,9 @@ degradés, brillos y partículas, así que se reinterpretaron en líneas finas a
 
 ## Presentación 3D: las webs orbitando (`OrbitHero`)
 
-- **Momento firma.** El logo de Aura se dibuja en 3D (WebGL, three.js cargado aparte con `import()`), de una sola tinta aqua y sin luces. Al bajar, las 10 webs reales salen de su centro y orbitan sobre anillos como los del isotipo; al final del recorrido una queda de frente, las demás se apagan y sube una franja sólida del aqua de la marca con su nombre y el link a la web viva. La página se vende con lo que ya hicimos.
+- **Momento firma.** El logo de Aura se dibuja en 3D (WebGL, three.js cargado aparte con `import()`), de una sola tinta aqua y sin luces. Al bajar, las 10 webs reales salen de su centro y orbitan sobre anillos como los del isotipo; el carrusel da una vuelta completa con el scroll y termina en la web principal (la primera de `realCaseIds`: hoy Alma Mates, la más fina), con las demás apagadas. No hay cartel pegado: el nombre y el link van debajo del carrusel. La página se vende con lo que ya hicimos.
 - **Interacción.** Arrastrar gira la órbita (con inercia); el mouse frena la órbita sobre una web, muestra su etiqueta y el click abre el sitio real; en celular el toque marca la web y muestra la etiqueta con el link. El scroll vertical sigue funcionando en celular (`touch-action: pan-y`).
-- **Escena en scroll.** Sección de ~4 pantallas con escenario fijo: presentación → promesa con las webs a un costado del texto → una web de frente con la franja aqua que sube desde abajo (sin zoom de cámara) → la tira aqua de la sección siguiente. Un riel fino a la derecha marca el avance.
+- **Escena en scroll.** Sección de ~4 pantallas con escenario fijo: presentación → promesa con las webs a un costado del texto → una vuelta completa del carrusel que cierra en la web principal (sin zoom de cámara ni cartel pegado) → la tira aqua de la sección siguiente. Un riel fino a la derecha marca el avance.
 - **Estilo.** Sin degradés ni brillos: logo plano, planos con captura real y marco fino aqua, niebla del color de fondo para la profundidad, polvo estelar chico en espiral (la galaxia) y la aurora de líneas detrás.
 - **Respaldo.** Sin WebGL o con `prefers-reduced-motion`, se muestra la versión estática (`Intro` + `Hero`, con una web real en notebook). Mientras carga el 3D se ve el isotipo CSS. Las mismas webs están como lista de links para lectores de pantalla.
 - **Rendimiento.** En pantallas chicas: menos polvo, 2 anillos, sin antialias y pixel ratio máx. 1.5. El render se pausa fuera de pantalla y con la pestaña oculta. No probado en un celular real.
@@ -87,7 +87,7 @@ degradés, brillos y partículas, así que se reinterpretaron en líneas finas a
 
 ### Ajuste: carrusel en vez de órbitas
 
-Las 10 webs flotando en tres órbitas se veían chicas y apretadas. Ahora el logo se acuesta y se vuelve el piso de anillos de la galaxia, y las webs giran **de pie** sobre ese piso como un carrusel: la de adelante se lee entera, con su nombre debajo, y las de los costados se acomodan en perspectiva. Click en la de adelante abre el sitio; click en una de costado la trae al frente; arrastrar gira. El texto va arriba en dos columnas (título / promesa y botones). Al final no hay zoom: la escena sube un poco y una franja aqua con el nombre de la web de adelante sube desde abajo y se pega a la tira aqua que sigue, así el color pasa de una sección a la otra sin corte. (El zoom anterior, que se metía dentro de la web hasta la sección siguiente, se sacó.)
+Las 10 webs flotando en tres órbitas se veían chicas y apretadas. Ahora el logo se acuesta y se vuelve el piso de anillos de la galaxia, y las webs giran **de pie** sobre ese piso como un carrusel: la de adelante se lee entera, con su nombre debajo, y las de los costados se acomodan en perspectiva. Click en la de adelante abre el sitio; click en una de costado la trae al frente; arrastrar gira. El texto va arriba en dos columnas (título / promesa y botones). Al final no hay zoom ni cartel: el carrusel vuelve a la web principal, las demás se apagan y la escena se va con el scroll. (Se sacaron el zoom que se metía dentro de la web y, después, la franja aqua fija con el nombre, que era redundante con el pie del carrusel y se sentía pegada.) La principal se elige moviendo el primer id de `realCaseIds` en `data/projects.ts`; si la persona gira o toca el carrusel, el final respeta su elección.
 
 ### Botones
 
@@ -127,4 +127,8 @@ El logo no se toca (sus anillos crecen de a 75 parejos, no en φ). La proporció
 - **Columnas** de dos lados en 1 : 1,618 (`lg:grid-cols-[minmax(0,1fr)_minmax(0,1.618fr)]`): Por qué Aura, Indispensable, Servicios, Trabajos, Tu web armándose y el formulario final (ahí el formulario toma el lado ancho, para que el botón entre). Al revés (1,618 : 1) donde el lado ancho es la imagen o el panel: canchas y ScrollStory.
 - **La onda:** los tres anillos de eco tienen radios r, r/φ, r/φ² (90 / 55,6 / 34,4).
 - **Tu web, armándose:** las etapas cortan en 6,18% / 23,6% / 38,2% / 61,8% del recorrido, y la web de ejemplo entra con retrasos 0,146 → 0,236 → 0,382 s.
-- **No se aplicó:** el hero 3D y su franja aqua (composición propia), ni mover cortes de sección al 61,8% de la pantalla.
+- **No se aplicó:** el hero 3D (composición propia), ni mover cortes de sección al 61,8% de la pantalla.
+
+### Orden de secciones (decisión de Manu)
+
+Hero → promesas → Indispensable (el problema) → Trabajos (la prueba) → Tipos de web (la oferta) → Cómo trabajamos (el proceso y los 7 días) → ejemplo del scroll → Por qué Aura → Productos → formulario. Primero el problema, después las pruebas, la oferta y el proceso; la marca y los extras al final. Los fondos alternan claro/oscuro donde se puede (la onda solo abre secciones claras que vienen después de una oscura) y las secciones oscuras seguidas se separan con una línea fina. El menú sigue el mismo orden.

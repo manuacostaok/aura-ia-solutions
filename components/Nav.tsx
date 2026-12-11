@@ -6,9 +6,9 @@ import { ArrowRightIcon, InstagramIcon, WhatsAppIcon } from "./Icons";
 import { LogoLockup, LogoMark, Wordmark } from "./Logo";
 
 const LINKS = [
-  { href: "#proceso", label: "Cómo trabajamos" },
-  { href: "#servicios", label: "Tipos de web" },
   { href: "#desarrollos", label: "Trabajos" },
+  { href: "#servicios", label: "Tipos de web" },
+  { href: "#proceso", label: "Cómo trabajamos" },
   { href: "#productos", label: "Más servicios" },
 ];
 

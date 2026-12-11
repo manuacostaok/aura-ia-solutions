@@ -38,11 +38,11 @@ export default function Home() {
         <OrbitHero />
         <PromiseStrip />
         <Indispensable />
-        <WhyUs />
-        <SiteBuilder />
-        <ProcessSection />
-        <Services />
         <Works />
+        <Services />
+        <ProcessSection />
+        <SiteBuilder />
+        <WhyUs />
         <Products />
         <IdeaCTA />
       </main>

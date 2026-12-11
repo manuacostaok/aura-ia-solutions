@@ -61,7 +61,7 @@ export default function Services() {
   const activeShowcase = findShowcase(active.exampleId);
 
   return (
-    <section id="servicios" className="section relative isolate scroll-mt-16 overflow-clip">
+    <section id="servicios" className="section relative isolate scroll-mt-16 overflow-clip border-t-[1.5px] border-line">
       <Signal count={5} rotate={250} className="-bottom-72 -left-72 h-[50rem] w-[50rem]" />
       <div className="shell">
         <RevealOnScroll className="max-w-2xl">

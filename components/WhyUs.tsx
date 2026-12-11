@@ -7,7 +7,7 @@ import Signal from "./Signal";
 
 export default function WhyUs() {
   return (
-    <section className="section relative isolate overflow-clip">
+    <section className="section relative isolate overflow-clip border-t-[1.5px] border-line">
       <Aurora subtle className="inset-x-0 top-6 h-[34rem]" />
       <Signal count={5} rotate={300} className="-right-72 top-1/2 h-[50rem] w-[50rem] -translate-y-1/2" />
       <div className="shell grid grid-cols-1 gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.618fr)] lg:gap-20">

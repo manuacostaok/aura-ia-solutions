@@ -56,7 +56,7 @@ export default function Works() {
   const active = cases.find((work) => work.id === activeId) ?? cases[0];
 
   return (
-    <section id="desarrollos" className="section scroll-mt-16 border-t-[1.5px] border-line">
+    <section id="desarrollos" className="section scroll-mt-16">
       <div className="shell">
         <RevealOnScroll className="max-w-2xl">
           <h2 className="title">Desarrollos reales.</h2>

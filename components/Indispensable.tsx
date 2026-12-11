@@ -68,8 +68,8 @@ export default function Indispensable() {
           </div>
         </div>
 
-        <a href="#proceso" className="btn btn-ink mt-12">
-          Mirá cómo la armamos
+        <a href="#desarrollos" className="btn btn-ink mt-12">
+          Mirá webs reales
           <ArrowRightIcon className="h-4 w-4 rotate-90" />
         </a>
       </div>

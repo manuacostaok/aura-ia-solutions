@@ -26,7 +26,7 @@ type Mode = "3d" | "static";
 
 /**
  * Presentación inmersiva: el logo de Aura en 3D y, al bajar, las webs reales que hicimos girando como un carrusel sobre
- * sus anillos (se arrastran, se tocan) hasta que una queda de frente y sube una franja aqua con su nombre. Sin WebGL o con movimiento reducido se muestra la versión
+ * sus anillos (se arrastran, se tocan) hasta que vuelve a quedar de frente la principal. Sin WebGL o con movimiento reducido se muestra la versión
  * estática de siempre (Intro + Hero).
  */
 export default function OrbitHero() {
@@ -40,13 +40,11 @@ export default function OrbitHero() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const introRef = useRef<HTMLDivElement>(null);
   const copyRef = useRef<HTMLDivElement>(null);
-  const bandRef = useRef<HTMLDivElement>(null);
   const placeholderRef = useRef<HTMLSpanElement>(null);
   const auroraRef = useRef<HTMLDivElement>(null);
   const railRef = useRef<HTMLSpanElement>(null);
   const captionRef = useRef<HTMLDivElement>(null);
   const sceneRef = useRef<OrbitScene | null>(null);
-  const [diveIndex, setDiveIndex] = useState(0);
 
   useEffect(() => {
     if (mode !== "3d") return;
@@ -59,7 +57,6 @@ export default function OrbitHero() {
     let raf = 0;
     let visible = true;
     let lastFront = 0;
-    let lastDive = 0;
     let observer: IntersectionObserver | undefined;
     let resizer: ResizeObserver | undefined;
 
@@ -113,26 +110,12 @@ export default function OrbitHero() {
 
           setLayer(introRef.current, 1 - smooth(0.03, 0.13, p), -smooth(0.03, 0.13, p) * 40);
           setLayer(copyRef.current, smooth(0.13, 0.26, p) * (1 - smooth(0.62, 0.74, p)), (1 - smooth(0.13, 0.26, p)) * 40);
-          // La franja aqua sube desde abajo y se pega a la tira aqua que sigue.
-          const band = bandRef.current;
-          if (band) {
-            const t = smooth(0.8, 0.95, p);
-            band.style.transform = `translate3d(0, ${((1 - t) * 100).toFixed(2)}%, 0)`;
-            const hidden = t < 0.2;
-            if (band.inert !== hidden) band.inert = hidden;
-          }
-
           if (auroraRef.current) auroraRef.current.style.opacity = (1 - smooth(0.05, 0.3, p) * 0.7).toFixed(3);
           if (railRef.current) railRef.current.style.transform = `scaleY(${p.toFixed(4)})`;
           if (captionRef.current) {
-            const o = smooth(0.24, 0.32, p) * (1 - smooth(0.7, 0.78, p));
+            const o = smooth(0.24, 0.32, p);
             captionRef.current.style.opacity = o.toFixed(3);
             captionRef.current.inert = o < 0.2;
-          }
-
-          if (state.dive !== lastDive) {
-            lastDive = state.dive;
-            setDiveIndex(state.dive);
           }
 
           if (state.front !== lastFront) {
@@ -164,7 +147,6 @@ export default function OrbitHero() {
   }
 
   const frontSite = SITES[front] ?? SITES[0];
-  const diveTarget = SITES[diveIndex] ?? SITES[0];
 
   return (
     <section ref={sectionRef} id="top" className="relative h-[400svh] sm:h-[430svh]">
@@ -204,39 +186,6 @@ export default function OrbitHero() {
               </div>
               <div className="pointer-events-auto">
                 <HeroBody overlay />
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* 3 · Franja aqua: sube desde abajo con la web elegida y se une a la tira aqua de la sección siguiente */}
-        <div
-          ref={bandRef}
-          inert
-          style={{ transform: "translate3d(0, 100%, 0)" }}
-          className="on-paper absolute inset-x-0 bottom-0 bg-aqua text-ink will-change-transform"
-        >
-          <div className="shell py-6 sm:py-8">
-            <div className="flex items-center justify-between gap-4">
-              <span className="label">Trabajo real · online hoy</span>
-              <span aria-hidden="true" className="label hidden opacity-70 sm:block">
-                Aqua Splash · 87CED2
-              </span>
-            </div>
-            <div className="mt-3 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between sm:gap-8">
-              <p className="max-w-lg text-sm leading-relaxed sm:text-base">
-                <span className="block font-display text-3xl font-bold tracking-[-0.03em] sm:text-4xl">{diveTarget.name}</span>
-                <span className="mt-1 block">Esto lo hicimos nosotros. Ahora imaginá tu negocio acá adentro.</span>
-              </p>
-              <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-                <a href={diveTarget.url} target="_blank" rel="noopener noreferrer" className="btn btn-ink">
-                  Ver {hostOf(diveTarget.url)}
-                  <ArrowRightIcon className="h-4 w-4 -rotate-45" />
-                </a>
-                <a href="#desarrollos" className="btn btn-secondary">
-                  Ver todos los trabajos
-                  <ArrowRightIcon className="h-4 w-4 rotate-90" />
-                </a>
               </div>
             </div>
           </div>
