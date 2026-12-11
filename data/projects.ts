@@ -191,14 +191,6 @@ export const works: Work[] = [
     image: "/screenshots/barby-jeans.webp",
   },
   {
-    id: "srta-wine",
-    name: "Srta Wine",
-    rubro: "tiendas",
-    description: "Tienda de remeras de Tan Biónica y Airbag: carrito, talles XS a XXXL, puntos de entrega en CABA, envíos a todo el país y pago con Mercado Pago.",
-    url: "https://srtawine.pages.dev/",
-    image: "/screenshots/srta-wine.webp",
-  },
-  {
     id: "castelar-growshop",
     name: "Castelar Growshop",
     rubro: "cultivo",
@@ -425,7 +417,7 @@ export const works: Work[] = [
 ];
 
 /**
- * Casos reales ya online. Cada uno tiene captura de PC (screenshots/) y de celular (screenshots/mobile/).
+ * Algunos de nuestros casos reales (los que se muestran en el hero y arriba de Trabajos), ya online. Cada uno tiene captura de PC (screenshots/) y de celular (screenshots/mobile/).
  * El orden importa: el primero es la web principal (con la que termina el hero y que abre la lista de casos);
  * después van de las más finas a las más simples.
  */
@@ -435,7 +427,6 @@ export const realCaseIds = [
   "orlux-joyas",
   "jade-burbujas",
   "castelar-growshop",
-  "srta-wine",
   "la-viuda-grow",
   "kawsay-nutrientes",
   "truno-racing",
@@ -453,7 +444,6 @@ const FULL_PAGE_HEIGHTS: Record<string, number> = {
   "kawsay-nutrientes": 3333,
   "la-viuda-grow": 3333,
   "orlux-joyas": 2292,
-  "srta-wine": 2583,
   "truno-racing": 3333,
   "twister-seeds": 3333,
 };

@@ -17,7 +17,7 @@ const platformCount = projects.filter((project) => project.enabled && project.fe
 
 const stats = [
   { value: works.length, label: "Sitios online" },
-  { value: realCaseIds.length, label: "Casos reales" },
+  { value: new Set(works.map((work) => work.rubro)).size, label: "Rubros distintos" },
   { value: platformCount, label: "Plataformas propias" },
   { value: DELIVERY_DAYS, prefix: "<", label: "Días de entrega", spoken: `Entrega en ${DELIVERY_PHRASE}` },
 ];
@@ -84,8 +84,10 @@ export default function Works() {
           ))}
         </dl>
 
-        <div className="mt-14 grid grid-cols-1 gap-x-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.618fr)]">
-          <ul aria-label="Casos reales">
+        <h3 className="mt-14 font-display text-2xl font-bold tracking-[-0.02em] sm:text-3xl">Algunos de nuestros casos reales</h3>
+
+        <div className="mt-6 grid grid-cols-1 gap-x-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.618fr)]">
+          <ul aria-label="Algunos de nuestros casos reales">
             {cases.map((work) => {
               const isActive = work.id === active.id;
               return (
