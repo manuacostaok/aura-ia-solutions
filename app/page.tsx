@@ -24,7 +24,7 @@ const structuredData = {
   logo: `${siteConfig.url}/icon`,
   description: siteConfig.description,
   areaServed: { "@type": "Country", name: "Argentina" },
-  priceRange: `Desde ${PRICE_FROM} ARS`,
+  priceRange: `Desde ${PRICE_FROM}`,
   sameAs: [INSTAGRAM_URL],
   contactPoint: {
     "@type": "ContactPoint",

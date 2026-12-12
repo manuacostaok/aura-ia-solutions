@@ -12,8 +12,8 @@ export const INSTAGRAM_URL = "https://instagram.com/aura.soft.solutions";
 export const TURNOS_AHORA_URL = "https://turnosahora.vercel.app/";
 export const GROWTRACK_PRO_URL = "https://growtrackpro.vercel.app/";
 
-/** Precio de entrada que se muestra en la web (pesos argentinos). Un solo lugar para cambiarlo. */
-export const PRICE_FROM = "$350.000";
+/** Precio de entrada que se muestra en la web (dólares). Un solo lugar para cambiarlo. */
+export const PRICE_FROM = "US$ 280";
 
 /** Plazo prometido en la web y en los textos para buscadores. Un solo lugar para cambiarlo. */
 export const DELIVERY_DAYS = 7;
