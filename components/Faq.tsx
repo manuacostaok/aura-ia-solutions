@@ -1,3 +1,4 @@
+import { getPesoEstimate } from "@/data/dollar";
 import { faqItems } from "@/data/faq";
 import { DELIVERY_PHRASE, PRICE_FROM } from "@/data/site-config";
 import { ArrowRightIcon } from "./Icons";
@@ -19,7 +20,9 @@ function Check() {
 }
 
 /** Precio de entrada, forma de pago y preguntas frecuentes (data/faq.ts, también alimenta los datos para Google). */
-export default function Faq() {
+export default async function Faq() {
+  const pesos = await getPesoEstimate();
+
   return (
     <section id="precios" className="section relative isolate scroll-mt-16 overflow-clip border-t-[1.5px] border-line">
       <div className="shell grid grid-cols-1 gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.618fr)] lg:gap-20">
@@ -29,6 +32,11 @@ export default function Faq() {
           <p className="font-display text-[clamp(3rem,7vw,5.25rem)] font-bold leading-none tracking-[-0.04em] text-snow">
             {PRICE_FROM}
           </p>
+          {pesos && (
+            <p className="mt-3 text-base text-dim">
+              Aprox. <span className="font-semibold text-snow">{pesos.amount}</span> al dólar oficial del {pesos.date}
+            </p>
+          )}
           <ul className="mt-7 space-y-3.5">
             {TERMS.map((term) => (
               <li key={term} className="flex gap-3 text-base leading-snug text-snow">

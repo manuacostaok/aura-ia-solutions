@@ -12,7 +12,7 @@ export const faqItems: FaqItem[] = [
   {
     id: "precio",
     question: "¿Cuánto cuesta una página web?",
-    answer: `Desde ${PRICE_FROM}. El precio final depende del tipo de web (sitio simple, catálogo o tienda), de cuántas secciones lleva y de si sumás funciones a medida. Contanos qué necesitás y te pasamos el presupuesto por WhatsApp.`,
+    answer: `Desde ${PRICE_FROM}. El precio final depende del tipo de web (sitio simple, catálogo o tienda), de cuántas secciones lleva y de si sumás funciones a medida. El precio está en dólares: en pesos es un aproximado al dólar oficial del día y el monto se confirma en el presupuesto. Contanos qué necesitás y te lo pasamos por WhatsApp.`,
   },
   {
     id: "pago",
