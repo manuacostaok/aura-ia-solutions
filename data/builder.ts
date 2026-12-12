@@ -27,6 +27,25 @@ export type BuilderRubro = {
 
 export const BUILDER_RUBROS: BuilderRubro[] = [
   {
+    id: "fashion",
+    label: "Ropa",
+    brand: "Mara Indumentaria",
+    domain: "maraindumentaria.com.ar",
+    kicker: "Colección nueva",
+    headline: "Looks que te quedan como a vos.",
+    cta: "Ver colección",
+    listTitle: "Lo nuevo",
+    items: [
+      { name: "Jean wide leg", price: "$48.000" },
+      { name: "Remera oversize", price: "$19.500" },
+      { name: "Campera de cuero", price: "$96.000" },
+    ],
+    message: "Hola! Quiero comprar el Jean wide leg y la Remera oversize.",
+    shape: "soft",
+    voice: "playful",
+    colors: { bg: "#f8e4ec", fg: "#2b1020", soft: "#fff5f8", accent: "#d6336c", accentInk: "#ffffff" },
+  },
+  {
     id: "burgers",
     label: "Hamburguesería",
     brand: "La Esquina",
@@ -82,25 +101,6 @@ export const BUILDER_RUBROS: BuilderRubro[] = [
     shape: "arch",
     voice: "calm",
     colors: { bg: "#f3efe7", fg: "#1d2b24", soft: "#fffdf8", accent: "#1f6f50", accentInk: "#ffffff" },
-  },
-  {
-    id: "fashion",
-    label: "Ropa",
-    brand: "Mara Indumentaria",
-    domain: "maraindumentaria.com.ar",
-    kicker: "Colección nueva",
-    headline: "Looks que te quedan como a vos.",
-    cta: "Ver colección",
-    listTitle: "Lo nuevo",
-    items: [
-      { name: "Jean wide leg", price: "$48.000" },
-      { name: "Remera oversize", price: "$19.500" },
-      { name: "Campera de cuero", price: "$96.000" },
-    ],
-    message: "Hola! Quiero comprar el Jean wide leg y la Remera oversize.",
-    shape: "soft",
-    voice: "playful",
-    colors: { bg: "#f8e4ec", fg: "#2b1020", soft: "#fff5f8", accent: "#d6336c", accentInk: "#ffffff" },
   },
 ];
 

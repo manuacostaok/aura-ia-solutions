@@ -20,28 +20,8 @@ export default function LocalesStory({ canchas }: { canchas: Project[] }) {
   const burger = works.find((work) => work.id === "burger-bombys");
 
   return (
-    <div className="mt-20 grid gap-12 lg:grid-cols-[minmax(0,1.618fr)_minmax(0,1fr)] lg:gap-16">
+    <div className="mt-24 grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.618fr)] lg:gap-16">
       <div>
-        <p className="label text-ink-3">Canchas y complejos</p>
-        <h3 className="mt-3 max-w-xl font-display text-2xl font-bold tracking-[-0.02em] sm:text-3xl">
-          Alquilá canchas, llená turnos y organizá torneos.
-        </h3>
-        <p className="mt-3 max-w-xl text-base text-ink-2 sm:text-lg">
-          Que reserven desde el celular en vez de escribirte por WhatsApp a cada hora, y que cada torneo tenga su
-          inscripción, sus cruces y sus resultados en un solo lugar.
-        </p>
-        <ul className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2">
-          {canchas.map((project) => (
-            <li key={project.id} className="flex">
-              <Tilt className="flex w-full" max={5}>
-                <ProductCard project={project} />
-              </Tilt>
-            </li>
-          ))}
-        </ul>
-      </div>
-
-      <div className="border-t-[1.5px] border-ink pt-8 lg:border-l-[1.5px] lg:border-t-0 lg:pl-12 lg:pt-0">
         <p className="label text-ink-3">Bares y restaurantes</p>
         <h3 className="mt-3 font-display text-2xl font-bold tracking-[-0.02em] sm:text-3xl">
           La carta en un QR, y el pedido directo a la cocina.
@@ -100,6 +80,26 @@ export default function LocalesStory({ canchas }: { canchas: Project[] }) {
           Quiero mi menú con QR
           <ArrowRightIcon className="h-4 w-4" />
         </a>
+      </div>
+
+      <div className="border-t-[1.5px] border-ink pt-8 lg:border-l-[1.5px] lg:border-t-0 lg:pl-12 lg:pt-0">
+        <p className="label text-ink-3">Canchas y complejos</p>
+        <h3 className="mt-3 max-w-xl font-display text-2xl font-bold tracking-[-0.02em] sm:text-3xl">
+          Alquilá canchas, llená turnos y organizá torneos.
+        </h3>
+        <p className="mt-3 max-w-xl text-base text-ink-2 sm:text-lg">
+          Que reserven desde el celular en vez de escribirte por WhatsApp a cada hora, y que cada torneo tenga su
+          inscripción, sus cruces y sus resultados en un solo lugar.
+        </p>
+        <ul className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2">
+          {canchas.map((project) => (
+            <li key={project.id} className="flex">
+              <Tilt className="flex w-full" max={5}>
+                <ProductCard project={project} />
+              </Tilt>
+            </li>
+          ))}
+        </ul>
       </div>
     </div>
   );

@@ -6,8 +6,7 @@ que Aura aplica en las webs de sus clientes (skills `diseno-web-sin-tics-ia` y `
 ## Concepto y momento firma
 - **Concepto:** la web es una señal. Los anillos del logo se completan a medida que se baja, y lo que
   se cuenta es cómo un mensaje se vuelve un pedido.
-- **Momento firma:** "Cómo atiende un agente": una conversación que se arma sola mientras se baja
-  (entrada → decisión → acción → control humano), con el panel fijo a la vista.
+- **Momento firma:** el logo en 3D del que salen las webs reales y orbitan con el scroll (ver Hero).
 
 ## Navbar: se encoge al bajar (+ menú a pantalla completa en celular)
 Web larga con hero de marca grande. Aparece completa al salir de la presentación y se vuelve una
@@ -15,7 +14,7 @@ píldora sólida al seguir bajando. El logo de la barra es el indicador de progr
 links van en un menú a pantalla completa (`aria-expanded`, Escape, foco, sin links cortados).
 
 ## Técnicas de scroll
-1. Sección anclada contada con el scroll: "Cómo trabajamos" (la web se arma) y "Cómo atiende un agente".
+1. Sección anclada contada con el scroll: "Cómo trabajamos" (la web se arma) y "Momento".
 2. Texto que se enciende palabra por palabra (Por qué Aura).
 3. Capturas que se destapan de arriba hacia abajo (Trabajos).
 4. Contadores con datos reales (Trabajos).
@@ -146,3 +145,5 @@ Sección oscura entre "Por qué Aura" y "Más servicios", con reseñas reales de
 Sección oscura "Precios" antes del formulario (así la onda aqua sigue naciendo de un bloque oscuro): precio de entrada grande ("Tu web, desde US$ 280", constante `PRICE_FROM` en `data/site-config.ts`), las condiciones en cuatro líneas (50% al confirmar y 50% al entregar, menos de 7 días, rondas de cambios, toda Argentina) y ocho preguntas en `<details>` nativos (sin JS, con foco visible). Las mismas preguntas alimentan el `FAQPage` de schema.org en `app/page.tsx`, así que lo que se dice en pantalla y lo que lee Google no se desfasan. El alcance se declara como toda Argentina: en el título, la descripción, el subtítulo del hero, el pie y los datos estructurados (`areaServed`, `priceRange`). Lo que se promete en las preguntas (pago 50/50, dominio a nombre del cliente y a su cargo, panel aparte) tiene que coincidir con lo que se cotiza.
 
 El precio se muestra en dólares (`PRICE_FROM_USD`) con un aproximado en pesos debajo, calculado en `data/dollar.ts` con el dólar oficial venta (dolarapi.com), redondeado a $5.000 y con la fecha de la cotización. Se vuelve a pedir cada hora. Si la cotización falla, se muestra solo el precio en dólares.
+
+Orden de la sección de sistemas, de lo más visual a lo más abstracto: Momento, bares y restaurantes, canchas, WhatsApp y automatización, plataformas. La conversación de ejemplo se ve entera, sin etiquetas técnicas. El ejemplo "Una forma de contar tu negocio" arranca en Ropa porque la mayoría de los casos reales son tiendas.

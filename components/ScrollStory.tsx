@@ -6,17 +6,15 @@ export type StoryStep = { id: string; label: string; title: string; description:
 
 /**
  * Sección anclada contada con el scroll: en pantallas grandes el panel queda fijo y cambia según el
- * paso que se está leyendo. En celular no hay nada fijo: el panel acompaña cada paso (o va al final).
+ * paso que se está leyendo. En celular no hay nada fijo: el panel acompaña cada paso.
  * Va sobre fondo claro.
  */
 export default function ScrollStory({
   steps,
   panel,
-  mobilePanel = "each",
 }: {
   steps: StoryStep[];
   panel: (active: number) => ReactNode;
-  mobilePanel?: "each" | "end";
 }) {
   const [active, setActive] = useState(0);
   const items = useRef<(HTMLLIElement | null)[]>([]);
@@ -74,21 +72,14 @@ export default function ScrollStory({
                   <p className={`mt-2 max-w-md text-base leading-relaxed transition-colors duration-300 ${isActive ? "text-ink-2" : "text-ink-3"}`}>
                     {step.description}
                   </p>
-                  {mobilePanel === "each" && (
-                    <div aria-hidden="true" className="mt-6 lg:hidden">
-                      {panel(index)}
-                    </div>
-                  )}
+                  <div aria-hidden="true" className="mt-6 lg:hidden">
+                    {panel(index)}
+                  </div>
                 </div>
               </li>
             );
           })}
         </ol>
-        {mobilePanel === "end" && (
-          <div aria-hidden="true" className="mt-4 lg:hidden">
-            {panel(steps.length - 1)}
-          </div>
-        )}
       </div>
     </div>
   );
