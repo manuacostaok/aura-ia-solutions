@@ -120,6 +120,8 @@ pre{margin:0;white-space:pre-wrap;word-break:break-word;background:var(--surface
 .btn-ghost::before{background:var(--aqua)}
 .btn-ghost:hover{color:var(--ink);border-color:var(--aqua)}
 .toast{font-size:14px;color:var(--aqua);font-weight:600}
+.actions [hidden]{display:none}
+.final p.toast{margin:0;color:var(--aqua)}
 .num-wa{font-size:14px;color:var(--dim)}
 .num-wa strong{color:var(--snow)}
 
@@ -147,7 +149,7 @@ footer a:hover{color:var(--aqua)}
       <a class="back mono" href="/">← Volver al sitio</a>
     </div>
     <h1>Contanos sobre tu negocio y <em>armamos tu web</em></h1>
-    <p class="lead"><strong>Tu web se entrega en menos de 7 días.</strong> Son 10 preguntas, te lleva unos 10 minutos. Casi todo se responde marcando opciones. Si algo no aplica a tu negocio, dejalo en blanco. Al final ves si te faltó alguna y se arma un mensaje para mandarnos por WhatsApp.</p>
+    <p class="lead"><strong>Tu web se entrega en menos de 7 días.</strong> Son 10 preguntas, te lleva unos 10 minutos. Casi todo se responde marcando opciones. Si algo no aplica a tu negocio, dejalo en blanco. Al final ves si te faltó alguna y se arma un mensaje para mandarnos.</p>
   </div>
 </header>
 
@@ -393,10 +395,13 @@ footer a:hover{color:var(--aqua)}
       <p class="faltan" id="faltan" hidden></p>
       <pre id="resumen">Completá el formulario y acá se arma el mensaje.</pre>
       <div class="actions">
+        <button type="button" class="btn btn-wa" id="mailBtn" hidden>Enviar por mail</button>
         <a class="btn btn-wa" id="waBtn" href="https://wa.me/5491165028141" target="_blank" rel="noopener">Enviar por WhatsApp</a>
         <button type="button" class="btn btn-ghost" id="copyBtn">Copiar texto</button>
         <span class="toast" id="toast" role="status" hidden>Copiado</span>
       </div>
+      <input type="text" id="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
+      <p class="toast" id="mailState" role="status" hidden></p>
       <div class="num-wa">WhatsApp de Aura: <strong>+54 9 11 6502-8141</strong></div>
     </div>
   </div>
@@ -475,6 +480,37 @@ footer a:hover{color:var(--aqua)}
     const fallback=()=>{const r=document.createRange();r.selectNodeContents(document.getElementById('resumen'));const s=getSelection();s.removeAllRanges();s.addRange(r);toast.textContent='Texto seleccionado, copialo';show();};
     if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(()=>{toast.textContent='Copiado';show();}).catch(fallback);}else fallback();
   });
+  // Si el envío por mail está configurado, pasa a ser el botón principal y WhatsApp queda segundo.
+  const mailBtn=document.getElementById('mailBtn');
+  const mailState=document.getElementById('mailState');
+  const say=msg=>{mailState.textContent=msg;mailState.hidden=false;};
+  fetch('/api/consulta').then(r=>r.json()).then(info=>{
+    if(!info.enabled)return;
+    mailBtn.hidden=false;
+    const wa=document.getElementById('waBtn');
+    wa.classList.replace('btn-wa','btn-ghost'); wa.textContent='Prefiero WhatsApp';
+    document.querySelector('#finTitle + p').textContent='Revisá el resumen y tocá el botón: nos llega por mail. Si preferís, también podés mandarlo por WhatsApp.';
+  }).catch(()=>{});
+  mailBtn.addEventListener('click',async()=>{
+    const txt=build();
+    const mail=v('q2_mail'), wa=v('q2_wa');
+    if(!sets.some(s=>s.classList.contains('done'))){say('Completá al menos una pregunta antes de enviar.');return;}
+    const mailInput=document.getElementById('q2_mail');
+    if((!mail&&!wa)||(mail&&!mailInput.checkValidity())){
+      say(mail?'Revisá el email de la pregunta 2.':'Dejanos un email o un teléfono en la pregunta 2 para poder responderte.');
+      mailInput.focus(); mailInput.scrollIntoView({block:'center'}); return;
+    }
+    mailBtn.disabled=true; say('Enviando...');
+    try{
+      const res=await fetch('/api/consulta',{method:'POST',headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({name:v('q1_nombre')||v('q2_contacto'),replyTo:mail,website:v('website'),message:txt})});
+      if(!res.ok)throw new Error(res.status);
+      mailBtn.textContent='Enviado'; say('¡Listo! Recibimos tus respuestas y te vamos a contactar.');
+    }catch(e){
+      mailBtn.disabled=false; say('No se pudo enviar. Probá de nuevo, usá WhatsApp o copiá el texto.');
+    }
+  });
+
   load(); build();
 })();
 </script>
